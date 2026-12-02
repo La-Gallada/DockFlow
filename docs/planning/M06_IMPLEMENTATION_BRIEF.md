@@ -1,10 +1,10 @@
-# M06 — Brief de servicios y validaciones (preparación, NO iniciado)
+# M06 — Brief de servicios y validaciones (ejecución autorizada)
 
 Depende de M04 cerrado/aprobado y M05 integrado, además de autorización explícita.
-Fuente contractual: [candidato v1.0](../CONTRATO_INTEGRACION.md); todavía no vinculante.
-No implementar este brief durante M04.
+Fuente vinculante: [contrato v1.0 congelado](../CONTRATO_INTEGRACION.md), etiqueta contrato-v1.0.
+M05 integrado y autorización expresa recibida. No iniciar M07.
 
-## Diseño a materializar después de aprobación
+## Diseño aprobado para M06
 
 - Adaptar GestorPatioLogistico para implementar PatioLogisticoService, sin otra
   capa/fábrica. Constructor int 1..20, interfaz recomienda 8; un solo hilo.
