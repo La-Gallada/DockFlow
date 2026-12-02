@@ -81,3 +81,22 @@ revisión final y aprobaciones E1/E2 siguen pendientes antes del cierre.
 - R-12/R-13, R-05, DT-33: aceptación académica, interpretación de nodos, créditos y configuración administrativa pendientes.
 - Incidente CI cierre M04: Linux falló descargando Maven; reintento sin cambios pasó. Requiere conectividad a Maven Central.
 - No se cierran defectos del servicio legado H-09/H-10 ni requisitos gráficos.
+
+## 6. Actualización M06 — prevalece sobre estados históricos
+
+- H-09/H-10: validación y duplicados resueltos conforme al contrato; rechazo sólo
+  en espera, reingreso legítimo, errores conjuntos y precedencia probados.
+- H-13: EOF de ambas consolas manejado; consola integral/simulador siguen en M07.
+- R-17: mitigado mediante comparaciones profundas de estado e historial; ninguna
+  prueba de atomicidad depende sólo de equals por placa o de records con arrays.
+- R-20: costos comprobados por inspección del código, incluyendo L, c, expansión
+  histórica y selección de carga contra n0. No se afirma O(1) para todo el servicio.
+- R-19/DT-40: dataset productivo único15 y carga implementados/probados en M06;
+  simulador futuro reutilizará la misma fuente, sin duplicarla.
+- R-01/R-02: API real disponible para revisión; traspaso E2 sólo en M08. Contrato
+  congelado intacto; pruebas reales de ocho operaciones y todos los códigos.
+- R-12/H-12: historial RegistroAtencion[] manual implementado, aceptación docente
+  sigue pendiente. No se considera aprobada por el resultado de las pruebas.
+- R-05/R-13/DT-33: créditos nominales, modelo de celdas y administración pendientes.
+- No GUI ni simulador. El servicio es secuencial; atomicidad de negocio no garantiza
+  recuperación ante errores de JVM. Red requerida en primera resolución Maven.

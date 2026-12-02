@@ -1,10 +1,10 @@
-# M06 — Brief de servicios y validaciones (preparación, NO iniciado)
+# M06 — Brief de servicios y validaciones (ejecución autorizada)
 
 Depende de M04 cerrado/aprobado y M05 integrado, además de autorización explícita.
-Fuente contractual: [candidato v1.0](../CONTRATO_INTEGRACION.md); todavía no vinculante.
-No implementar este brief durante M04.
+Fuente vinculante: [contrato v1.0 congelado](../CONTRATO_INTEGRACION.md), etiqueta contrato-v1.0.
+M05 integrado y autorización expresa recibida. No iniciar M07.
 
-## Diseño a materializar después de aprobación
+## Diseño aprobado para M06
 
 - Adaptar GestorPatioLogistico para implementar PatioLogisticoService, sin otra
   capa/fábrica. Constructor int 1..20, interfaz recomienda 8; un solo hilo.
@@ -37,7 +37,7 @@ DatosDemostracionTest. M07 sólo lo consume para simulador/consola/pruebas integ
 No datasets duplicados, fixtures sustitutivos ni stubs. No se implementan en HF01.
 Carga: seleccionar contra ocupación inicial n₀ sin mutar; después insertar k.
 Costo O(d·ℓ+d·n₀+d+k+c), con k≤min(d,c−n₀). Validar dataset con el validador real.
-## Pruebas obligatorias futuras
+## Pruebas obligatorias de M06
 
 | Grupo | Casos exigidos |
 |---|---|
@@ -81,3 +81,10 @@ No fusionar sin autorización. No implementar simulador/Timeline; no GUI, releas
   probar en locale turco con restauración de locale tras test.
 - AUD-13: conservar arreglo auxiliar manual; consultar docente, sin asumir aprobación.
 - Añadir DatosDemostracionTest y pruebas reales de carga; fixtures inválidos separados.
+
+
+## Resultado de implementación
+
+Ocho operaciones y dataset implementados; 401 ejecuciones JUnit locales PASS,
+200 previas y201 nuevas. Detalle reproducible en M06_EVIDENCIAS.md.
+M06 pendiente de revisión/integración; M07 no iniciado.

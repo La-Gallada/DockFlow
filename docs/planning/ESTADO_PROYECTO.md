@@ -557,3 +557,29 @@ Clon independiente de ese commit: PASS reactor200/0/0/0 y control AST/autoprueba
 El último commit sólo registra evidencia y corrige estados documentales; su CI se
 verifica antes de finalizar y queda enlazada en el PR/reporte, evitando autorreferencias.
 Veredicto: READY FOR REVIEW. No se fusiona M05 ni se inicia M06.
+
+## 19. Cierre M05 e implementación M06 — 2026-12-02
+
+Esta sección prevalece sobre los estados históricos anteriores. PR #5 MERGED:
+`b912194051ebb002a77ea6c47594625ea0b830ae`; main local/origin/main sincronizados,
+CI46965916485 verificada y etiquetas intactas. M05 cerrado.
+M06: Gestor implementa las ocho operaciones; validador interno, historial manual,
+reporte, dataset único15 y consolas adaptadas. Core/reactor: PASS401/0/0/0,
+200 ejecuciones previas preservadas. AST23 fuentes, self-test6 negativos/2 positivos,
+Enforcer, dependencia sin JavaFX, JavaDoc y ambas consolas PASS.
+
+Contrato congelado, motor, modelo, DTO, POM y wrapper sin cambios. API heredada
+retirada. M06 pendiente de publicación/revisión; estado final en M06_EVIDENCIAS.md.
+M07 sólo tiene brief preparado, sin implementación. No se modifica ninguna etiqueta.
+R-12/R-13, créditos nominales y DT-33 siguen pendientes. No se inventa aprobación docente.
+
+## 20. Publicación M06
+
+PR #6 abierto hacia main: https://github.com/La-Gallada/DockFlow/pull/6.
+Clon independiente ea2c1e335abb364993bf2cde0dcac84b361c55fb PASS401/0/0/0,
+AST y autoprueba. CI46970651365 PASS Linux28s/Windows39s, core y reactor401/0/0/0
+por sistema. Evidencia detallada en M06_EVIDENCIAS.md. Rama publicada exclusivamente,
+contrato y etiquetas intactos. El commit documental de evidencia se verifica en CI
+antes de entregar; su referencia final se registra en PR/reporte.
+M06 listo para revisión técnica, sin fusionar; no se inicia M07. Historial auxiliar
+pendiente de aceptación docente; créditos nominales todavía pendientes.

@@ -1,4 +1,4 @@
-# Arquitectura Maven — M03
+# Arquitectura Maven y servicio — estado M06
 
 El POM raíz `cr.ulatina.dockflow:dockflow-parent:1.0-SNAPSHOT` agrega dos módulos,
 centraliza Java 21, UTF-8, versiones de plugins y `outputTimestamp`. La gestión
@@ -15,15 +15,15 @@ flowchart TD
 
 No hay dependencia core → UI ni ciclos. Core no tiene dependencias de producción
 externas. Maven Enforcer rechaza `org.openjfx:*` incluso transitivamente; CI revisa
-referencias JavaFX en fuentes y colecciones prohibidas en el motor.
+referencias JavaFX en fuentes y colecciones prohibidas en todas las fuentes productivas de core.
 
 | Ubicación | Responsabilidad actual | Responsable |
 |---|---|---|
 | `core/.../modelo/Vehiculo` | Datos originales del vehículo | E1 |
 | `core/.../estructura/ColaCircularVehiculos` | Arreglo fijo, índices modulares, FIFO | E1 |
-| `core/.../servicio/GestorPatioLogistico` | Reglas e historial originales | E1 |
+| `core/.../servicio/GestorPatioLogistico` | Ocho operaciones del contrato v1.0; historial interno manual | E1 |
 | `core/.../consola/` | Menú original y PruebaConsola | E1 |
-| `dockflow-core/src/test/` | Seis pruebas de caracterización | E1 |
+| `dockflow-core/src/test/` | 401 ejecuciones: caracterización, invariantes, DTO y servicio | E1 |
 | `dockflow-ui/pom.xml` y recursos | Infraestructura de dependencia y arranque futuro | E1 (infraestructura), E2 (interfaz futura) |
 
 En la tabla, `core/.../` abrevia `dockflow-core/src/main/java/cr/ulatina/dockflow/`.
@@ -31,7 +31,7 @@ El árbol completo y los comandos están en [README](../README.md) y
 [BUILD](BUILD.md). UI sólo tiene un marcador de recursos excluido del empaquetado;
 no contiene clases, FXML, CSS, controladores ni negocio duplicado.
 
-## Migración y preservación
+## Migración y preservación (evidencia histórica M03)
 
 Seis archivos se movieron con `git mv`: las cinco clases y el POM anterior. Un
 commit puro de movimientos conserva el 100% del contenido y puede no compilar
@@ -61,14 +61,13 @@ la separación actual es mediante módulos Maven.
 ## Frontera contractual aprobada en M04
 
 UI consumirá PatioLogisticoService y SimuladorPatio del paquete servicio, con DTO
-en servicio.dto. GestorPatioLogistico se adaptará en M06; el simulador determinista
+en servicio.dto. GestorPatioLogistico implementa el servicio desde M06; el simulador determinista
 se implementará en M07. El contrato especifica construcción, un solo hilo llamador,
 snapshots copiados y confirmaciones a cargo de E2. El acceso legado al motor no
 forma parte de la API contractual. No hay nuevas capas ni dependencias.
 
-Las ocho operaciones de servicio y cuatro de simulación están declaradas sin
-implementaciones. Los doce tipos se materializaron y probaron. Auditoría M04-AUD01
-realizada con condiciones resueltas en HF01 y aceptadas conjuntamente por el equipo según el director. M05 autorizado e implementado; M06 permanece pendiente.
+Las ocho operaciones de servicio están implementadas; las cuatro de simulación siguen sin implementación. Los doce tipos se materializaron y probaron. Auditoría M04-AUD01
+realizada con condiciones resueltas en HF01 y aceptadas conjuntamente por el equipo según el director. M05 cerrado; M06 implementado y pendiente de revisión.
 
 Vehiculo es final (único cambio autorizado HF01). ValidacionDto es un helper interno
 no público para comprobaciones estructurales; no agrega una capa ni validador de negocio.
@@ -78,7 +77,35 @@ DT-40: dataset único/carga en M06; simulador/consola/integrales en M07.
 
 El motor mantiene su arreglo fijo y algoritmos originales. Agrega buscarPorPlaca
 (índice físico), obtenerPosicionLogica, getIndiceUltimo y verificador de paquete.
-No depende de DTO ni aplica límite20. Servicio heredado y consolas siguen compatibles.
+No depende de DTO ni aplica límite20. M06 retira la API heredada y adapta ambas consolas al contrato.
 Pruebas: 200 ejecuciones totales; oráculo de arreglo lineal exclusivo de test.
 Control AST sobre todas las fuentes productivas en CI. Costos y evidencia:
-[M05_EVIDENCIAS](planning/M05_EVIDENCIAS.md). Servicio M06 y JavaFX no implementados.
+[M05_EVIDENCIAS](planning/M05_EVIDENCIAS.md). Servicio M06 implementado; JavaFX no implementado.
+
+## Servicio M06
+
+```mermaid
+flowchart LR
+  UI[JavaFX futuro E2] --> API[PatioLogisticoService]
+  Console[Consolas adaptadas] --> API
+  Gestor[GestorPatioLogistico] -. implementa .-> API
+  Gestor --> Cola[ColaCircularVehiculos intacta]
+  Gestor --> Validador[ValidadorVehiculo interno]
+  Gestor --> Historial[HistorialAtenciones interno]
+  Gestor --> Datos[DatosDemostracion único]
+  Gestor --> DTO[Snapshots y resultados inmutables]
+```
+
+No hay dependencia del núcleo hacia la UI. Los auxiliares tienen visibilidad de
+paquete y no amplían la API pública. Sólo ocho métodos propios públicos, verificados
+por reflexión. La instancia es secuencial, no singleton. E2 construirá
+`new GestorPatioLogistico(PatioLogisticoService.CAPACIDAD_RECOMENDADA)` y consumirá
+DTO, sin acceso al motor. SimuladorPatioDeterminista aún no existe.
+
+Registro valida datos crudos antes de normalizar; consulta/búsqueda delegan al motor.
+Snapshot O(c) incluye físico y FIFO, nunca historial completo. Historial auxiliar
+RegistroAtencion[] inicia16 y duplica al crecer; mantiene todas las atenciones,
+incluso reingresos. Reporte determinista y dataset fijo de quince registros sin reloj.
+Carga selecciona contra ocupación inicial antes de insertar. Confirmación destructiva
+pertenece a E2. Costos, atomicidad, pruebas y R-12 pendiente en
+[M06_EVIDENCIAS](planning/M06_EVIDENCIAS.md).
