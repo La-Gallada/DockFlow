@@ -3,6 +3,16 @@ package cr.ulatina.dockflow.estructura;
 import cr.ulatina.dockflow.modelo.Vehiculo;
 
 
+/**
+ * Cola FIFO manual de capacidad fija positiva c y espacio O(c), sin desplazamientos.
+ * Con n elementos: 0 <= n <= c; frente y fin pertenecen a [0,c), y
+ * fin = (frente + n) mod c. FIN es la siguiente inserción, incluso si está ocupado
+ * cuando la cola está llena. Frente y fin pueden coincidir tanto llena como vacía.
+ * La posición FIFO k ocupa (frente+k) mod c; las demás celdas contienen null.
+ * Extraer libera sólo el frente; limpiar recorre todo el arreglo y restablece índices.
+ * El motor admite capacidades superiores a 20; límites y duplicados son del servicio.
+ * Las banderas de presentación I7-I11 se validan en los DTO, no en este motor.
+ */
 public class ColaCircularVehiculos {
 
     private final Vehiculo[] arreglo;
@@ -95,7 +105,7 @@ public class ColaCircularVehiculos {
 
     /**
      * Limpia el arreglo y restablece punteros y contador.
-     * Complejidad temporal: O(n).
+     * Complejidad temporal: O(c), recorre la capacidad completa, incluso vacía.
      */
     public void limpiar() {
         for (int i = 0; i < capacidad; i++) {
@@ -127,6 +137,7 @@ public class ColaCircularVehiculos {
 
     /**
      * Retorna una copia del arreglo interno para inspección/visualización.
+     * Tiempo y espacio adicional O(c); sus elementos Vehiculo son inmutables.
      */
     public Vehiculo[] obtenerSnapshotArreglo() {
         Vehiculo[] copia = new Vehiculo[capacidad];
@@ -138,6 +149,7 @@ public class ColaCircularVehiculos {
 
     /**
      * Retorna los vehículos en orden lógico FIFO.
+     * Tiempo y espacio adicional O(n); el arreglo devuelto es independiente.
      */
     public Vehiculo[] obtenerEnOrdenFIFO() {
         Vehiculo[] ordenados = new Vehiculo[cantidad];
