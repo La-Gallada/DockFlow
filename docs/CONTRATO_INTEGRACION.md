@@ -134,10 +134,10 @@ las horas del modelo son java.time.LocalTime. No Optional ni colecciones como DT
 | Resultado<T> | codigo, mensaje no blanco, errores y estado no null. exito ⇔ codigo==OK. No OK implica valor==null. errores sin nulls, campos únicos y ordenados; sólo DATOS_INVALIDOS puede contenerlos. OK y demás códigos: arreglo vacío. Ej.: consultar `r.estado()` incluso tras rechazo. |
 | EstadoPatio | 1≤capacidad≤20; 0≤cantidad≤capacidad; libres=capacidad−cantidad; totalAtendidos≥0; índices y coherencia completa de §5. celdas.length=capacidad, ordenFifo.length=cantidad, sin elementos null en ninguno; los null de vehículos sólo están en celdas libres. Ej.: indicadores a partir de cantidad/libres. |
 | CeldaArreglo | 0≤indice<20; ocupada ⇔ vehiculo!=null. Libre: posicionLogica=-1 y esUltimo=false. Ocupada: 0≤posicionLogica<20. Puede tener esFrente y esFin simultáneos. Rango relativo a capacidad, banderas y posición se validan al construir EstadoPatio. Ej.: celda libre 0 con FRENTE y FIN al iniciar. |
-| ResultadoBusqueda | vehiculo no null; 0≤indiceFisico<20, 0≤posicionLogica<20. Dentro de Resultado exitoso debe coincidir con su estado y vehículo en ambos órdenes. Ej.: índice 0, posición lógica 2 tras circular. No usa -1: ausencia es NO_ENCONTRADO, valor null. |
+| ResultadoBusqueda | vehiculo no null; 0≤indiceFisico<20, 0≤posicionLogica<20. M06 garantiza que una búsqueda exitosa coincida con su estado en ambos órdenes; no lo infiere el constructor genérico. Ej.: índice 0, posición lógica 2 tras circular. No usa -1: ausencia es NO_ENCONTRADO, valor null. |
 | RegistroAtencion | orden≥1, vehiculo no null, 0≤indiceFisicoLiberado<20. Orden cronológico, base 1, reinicia en 1 tras reset. Índice histórico, no posición actual. Ej.: atención 1 de A liberó índice 0. |
 | ReporteAtendidos | total≥0; registros/textoPlano no null; registros.length=total; elementos no null con orden i+1. Misma placa puede aparecer varias veces por reingreso. Texto de §4. Ej.: total=0, registros vacíos. |
-| EventoSimulacion | tipo/resultado no null; tipo describe el intento, también cuando falla. Ej.: LLEGADA con COLA_LLENA o NO_ENCONTRADO. |
+| EventoSimulacion | tipo/resultado no null; candidato según §3.3; tipo describe el intento, también cuando falla. Ej.: LLEGADA con COLA_LLENA o NO_ENCONTRADO. |
 | TipoEvento | No incluye ALEATORIO: el evento comunica la elección efectiva LLEGADA/SALIDA. |
 
 Salvo SolicitudRegistro, construir un DTO con una referencia obligatoria null o
@@ -170,12 +170,65 @@ arreglos se copian y sus elementos de salida son inmutables. Resultado<T> no pue
 prometer inmutabilidad profunda de un T arbitrario: las operaciones usan únicamente
 los tipos inmutables declarados. Los formatos canónicos de Vehiculo se garantizan
 en M06, no se reimplementa aquí el validador de solicitudes.
+
 No usar equals de arrays, ni equals de records que contienen arrays, para validar
 atomicidad. Arrays.equals tampoco basta si sus elementos Vehiculo comparan sólo
 por placa. Comparar cada campo: placa, transportista, mercancia, horaLlegada,
 muelleSolicitado; además capacidad, cantidad, libres, índices, banderas, celdas,
 orden FIFO, totalAtendidos y cada registro del reporte. Comparar texto del reporte
 también. TotalAtendidos por sí solo no acredita que el historial esté intacto.
+
+### 3.3 Precisiones HF01: fábricas, eventos y costo de acceso
+
+Firmas estáticas de Resultado (E=ErrorCampo[], S=EstadoPatio sólo en esta explicación):
+
+```java
+public static <T> Resultado<T> ok(T valor, String mensaje, EstadoPatio estado);
+public static Resultado<Void> okSinValor(String mensaje, EstadoPatio estado);
+public static <T> Resultado<T> rechazo(CodigoResultado codigo, String mensaje, EstadoPatio estado);
+public static <T> Resultado<T> datosInvalidos(ErrorCampo[] errores, String mensaje, EstadoPatio estado);
+```
+
+ok exige valor no null; okSinValor construye OK/null; rechazo rechaza OK y construye
+fallo/null/errores vacíos (DATOS_INVALIDOS permitido sin errores para solicitud null).
+datosInvalidos fija código DATOS_INVALIDOS y copia errores, admitiendo arreglo vacío.
+Constructor público sólo comprueba invariantes genéricas: referencias obligatorias,
+mensaje no blank, exito iff OK, fallo implica valor null, errores sin nulls/duplicados
+ordenados por ordinal, sólo DATOS_INVALIDOS permite errores. Constructor OK/null
+es legal incluso para T distinto de Void; no puede inferir T ni operación. M06
+usa fábricas y prueba correspondencia valor/estado por operación.
+
+| TipoEvento | candidato | Códigos permitidos | Reglas verificables del DTO |
+|---|---|---|---|
+| LLEGADA | no null | OK, COLA_LLENA, PLACA_DUPLICADA, DATOS_INVALIDOS | OK exige Vehiculo no null; no valida campos crudos ni equivalencia candidato/valor |
+| LLEGADA | null | NO_ENCONTRADO únicamente | Agotamiento; Resultado fallido ya obliga valor null |
+| SALIDA | null | OK, COLA_VACIA | OK exige Vehiculo no null |
+| SALIDA | no null | Ninguno | IllegalArgumentException |
+
+Tipo/resultado no null. No se admite NO_ENCONTRADO con candidato. M07 verifica
+que el dataset válido no genere DATOS_INVALIDOS, que el candidato sea exactamente
+la fila intentada y que el cursor/PRNG avancen según contrato. La política de
+consumir rechazos representa llegadas logísticas rechazadas, no pérdida accidental.
+Con c=8, cargar previamente8 filas provoca PLACA_DUPLICADA en los primeros8 intentos
+de llegada, con candidato visible; cursor avanza. Prueba integral obligatoria M07
+y advertencia de UI, sin cambiar precedencia ni inventar reintentos.
+
+Cada acceso copia: errores() O(e), celdas() O(c), ordenFifo() O(n), registros() O(h).
+Obtener una sola copia antes de iterar; llamar al accesor en cada iteración produce
+costo cuadrático. Ejemplo (consumo de DTO disponible, no aplicación gráfica):
+
+```java
+CeldaArreglo[] celdas = estado.celdas();
+for (CeldaArreglo celda : celdas) { /* presentar celda */ }
+Vehiculo[] fifo = estado.ordenFifo();
+RegistroAtencion[] registros = reporte.registros();
+```
+
+AUD-15: en M10 incluir leyenda «FRENTE indica próxima atención; con cola vacía
+apunta a una celda libre». AUD-16: M06 adapta consola por SolicitudRegistro y prueba
+Locale turco; no modificar Vehiculo.toUpperCase en HF01. AUD-13: historial manual
+auxiliar justificado por RF-06; aprobación académica sigue pendiente, sin lista enlazada.
+
 
 ## 4. Operaciones, resultados y atomicidad
 
@@ -485,54 +538,3 @@ E1/E2 sobre HEAD final, merge y etiqueta autorizados siguen pendientes.
 No se presupone compatibilidad de cambios futuros: modificar firmas/campos o
 semántica tras aprobación requiere PR revisado por ambos; después de M08 sólo
 cambios aditivos compatibles. Cambios incompatibles requieren versión mayor.
-
-### 3.3 Precisiones HF01: fábricas, eventos y costo de acceso
-
-Firmas estáticas de Resultado (E=ErrorCampo[], S=EstadoPatio sólo en esta explicación):
-
-```java
-public static <T> Resultado<T> ok(T valor, String mensaje, EstadoPatio estado);
-public static Resultado<Void> okSinValor(String mensaje, EstadoPatio estado);
-public static <T> Resultado<T> rechazo(CodigoResultado codigo, String mensaje, EstadoPatio estado);
-public static <T> Resultado<T> datosInvalidos(ErrorCampo[] errores, String mensaje, EstadoPatio estado);
-```
-
-ok exige valor no null; okSinValor construye OK/null; rechazo rechaza OK y construye
-fallo/null/errores vacíos (DATOS_INVALIDOS permitido sin errores para solicitud null).
-datosInvalidos fija código DATOS_INVALIDOS y copia errores, admitiendo arreglo vacío.
-Constructor público sólo comprueba invariantes genéricas: referencias obligatorias,
-mensaje no blank, exito iff OK, fallo implica valor null, errores sin nulls/duplicados
-ordenados por ordinal, sólo DATOS_INVALIDOS permite errores. Constructor OK/null
-es legal incluso para T distinto de Void; no puede inferir T ni operación. M06
-usa fábricas y prueba correspondencia valor/estado por operación.
-
-| TipoEvento | candidato | Códigos permitidos | Reglas verificables del DTO |
-|---|---|---|---|
-| LLEGADA | no null | OK, COLA_LLENA, PLACA_DUPLICADA, DATOS_INVALIDOS | OK exige Vehiculo no null; no valida campos crudos ni equivalencia candidato/valor |
-| LLEGADA | null | NO_ENCONTRADO únicamente | Agotamiento; Resultado fallido ya obliga valor null |
-| SALIDA | null | OK, COLA_VACIA | OK exige Vehiculo no null |
-| SALIDA | no null | Ninguno | IllegalArgumentException |
-
-Tipo/resultado no null. No se admite NO_ENCONTRADO con candidato. M07 verifica
-que el dataset válido no genere DATOS_INVALIDOS, que el candidato sea exactamente
-la fila intentada y que el cursor/PRNG avancen según contrato. La política de
-consumir rechazos representa llegadas logísticas rechazadas, no pérdida accidental.
-Con c=8, cargar previamente8 filas provoca PLACA_DUPLICADA en los primeros8 intentos
-de llegada, con candidato visible; cursor avanza. Prueba integral obligatoria M07
-y advertencia de UI, sin cambiar precedencia ni inventar reintentos.
-
-Cada acceso copia: errores() O(e), celdas() O(c), ordenFifo() O(n), registros() O(h).
-Obtener una sola copia antes de iterar; llamar al accesor en cada iteración produce
-costo cuadrático. Ejemplo (consumo de DTO disponible, no aplicación gráfica):
-
-```java
-CeldaArreglo[] celdas = estado.celdas();
-for (CeldaArreglo celda : celdas) { /* presentar celda */ }
-Vehiculo[] fifo = estado.ordenFifo();
-RegistroAtencion[] registros = reporte.registros();
-```
-
-AUD-15: en M10 incluir leyenda «FRENTE indica próxima atención; con cola vacía
-apunta a una celda libre». AUD-16: M06 adapta consola por SolicitudRegistro y prueba
-Locale turco; no modificar Vehiculo.toUpperCase en HF01. AUD-13: historial manual
-auxiliar justificado por RF-06; aprobación académica sigue pendiente, sin lista enlazada.

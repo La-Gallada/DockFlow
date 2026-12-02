@@ -51,8 +51,8 @@ Esto no demuestra corrección de los casos todavía fuera de cobertura.
 ## Límites y evolución autorizada
 
 El contrato tiene un [candidato M04](CONTRATO_INTEGRACION.md), **sin aprobación**.
-Esta entrega es documental: no se materializan aún interfaces/DTO ni se corrigen
-validaciones o algoritmos destinados a M05/M06. E2 es
+M04-HF01 materializa dos interfaces, tres enums y nueve records con pruebas.
+No implementa validaciones del servicio ni algoritmos destinados a M05/M06. E2 es
 responsable de la UI en sus milestones. El arranque `javafx:run` queda NOT RUN
 hasta contar con una clase ejecutable: compilar un módulo vacío no equivale a
 ejecutar JavaFX. Tampoco se ha definido modularidad JPMS (`module-info.java`);
@@ -66,7 +66,11 @@ se implementará en M07. El contrato especifica construcción, un solo hilo llam
 snapshots copiados y confirmaciones a cargo de E2. El acceso legado al motor no
 forma parte de la API propuesta. No hay nuevas capas ni dependencias.
 
-Las ocho operaciones de servicio, cuatro de simulación y doce tipos están
-documentados, no implementados. M04 sigue abierto: falta auditoría independiente,
-aprobaciones E1/E2 y materializar/probar DTO antes de su cierre conforme al roadmap.
+Las ocho operaciones de servicio y cuatro de simulación están declaradas sin
+implementaciones. Los doce tipos se materializaron y probaron. Auditoría M04-AUD01
+realizada con condiciones; revisión final HF01 y aprobaciones E1/E2 pendientes.
 Los briefs M05/M06 son preparación documental, no autorización para ejecutarlos.
+
+Vehiculo es final (único cambio autorizado HF01). ValidacionDto es un helper interno
+no público para comprobaciones estructurales; no agrega una capa ni validador de negocio.
+DT-40: dataset único/carga en M06; simulador/consola/integrales en M07.

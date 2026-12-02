@@ -68,6 +68,5 @@ Estados: Abierto · En curso · Resuelto · Aceptado.
 R-01/R-02 permanecen abiertos hasta contrato aprobado y backend integrado. R-12
 (historial auxiliar) no se considera aprobado por el docente al redactarlo aquí.
 R-05/R-13 continúan pendientes. No se resuelven H-09/H-10 ni otros defectos por
-el solo hecho de proponer códigos. Firma de interfaces, DTO/JavaDoc y tests de
-constructores del roadmap siguen pendientes dentro de M04, antes de su cierre.
-
+el solo hecho de proponer códigos. Interfaces, DTO/JavaDoc y tests de constructores se materializaron en HF01;
+revisión final y aprobaciones E1/E2 siguen pendientes antes del cierre.

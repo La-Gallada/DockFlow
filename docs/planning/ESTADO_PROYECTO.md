@@ -1,6 +1,6 @@
 # Estado del proyecto
 
-**Última actualización:** 2026-12-02 — M01–M03 cerrados; M04 publicado en PR #4: READY FOR CONTRACT REVIEW.
+**Última actualización:** 2026-12-02 — M01–M03 cerrados; M04-HF01 materializado y validado localmente; pendiente CI final/revisión.
 
 ## 1. Milestone actual
 
@@ -10,7 +10,7 @@
 | M01 — Preservación del código original | **Cerrado**, PR #1 integrado mediante merge commit y verificado |
 | M02 — Repositorio y build reproducible | **Cerrado**, PR #2 integrado mediante merge commit y verificado |
 | M03 — Arquitectura multimódulo | **Cerrado**, PR #3 integrado mediante merge commit y verificado |
-| M04 — Contrato de integración | **READY FOR CONTRACT REVIEW**, PR #4 abierto; no aprobado ni cerrado |
+| M04 — Contrato de integración | HF01 validado localmente; PR #4 abierto, sin aprobación final ni cierre |
 | M05–M15 | No iniciados; briefs M05/M06 preparados sin ejecutar |
 
 ## 2. Estado real del repositorio local
@@ -19,8 +19,8 @@
 - PR #3 merged mediante merge commit; HEAD/base y CI de referencia verificados.
 - Rama actual: `backend/m04-contrato-integracion`, creada desde main limpio.
 - original-import intacta; importación original alcanzable desde main.
-- M04 sólo documentación: candidato, decisiones, cobertura y briefs; código y dependencias intactos.
-- Evidencias actuales: §14. Secciones anteriores conservan sus estados históricos.
+- M04-HF01: dos interfaces, tres enums, nueve records y pruebas; Vehiculo final aislado. Motor/servicio legado/dependencias intactos.
+- Evidencias actuales: §15 y M04_HF01_TRAZABILIDAD.md. Secciones anteriores conservan sus estados históricos.
 
 ## 3. Estado del código original
 
@@ -495,3 +495,28 @@ interfaces/DTO y pruebas dentro de M04 antes de su cierre. No se creó contrato-
 ni se inició M05/M06. El visto bueno técnico de CI no representa aprobación humana
 ni prueba del comportamiento contractual todavía inexistente.
 
+## 15. M04-HF01 — auditoría aplicada y materialización
+
+Reporte original M04-AUD01 leído íntegramente;21 secciones confirmadas. No se
+versiona el adjunto que contiene una ruta personal. Hallazgos y evidencia completa:
+[M04_HF01_TRAZABILIDAD](M04_HF01_TRAZABILIDAD.md), AUD-01..18 sin omisiones.
+
+Inicio verificado: HEAD5eee1c6511bfed7c44dfe6526b4c4950b66df993, base/main
+d5c1217dee58279f1a46196ecf36cbd2c3f416f2, rama existente limpia y PR #4 abierto.
+Autorización técnica: final de Vehiculo y DT-40 (dataset/carga completos M06,
+simulador/consola/integrales M07). No representa aprobación final de E1/E2.
+
+PASS local: core y reactor clean verify,160 pruebas (154 nuevas+6 originales),
+0 fallos,0 errores,0 omitidas; dependency:tree sin JavaFX; Enforcer PASS; doclint
+PASS; cuatro arreglos con copias probadas en constructor/accesor; firmas y constantes
+por reflexión; I1–I11 con negativos; Vehiculo sólo final. No se alteran algoritmos,
+Gestor, consola, seis tests anteriores, POM, wrapper ni workflow. Los100000 pasos
+reportados por Claude son un arnés temporal externo, no suite versionada del proyecto.
+
+Original-import conserva objeto785c6f46b2bd1ddbb80c594a01852176dbb21391 y destino
+5e16c0a41a6338c36adf69f81f44aecc4e9ac2c4; seis blobs y SHA256 revalidados.
+No nuevas etiquetas. CI final/publicación de esta actualización pendientes.
+
+El trabajo funcional de AUD-01/02/11/16/17 se implementará en M06; AUD-07 y cursor
+real en M07; AUD-12 control ampliado en M05; AUD-15 leyenda visual en M10.
+R-12/13 y créditos siguen pendientes. M04 no cerrado; no se inicia otro milestone.

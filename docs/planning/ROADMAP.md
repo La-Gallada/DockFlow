@@ -227,4 +227,3 @@ M00 → M01 → M02 → M03 → M04 → M05 → M06 → M07 → M08 ══ BACKE
 - **Pruebas:** arranque en máquina limpia.
 - **Entregables:** release `v1.0`, guion de defensa.
 - **Commit sugerido:** `chore(m15): prepara empaquetado y release v1.0`
-

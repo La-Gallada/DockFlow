@@ -93,7 +93,6 @@ PASS documental: RF-01..06 tienen operación, tipos y criterio visual. No se mod
 el estado funcional de las tablas anteriores por esta propuesta. Dataset propuesto
 15 registros válidos/únicos supera12; no se implementó ni demuestra por sí solo
 estados diversos o cobertura de casos límite. Java21 y cero dependencia JavaFX en
-core preservados. Pruebas DTO/servicio contractual: NOT RUN, aún no materializados.
+core preservados. HF01: DTO y firmas materializados y probados; servicio/simulador NOT RUN, todavía sin implementar.
 
 DT-40 resuelta en HF01: dataset productivo15 y DatosDemostracionTest en M06; M07 consume esa única definición. AUD-15: checklist M10 exige leyenda FRENTE libre en vacío. AUD-07: M07 prueba carga previa8 seguida de8 llegadas duplicadas con candidato visible.
-

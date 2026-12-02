@@ -1,4 +1,4 @@
-# Compilación reproducible — M03
+# Compilación reproducible — evidencia M03 y actualización M04-HF01
 
 Validación local: 2026-12-02. M02 está integrado mediante PR #2, merge
 `9c3468a8bbbba0fcf573fc28cde751bb3f53eac3`. La versión M02 de este documento
@@ -146,3 +146,10 @@ publicados sobre HTTPS, no firmas OpenPGP. No se versionaron distribuciones ni c
 - [JUnit 5.13.4](https://docs.junit.org/5.13.4/user-guide/).
 - [JavaFX con Maven](https://openjfx.io/openjfx-docs/maven).
 - [JavaFX 21.0.13 en Central](https://repo.maven.apache.org/maven2/org/openjfx/javafx-controls/21.0.13/).
+
+## Validación actual M04-HF01
+
+La evidencia M03 anterior es histórica. El hotfix añade pruebas de DTO y firmas sin
+cambiar POM, dependencias, wrapper ni CI. Comandos actuales: los mismos clean verify
+de core y reactor. Resultados de la suite y CI final: [trazabilidad HF01](planning/M04_HF01_TRAZABILIDAD.md).
+JavaDoc contractual se verificó con JDK21 y doclint, en un directorio temporal.
