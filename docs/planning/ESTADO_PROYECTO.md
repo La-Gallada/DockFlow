@@ -1,6 +1,6 @@
 # Estado del proyecto
 
-**Última actualización:** 2026-12-02 — M01 integrado y cerrado; M02 validado localmente, pendiente de publicación y revisión.
+**Última actualización:** 2026-12-02 — M01 cerrado; M02 publicado en PR #2, READY FOR REVIEW.
 
 ## 1. Milestone actual
 
@@ -8,7 +8,7 @@
 |---|---|
 | M00 — Auditoría y planificación | Completado; arranque autorizado por la orden de M01 |
 | M01 — Preservación del código original | **Cerrado**, PR #1 integrado mediante merge commit y verificado |
-| M02 — Repositorio y build reproducible | Validado localmente; publicación y revisión pendientes |
+| M02 — Repositorio y build reproducible | **READY FOR REVIEW**, PR #2 abierto; integración no autorizada todavía |
 | M03–M15 | No iniciados |
 
 ## 2. Estado real del repositorio local
@@ -320,8 +320,10 @@ parcial y fallo de consola ante EOF. La salida se verificó con stdout/stderr UT
 - El commit que incorpora esta sección documenta el build y el cierre de M01;
   su hash se obtiene en el historial, sin autorreferencias imposibles.
 
-Estado de publicación al redactar: pendiente de push exclusivo de la rama M02 y
-creación de su PR hacia main. No se autoriza fusionarlo. Riesgos pendientes:
+Publicación realizada exclusivamente en backend/m02-build-reproducible. PR abierto:
+[M02: repositorio y build reproducible con Java 21](https://github.com/La-Gallada/DockFlow/pull/2).
+Base main; sin fusionar. No se publicaron referencias internas ni artefactos.
+Riesgos pendientes:
 créditos nominales y consentimiento, revisión del director, cobertura automatizada
 y portabilidad nativa pendientes. El paquete de distribución del wrapper sólo
 publica SHA-1; se contrastó por HTTPS y se compararon los scripts oficiales.
@@ -329,3 +331,18 @@ Maven sí está protegido por SHA-512 oficial y SHA-256 fijado. Firmas OpenPGP: 
 
 No se modificaron configuraciones globales, paquetes, motor ni reglas de negocio.
 No se creó arquitectura multimódulo ni funcionalidades de M03.
+
+### Registro final de publicación de M02
+
+Commit documental principal: e392bea440999befef634dcd09badd1698eb26d2.
+Este último commit documental registra el URL del PR después de su creación;
+no cambia el build validado ni la normalización. Su hash se obtiene con git log -1
+al entregar el reporte, evitando autorreferencias. Se publica con push normal sólo
+en la misma rama M02 y se comprueba coincidencia del HEAD local/remoto.
+
+main permanece en 144672aa2fc0246ad7762ac2a421a6d890b01650; la etiqueta original-import
+permanece en el objeto 785c6f46b2bd1ddbb80c594a01852176dbb21391 y apunta a
+5e16c0a41a6338c36adf69f81f44aecc4e9ac2c4. El PR #1 está merged; el PR #2 queda abierto.
+
+Veredicto M02: READY FOR REVIEW. La aprobación e integración quedan pendientes.
+No se inició M03. No se eliminó el respaldo privado de M01.
