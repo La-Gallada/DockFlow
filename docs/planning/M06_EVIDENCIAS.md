@@ -161,3 +161,29 @@ logs con información personal, artefactos, respaldos ni referencias internas.
 Pendientes: revisión/integración M06, simulación M07, traspaso M08, UI E2, R-12/R-13,
 créditos nominales R-05 y configuración administrativa DT-33. Ninguna aprobación
 docente o atribución se infiere del resultado técnico.
+
+## Publicación, clon y CI verificados
+
+PR [#6](https://github.com/La-Gallada/DockFlow/pull/6), abierto hacia main,
+base b912194051ebb002a77ea6c47594625ea0b830ae. Publicación explícita sólo de rama
+backend/m06-servicios-validaciones-dataset, sin force-push ni otras referencias.
+
+Clon independiente de `ea2c1e335abb364993bf2cde0dcac84b361c55fb` mediante
+`git clone --no-local --single-branch --no-tags`: PASS reactor401/0/0/0,
+AST23 fuentes y autoprueba6 negativos/2 positivos; árbol limpio. No comparte
+objetos ni artefactos generados; reutiliza caché Maven del entorno, por lo que
+no es una prueba de caché vacía.
+
+CI [46970651365](https://github.com/La-Gallada/DockFlow/actions/runs/46970651365)
+sobre ese mismo commit: PASS Linux28s y Windows39s. Logs contrastados:401/0/0/0
+para core independiente y reactor en ambos sistemas; AST y self-test PASS.
+Este commit documental registra resultados ya observados. Su propia CI se verifica
+antes del reporte final y queda enlazada en el PR, sin autorreferencias de hash.
+
+PASS privacidad y exclusión de artefactos. Blobs de fuentes con LF; copia local
+alineada con esos mismos blobs sin cambios semánticos. Las dos etiquetas mantienen
+los objetos/destinos documentados local y remotamente; importación y contrato son
+alcanzables desde main. Contrato congelado idéntico al de contrato-v1.0.
+
+READY FOR REVIEW técnico sobre el commit validado; publicación final sujeta a
+confirmación de CI del último commit documental. No se fusiona M06 ni se inicia M07.
