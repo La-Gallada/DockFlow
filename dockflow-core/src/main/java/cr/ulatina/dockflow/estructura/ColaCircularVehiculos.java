@@ -136,6 +136,66 @@ public class ColaCircularVehiculos {
     }
 
     /**
+     * Busca la primera placa exacta en orden FIFO, únicamente entre celdas ocupadas.
+     * No normaliza ni valida formatos: recibe la placa ya normalizada.
+     * @param placa clave exacta; null o vacía no encuentra coincidencia
+     * @return índice físico de la primera coincidencia o -1
+     * @implNote O(n) comparaciones, O(1) espacio; con longitud no acotada L, O(n*L).
+     */
+    public int buscarPorPlaca(String placa) {
+        if (placa == null || placa.isEmpty()) {
+            return -1;
+        }
+        int indice = frente;
+        for (int posicion = 0; posicion < cantidad; posicion++) {
+            if (arreglo[indice].getPlaca().equals(placa)) {
+                return indice;
+            }
+            indice = (indice + 1) % capacidad;
+        }
+        return -1;
+    }
+
+    /** @return último índice ocupado o -1 si vacía; tiempo y espacio O(1). */
+    public int getIndiceUltimo() {
+        return estaVacia() ? -1 : (fin == 0 ? capacidad - 1 : fin - 1);
+    }
+
+    /**
+     * Traduce un índice físico a posición FIFO base cero sin modificar la cola.
+     * @param indiceFisico índice del arreglo
+     * @return posición lógica o -1 si está fuera de rango o libre; O(1)
+     */
+    public int obtenerPosicionLogica(int indiceFisico) {
+        if (indiceFisico < 0 || indiceFisico >= capacidad || arreglo[indiceFisico] == null) {
+            return -1;
+        }
+        int distancia = indiceFisico - frente;
+        return distancia < 0 ? distancia + capacidad : distancia;
+    }
+
+    /**
+     * Comprueba invariantes estructurales sin mutar; O(c) tiempo y O(1) espacio.
+     * Uso diagnóstico de paquete: no se invoca desde encolar/desencolar O(1).
+     * Las pruebas contrastan además snapshots FIFO con un oráculo independiente.
+     */
+    boolean invariantesValidas() {
+        if (capacidad <= 0 || arreglo.length != capacidad || cantidad < 0 || cantidad > capacidad
+                || frente < 0 || frente >= capacidad || fin < 0 || fin >= capacidad
+                || fin != ((long) frente + cantidad) % capacidad) {
+            return false;
+        }
+        for (int i = 0; i < capacidad; i++) {
+            int distancia = i - frente;
+            if (distancia < 0) distancia += capacidad;
+            if ((arreglo[i] != null) != (distancia < cantidad)) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    /**
      * Retorna una copia del arreglo interno para inspección/visualización.
      * Tiempo y espacio adicional O(c); sus elementos Vehiculo son inmutables.
      */
