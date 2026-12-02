@@ -91,7 +91,7 @@ reejecutadas en este hotfix. No se incorporó el arnés al proyecto.
 | original-import | PASS: objeto/destino y seis blobs/SHA-256 contrastados |
 | Servicio/simulador/dataset productivo | NOT RUN: no implementados ni iniciados |
 | Clon limpio nuevo | NOT RUN: validación local y CI sobre checkout GitHub |
-| CI final | Pendiente de publicar actualización de PR #4; ver ESTADO_PROYECTO y reporte final |
+| CI | PASS run46961766144, HEAD551686a; Linux28s/Windows39s y160/0/0/0. La CI del último commit documental se informa en PR/reporte final |
 
 Comandos desde raíz:
 
@@ -125,3 +125,6 @@ Pendientes humanos: aprobación escrita E1/E2 sobre HEAD final, revisión final,
 autorización de integración/etiqueta; docente para historial/modelo de nodos,
 créditos nominales y configuración de protección. No se fusiona PR #4 ni se crea
 contrato-v1.0. No se inició M05/M06/M07 ni se desarrolló UI.
+
+Publicación verificada en PR #4; commit de resultados551686a908dee41f12cbc5bafa503b464b7dfecc.
+Veredicto: READY FOR FINAL CONTRACT REVIEW. M04 no cerrado; no hay contrato-v1.0.

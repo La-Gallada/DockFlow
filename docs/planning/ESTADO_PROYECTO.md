@@ -1,6 +1,6 @@
 # Estado del proyecto
 
-**Última actualización:** 2026-12-02 — M01–M03 cerrados; M04-HF01 materializado y validado localmente; pendiente CI final/revisión.
+**Última actualización:** 2026-12-02 — M01–M03 cerrados; M04-HF01 publicado y CI aprobada: READY FOR FINAL CONTRACT REVIEW.
 
 ## 1. Milestone actual
 
@@ -10,7 +10,7 @@
 | M01 — Preservación del código original | **Cerrado**, PR #1 integrado mediante merge commit y verificado |
 | M02 — Repositorio y build reproducible | **Cerrado**, PR #2 integrado mediante merge commit y verificado |
 | M03 — Arquitectura multimódulo | **Cerrado**, PR #3 integrado mediante merge commit y verificado |
-| M04 — Contrato de integración | HF01 validado localmente; PR #4 abierto, sin aprobación final ni cierre |
+| M04 — Contrato de integración | **READY FOR FINAL CONTRACT REVIEW**, PR #4 abierto; aprobación E1/E2 y cierre pendientes |
 | M05–M15 | No iniciados; briefs M05/M06 preparados sin ejecutar |
 
 ## 2. Estado real del repositorio local
@@ -515,8 +515,25 @@ reportados por Claude son un arnés temporal externo, no suite versionada del pr
 
 Original-import conserva objeto785c6f46b2bd1ddbb80c594a01852176dbb21391 y destino
 5e16c0a41a6338c36adf69f81f44aecc4e9ac2c4; seis blobs y SHA256 revalidados.
-No nuevas etiquetas. CI final/publicación de esta actualización pendientes.
+No nuevas etiquetas. Publicación HF01 y CI verificadas; detalle al final de esta sección.
 
 El trabajo funcional de AUD-01/02/11/16/17 se implementará en M06; AUD-07 y cursor
 real en M07; AUD-12 control ampliado en M05; AUD-15 leyenda visual en M10.
 R-12/13 y créditos siguen pendientes. M04 no cerrado; no se inicia otro milestone.
+
+### Publicación HF01 y CI
+
+PR [#4](https://github.com/La-Gallada/DockFlow/pull/4) actualizado, abierto y sin
+fusionar. Rama local/remota backend/m04-contrato-integracion publicada mediante
+push explícito, sin force-push ni referencias internas.
+Commit de resultados: `551686a908dee41f12cbc5bafa503b464b7dfecc`.
+[CI 46961766144](https://github.com/La-Gallada/DockFlow/actions/runs/46961766144):
+PASS Linux28s y Windows39s; logs verifican160 pruebas/0 fallos/0 errores/0 omitidas
+en core independiente y reactor. El commit documental que incorpora esta evidencia
+no cambia código/tests/configuración; su CI se contrasta después del push y se
+registra en PR/reporte final, sin una autorreferencia imposible en este archivo.
+
+**READY FOR FINAL CONTRACT REVIEW.** Los siete P1 tienen corrección M04 y los18
+hallazgos están trazados. M04 no cerrado: faltan aprobación explícita escrita E1/E2
+sobre HEAD final, integración y etiqueta autorizadas. R-12/R-13/autoría siguen
+pendientes. No se iniciaron M05/M06/M07. No se publicó el adjunto con ruta personal.
