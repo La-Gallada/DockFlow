@@ -1,6 +1,6 @@
 # Estado del proyecto
 
-**Última actualización:** 2026-12-02 — M01–M04 cerrados; M05 publicado en PR #5, validaciones PASS: READY FOR REVIEW.
+**Última actualización:** 2026-12-02 — M01–M07 cerrados; M08-B documental en revisión, aceptación real E2 pendiente.
 
 ## 1. Milestone actual
 
@@ -11,16 +11,17 @@
 | M02 — Repositorio y build reproducible | **Cerrado**, PR #2 integrado mediante merge commit y verificado |
 | M03 — Arquitectura multimódulo | **Cerrado**, PR #3 integrado mediante merge commit y verificado |
 | M04 — Contrato de integración | **Cerrado**, confirmación conjunta del director, PR #4 merged y contrato-v1.0 verificados |
-| M05 | **READY FOR REVIEW**, PR #5 abierto; integración pendiente |
-| M06–M15 | No iniciados |
+| M05–M07 | **Cerrados**, PR #5/#6/#7 integrados y verificados |
+| M08 | **Abierto**, paquete documental para aceptación E2; sin backend-v1.0 |
+| M09–M15 | No iniciados |
 
-## 2. Estado real del repositorio local
+## 2. Estado de referencia y trabajo M08-B
 
-- main y origin/main: `14b199097336bf0708d95f79d8485b7d1e61c562`, merge de PR #4.
-- Rama M05: `backend/m05-consolidacion-algoritmica`, creada desde main limpio.
-- contrato-v1.0 publicada sobre el merge M04; original-import intacta y alcanzable.
-- Motor con consultas y JavaDoc; operaciones originales, servicio legado y contrato preservados.
-- Evidencias vigentes: M04_APROBACION.md y M05_EVIDENCIAS.md. Secciones previas son historia.
+- Main local/origin/main al inicio: 927b5477e07f92ccb9fb863041d8d5ca627f8ef3, merge PR #7.
+- Rama M08-B: backend/m08-traspaso-backend, creada desde main limpio y CI46976108160 PASS.
+- Backend completo según contrato; M08 sigue abierto por aceptación E2 y cierre posterior.
+- Sólo comentarios JavaDoc/documentación cambian; etiquetas históricas intactas.
+- Estado y evidencia vigentes: TRASPASO_BACKEND.md; las secciones9–23 son históricas.
 ## 3. Estado del código original
 
 - Conservado fuera del repositorio: `<ZIP_ORIGINAL>` (SHA-256 `8bfd2a7b…a7971`), sin modificaciones.
@@ -609,3 +610,19 @@ CI46974668132 PASS Windows43s/Linux42s,429/0/0/0 en core y reactor por SO.
 Ver M07_EVIDENCIAS.md. El HEAD documental final se comprueba también en CI y se
 registra en el PR/reporte. M07 listo para revisión, sin fusionar. M08 no iniciado;
 no se declara BACKEND READY ni se crea backend-v1.0. Pendientes humanos conservados.
+
+## 24. Cierre M07 y preparación de traspaso M08-B
+
+M07 integrado mediante927b5477e07f92ccb9fb863041d8d5ca627f8ef3, main sincronizado,
+429/0/0/0 sobre el merge y CI46976108160 PASS Windows/Linux. Auditoría M08-AUD01
+recibida del director: condiciones documentales,0 P0/P1; evidencia externa atribuida
+sin publicar rutas privadas ni incorporarla al conteo JUnit.
+M08-01 JavaDoc corregido sólo en comentarios. Seis documentos de integración,
+requisitos, pruebas, notas, traspaso y prompt E2 preparados. M08-03/04/05 documentados.
+M08-06 aceptación real E2 PENDIENTE: vista mínima, commit, arranque, resultados,
+confirmación y autorización posterior del director sin completar artificialmente.
+No se inicia M09, no UI, no release ni backend-v1.0. Detalle en TRASPASO_BACKEND.md.
+
+Validación M08-B: core/reactor PASS, 429/0/0/0; AST/autoprueba/Enforcer PASS;
+ejemplo de integración y ConsolaDemo PASS. Doclint completo genera 52 advertencias
+(exit 0; -Werror FAIL); criterio 7 parcial. CI final y PR se registran en el PR de la rama.

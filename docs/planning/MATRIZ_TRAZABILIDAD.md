@@ -3,7 +3,7 @@
 Estados: **CUMPLE** · **CUMPLE PARCIALMENTE** · **NO CUMPLE** · **NO VERIFICADO**.
 Estado ejecutable M03; cobertura contractual candidata M04 (2026-12-02). Las referencias de línea heredadas de M00 describen el original; la ubicación actual está en docs/ARCHITECTURE.md. Contrato M04 aprobado por confirmación conjunta; no equivale a servicio implementado.
 
-## 1. Requisitos funcionales
+## 1. Requisitos funcionales (tabla histórica; estado vigente en §11)
 
 | ID | Requisito oficial | Evidencia actual | Estado actual | Brecha | Milestone | Contrato | Prueba prevista |
 |---|---|---|---|---|---|---|---|
@@ -133,3 +133,15 @@ patio sin cambios y cursor consumido. DT-36 implementada; DT-40 dataset único M
 reutilizado. RF-01..04/06 backend preservados por401 pruebas previas sin cambios.
 ConsolaDemo ejecuta escenarios circulares e integrales, reporte15 y agotamiento;
 GUI académica y traspaso E2 no declarados completos. Ver M07_EVIDENCIAS.md.
+
+## 11. Estado vigente M08-B
+
+Las tablas iniciales conservan la evolución histórica. Backend RF-01/02/03 y
+operaciones de RF-04/05/06 implementados y probados; GUI RF-04/05 y confirmación
+RF-06 pendientes E2. DAT-01 CUMPLE backend: quince filas válidas únicas, casos
+límite en tests separados. CP-01..04/X1..X4 PASS en suites versionadas,429 ejecuciones.
+Interfaz §5 todavía NO CUMPLE como producto; especificación verificable en
+[UI_REQUIREMENTS](../UI_REQUIREMENTS.md), RF-01..06 con milestones M09–M12.
+Criterios M08: 1–6 y 8 con evidencia técnica; 7 parcial por 52 advertencias de JavaDoc; 9 notas preparadas para
+revisión;10 aceptación E2 PENDIENTE. Ver TRASPASO_BACKEND.md para estados exactos.
+No confundir la sonda temporal externa con interfaz productiva ni aceptación gráfica.

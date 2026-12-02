@@ -109,3 +109,23 @@ independientes probados. El simulador es secuencial y no tiene parada automátic
 futura UI controla los pasos. Pruebas deterministas no prueban todas las secuencias.
 R-12/R-13, créditos y DT-33 siguen pendientes. R-01/R-02: traspaso formal sólo M08,
 con aceptación E2 real; no se declara BACKEND READY por aprobar pruebas M07.
+
+## 8. M08-AUD01 y M08-B — estado vigente
+
+M08-01: comentarios de API actualizados; sin cambios funcionales. M08-02: paquete
+documental preparado para revisión director/E2. M08-03: política recomendada de
+pausa, candidatos consumidos y reinicios independientes en UI_INTEGRATION_GUIDE.
+M08-04: U+2028/U+2029 permitidos junto con texto visible pueden partir visualmente
+reportes; limitación documentada, validador intacto. M08-05: sin Automatic-Module-Name;
+classpath recomendado, revisar antes de JPMS. M08-06: aceptación propia E2 abierta.
+
+H-13 EOF resuelto por M06/M07 y confirmado externamente por Claude. H-04/H-05
+resueltos en backend con429 pruebas y15 registros; H-01/06/07 mantienen componentes
+gráficos pendientes. R-09 sonda externa PASS reportada no cierra aceptación real UI.
+R-12/R-13 siguen pendientes del docente; créditos nominales/consentimiento y DT-33
+siguen abiertos. También GUI, evidencias gráficas, documento técnico, defensa y
+empaquetado. No se convierte una estimación de rúbrica en aprobación académica.
+
+Verificación propia M08-B: doclint sobre todo core produce 52 advertencias de
+documentación incompleta (generación exitosa; -Werror FAIL). Criterio 7 parcial;
+requiere revisión posterior. No atribuir cero advertencias a esta ejecución.

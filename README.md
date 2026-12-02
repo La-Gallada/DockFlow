@@ -8,11 +8,19 @@ accesos ni seguridad real.
 
 ## Estado actual
 
-M01–M06 están integrados. M07 implementa simulación por pasos y está pendiente de revisión/integración. M03 establece la arquitectura Maven multimódulo,
+M01–M07 están integrados. M08-B prepara el traspaso; aceptación real de E2 pendiente. M03 establece la arquitectura Maven multimódulo,
 seis pruebas JUnit de caracterización y CI para Windows/Linux con JDK 21.
 El prototipo es de consola; `dockflow-ui` contiene únicamente infraestructura Maven
 y de recursos, sin aplicación gráfica. `original-import` conserva la entrega
 original intacta. Las próximas fases están en [ROADMAP v2.0](docs/planning/ROADMAP.md).
+
+## Inicio rápido para E2
+
+- [Guía de integración](docs/UI_INTEGRATION_GUIDE.md): entorno, doce operaciones y política de simulación.
+- [Requisitos gráficos](docs/UI_REQUIREMENTS.md): matriz RF-01..06 y criterios visuales.
+- [Pruebas](docs/TESTING.md): comandos y checklist de aceptación.
+- [Traspaso pendiente](docs/planning/TRASPASO_BACKEND.md) y [notas del candidato](docs/planning/BACKEND_RELEASE_NOTES.md).
+- [Prompt futuro para E2](docs/planning/UI_IMPLEMENTATION_PROMPT.md): requiere autorización del milestone; no ejecutar durante M08-B.
 
 ## Requisitos
 
@@ -108,7 +116,7 @@ siguen en la etiqueta. Véase [CREDITOS.md](CREDITOS.md).
 - 429 ejecuciones JUnit locales, incluidas las401 anteriores; no equivalen a prueba formal.
 - Historial auxiliar manual pendiente de aceptación docente; créditos nominales pendientes.
 - Hay simulador por pasos; no hay interfaz gráfica ni paquete de entrega. E2 desarrollará la interfaz.
-- M07 pendiente de revisión; el traspaso M08 requiere autorización posterior.
+- M07 cerrado; M08 sigue abierto y no se declara BACKEND READY.
 
 La normalización a LF y el ajuste del pom de trabajo no modifican la etiqueta
 histórica. No se ha incorporado una licencia propia al proyecto.
