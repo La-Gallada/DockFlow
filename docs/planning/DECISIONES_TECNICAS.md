@@ -96,3 +96,10 @@ el motor, Vehiculo ni DTO. Reporte explícito con escapes y LF; sin reloj.
 Consolas migradas junto al servicio para evitar un commit con llamadores rotos.
 DT-36 simulación sigue pendiente M07. R-12 no obtiene aprobación académica por esta
 implementación. E1 implementa backend; E2 conserva responsabilidad de interfaz.
+
+## Ejecución M07
+
+DT-36 implementada sin alterar contrato: Random.nextBoolean único por paso aleatorio,
+cursor consumido ante rechazo, reset de semilla independiente del patio. DT-40:
+simulador consume exclusivamente DatosDemostracion de M06. No nuevas capas ni
+configuración de dependencias. Auditoría/aceptación E2 corresponde a M08.

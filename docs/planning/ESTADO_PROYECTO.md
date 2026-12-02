@@ -583,3 +583,29 @@ contrato y etiquetas intactos. El commit documental de evidencia se verifica en 
 antes de entregar; su referencia final se registra en PR/reporte.
 M06 listo para revisión técnica, sin fusionar; no se inicia M07. Historial auxiliar
 pendiente de aceptación docente; créditos nominales todavía pendientes.
+
+## 21. Cierre efectivo M06 e inicio autorizado M07
+
+PR #6 MERGED mediante 1f5fba085374755ece069510a31e4df0b2ff3346, tras verificar
+HEAD5215bc57491533717ea057f7e84eb318218b75c0, baseb912194, CI46970980701 PASS
+Windows/Linux, árbol limpio y ambas etiquetas intactas. main local/origin/main
+sincronizados y original-import alcanzable. M06 cerrado por autorización del director.
+Rama backend/m07-simulacion-pruebas-integrales creada desde ese merge.
+
+## 22. Implementación M07
+
+Simulador por pasos y ConsolaDemo implementados; M06 cerrado. PASS local core/reactor
+429/0/0/0 (401 anteriores+28 nuevas); AUD-07 y reinicios independientes. Oráculo M05
+180000 operaciones intacto;20 escenarios M07 contrastan6000 intentos con Random
+separado y servicio manual. AST25 fuentes, self-test6 negativos/2 positivos PASS.
+No se modifica contrato ni etiquetas. Publicación y CI finales en M07_EVIDENCIAS.md.
+M08_AUDIT_BRIEF preparado únicamente; M08 no iniciado, no backend-v1.0, no GUI.
+
+## 23. Publicación M07
+
+PR #7 abierto: https://github.com/La-Gallada/DockFlow/pull/7.
+Clon4fb08554ea6cab6c264eb5f3289bcd977822ce88 PASS429/0/0/0 y AST/autoprueba.
+CI46974668132 PASS Windows43s/Linux42s,429/0/0/0 en core y reactor por SO.
+Ver M07_EVIDENCIAS.md. El HEAD documental final se comprueba también en CI y se
+registra en el PR/reporte. M07 listo para revisión, sin fusionar. M08 no iniciado;
+no se declara BACKEND READY ni se crea backend-v1.0. Pendientes humanos conservados.

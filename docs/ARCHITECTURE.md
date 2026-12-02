@@ -1,4 +1,4 @@
-# Arquitectura Maven y servicio — estado M06
+# Arquitectura Maven y servicio — estado M07
 
 El POM raíz `cr.ulatina.dockflow:dockflow-parent:1.0-SNAPSHOT` agrega dos módulos,
 centraliza Java 21, UTF-8, versiones de plugins y `outputTimestamp`. La gestión
@@ -23,7 +23,7 @@ referencias JavaFX en fuentes y colecciones prohibidas en todas las fuentes prod
 | `core/.../estructura/ColaCircularVehiculos` | Arreglo fijo, índices modulares, FIFO | E1 |
 | `core/.../servicio/GestorPatioLogistico` | Ocho operaciones del contrato v1.0; historial interno manual | E1 |
 | `core/.../consola/` | Menú original y PruebaConsola | E1 |
-| `dockflow-core/src/test/` | 401 ejecuciones: caracterización, invariantes, DTO y servicio | E1 |
+| `dockflow-core/src/test/` | 429 ejecuciones: caracterización, invariantes, DTO y servicio | E1 |
 | `dockflow-ui/pom.xml` y recursos | Infraestructura de dependencia y arranque futuro | E1 (infraestructura), E2 (interfaz futura) |
 
 En la tabla, `core/.../` abrevia `dockflow-core/src/main/java/cr/ulatina/dockflow/`.
@@ -62,12 +62,12 @@ la separación actual es mediante módulos Maven.
 
 UI consumirá PatioLogisticoService y SimuladorPatio del paquete servicio, con DTO
 en servicio.dto. GestorPatioLogistico implementa el servicio desde M06; el simulador determinista
-se implementará en M07. El contrato especifica construcción, un solo hilo llamador,
+se implementó en M07. El contrato especifica construcción, un solo hilo llamador,
 snapshots copiados y confirmaciones a cargo de E2. El acceso legado al motor no
 forma parte de la API contractual. No hay nuevas capas ni dependencias.
 
-Las ocho operaciones de servicio están implementadas; las cuatro de simulación siguen sin implementación. Los doce tipos se materializaron y probaron. Auditoría M04-AUD01
-realizada con condiciones resueltas en HF01 y aceptadas conjuntamente por el equipo según el director. M05 cerrado; M06 implementado y pendiente de revisión.
+Las ocho operaciones de servicio están implementadas; las cuatro de simulación están implementadas desde M07. Los doce tipos se materializaron y probaron. Auditoría M04-AUD01
+realizada con condiciones resueltas en HF01 y aceptadas conjuntamente por el equipo según el director. M05/M06 cerrados; M07 implementado y pendiente de revisión.
 
 Vehiculo es final (único cambio autorizado HF01). ValidacionDto es un helper interno
 no público para comprobaciones estructurales; no agrega una capa ni validador de negocio.
@@ -100,7 +100,7 @@ No hay dependencia del núcleo hacia la UI. Los auxiliares tienen visibilidad de
 paquete y no amplían la API pública. Sólo ocho métodos propios públicos, verificados
 por reflexión. La instancia es secuencial, no singleton. E2 construirá
 `new GestorPatioLogistico(PatioLogisticoService.CAPACIDAD_RECOMENDADA)` y consumirá
-DTO, sin acceso al motor. SimuladorPatioDeterminista aún no existe.
+DTO, sin acceso al motor. SimuladorPatioDeterminista implementado en M07.
 
 Registro valida datos crudos antes de normalizar; consulta/búsqueda delegan al motor.
 Snapshot O(c) incluye físico y FIFO, nunca historial completo. Historial auxiliar
@@ -109,3 +109,14 @@ incluso reingresos. Reporte determinista y dataset fijo de quince registros sin 
 Carga selecciona contra ocupación inicial antes de insertar. Confirmación destructiva
 pertenece a E2. Costos, atomicidad, pruebas y R-12 pendiente en
 [M06_EVIDENCIAS](planning/M06_EVIDENCIAS.md).
+
+## Simulación M07
+
+SimuladorPatioDeterminista depende de PatioLogisticoService y del dataset único M06;
+no depende del motor ni duplica negocio. Mantiene referencia de servicio, arreglo
+privado de solicitudes, cursor y Random explícitamente sembrado. No hay reloj,
+hilos ni bucles automáticos. ConsolaDemo es el llamador de una secuencia finita.
+Rechazos consumen candidato; agotamiento conserva cursor y permite seguir atendiendo.
+Reset del patio no cambia PRNG/cursor, reset de semilla no cambia patio/historial.
+Los dos componentes deben usarse desde un solo hilo. E2 decidirá cuándo invocar o
+pausar pasos desde su futura UI. M08 realizará el traspaso, todavía no autorizado.

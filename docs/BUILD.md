@@ -172,3 +172,15 @@ java tools/VerificarFuentes.java
 Detalle de suites, clon independiente y CI en
 [M06_EVIDENCIAS](planning/M06_EVIDENCIAS.md). Los resultados históricos anteriores
 no se presentan como mediciones nuevas de M06. Arranque gráfico: NOT RUN.
+
+## M07 — comandos y resultados
+
+Mismos clean verify de core/reactor:429/0/0/0 PASS. AST25 fuentes/self-test PASS;
+Enforcer y dependencia sin JavaFX conservados. ConsolaDemo no requiere stdin:
+
+```powershell
+java '-Dstdout.encoding=UTF-8' -cp dockflow-core/target/classes cr.ulatina.dockflow.consola.ConsolaDemo
+```
+
+JavaDoc de las dos clases nuevas con JDK21 y -Xdoclint:all. Clon/CI y limitaciones
+en planning/M07_EVIDENCIAS.md. No se cambian versiones ni dependencias.

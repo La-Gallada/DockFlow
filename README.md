@@ -8,7 +8,7 @@ accesos ni seguridad real.
 
 ## Estado actual
 
-M01–M05 están integrados. M06 implementa el servicio contractual y está pendiente de revisión/integración. M03 establece la arquitectura Maven multimódulo,
+M01–M06 están integrados. M07 implementa simulación por pasos y está pendiente de revisión/integración. M03 establece la arquitectura Maven multimódulo,
 seis pruebas JUnit de caracterización y CI para Windows/Linux con JDK 21.
 El prototipo es de consola; `dockflow-ui` contiene únicamente infraestructura Maven
 y de recursos, sin aplicación gráfica. `original-import` conserva la entrega
@@ -105,10 +105,10 @@ Los comentarios y atribuciones originales se conservan; sus paquetes históricos
 siguen en la etiqueta. Véase [CREDITOS.md](CREDITOS.md).
 
 - Servicio secuencial de un solo hilo; no se promete recuperación ante errores JVM.
-- 401 ejecuciones JUnit locales, incluidas las200 anteriores; no equivalen a prueba formal.
+- 429 ejecuciones JUnit locales, incluidas las401 anteriores; no equivalen a prueba formal.
 - Historial auxiliar manual pendiente de aceptación docente; créditos nominales pendientes.
-- No hay simulador, interfaz gráfica ni paquete de entrega. E2 desarrollará la interfaz.
-- M06 pendiente de revisión; M07 y el traspaso M08 requieren autorización posterior.
+- Hay simulador por pasos; no hay interfaz gráfica ni paquete de entrega. E2 desarrollará la interfaz.
+- M07 pendiente de revisión; el traspaso M08 requiere autorización posterior.
 
 La normalización a LF y el ajuste del pom de trabajo no modifican la etiqueta
 histórica. No se ha incorporado una licencia propia al proyecto.
@@ -142,8 +142,7 @@ Detalles y resultados: [compilación reproducible](docs/BUILD.md) y
 Interfaces, tres enums y nueve records disponibles en core, con validación de
 constructores y copias defensivas. Vehiculo final y motor M05 permanecen intactos.
 GestorPatioLogistico implementa las ocho operaciones; validador interno, historial
-manual y quince datos ficticios compartidos por las consolas. SimuladorPatio sigue
-siendo sólo una interfaz, sin implementación. Evidencia de las operaciones reales:
+manual y quince datos ficticios compartidos por las consolas. SimuladorPatioDeterminista implementa los pasos y reinicio de semilla desde M07. Evidencia de las operaciones reales:
 [M06_EVIDENCIAS](docs/planning/M06_EVIDENCIAS.md).
 
 Contrato aprobado: [CONTRATO_INTEGRACION](docs/CONTRATO_INTEGRACION.md).
@@ -154,4 +153,16 @@ Aprobación conjunta confirmada por el director; M04 integrado y contrato-v1.0 p
 Contrato v1.0 aprobado por confirmación conjunta del director y etiquetado.
 M05 agrega consultas del motor y pruebas de invariantes: 200 ejecuciones JUnit,
 180000 operaciones del oráculo por suite. Ver [evidencia](docs/planning/M05_EVIDENCIAS.md).
-M06 incorpora servicio y dataset; simulador e interfaz permanecen pendientes.
+M06 incorpora servicio y dataset; M07 incorpora simulador. La interfaz permanece pendiente.
+
+## Demostración integral M07
+
+```sh
+java -Dstdout.encoding=UTF-8 -cp dockflow-core/target/classes cr.ulatina.dockflow.consola.ConsolaDemo
+```
+
+Secuencia finita sin entrada interactiva: capacidad3, rechazo y reutilización,
+AUD-07 (carga8 y ocho duplicados),20 pasos con semilla42, quince llegadas, agotamiento,
+vaciado y reporte. En PowerShell se puede entrecomillar `-Dstdout.encoding=UTF-8`.
+Conserva los dos menús/demos anteriores. No sustituye la UI obligatoria ni declara
+BACKEND READY; evidencia en [M07_EVIDENCIAS](docs/planning/M07_EVIDENCIAS.md).

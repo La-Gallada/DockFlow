@@ -124,3 +124,12 @@ PASS; AUD-13 arreglo auxiliar implementado y justificado, aceptación docente pe
 401 ejecuciones JUnit/0 fallos/0 errores/0 omisiones;201 nuevas de operaciones reales,
 no sustituidas por pruebas de DTO. Evidencia y límites en M06_EVIDENCIAS.md.
 No se declara satisfecha la presentación visual ni RF-05 completo.
+
+## 10. Cobertura M07
+
+RF-05 backend: PASS pasos de llegada/salida/aleatorio, semilla y agotamiento;
+interfaz de simulación E2 pendiente. AUD-07 PASS carga8/ocho duplicados visibles,
+patio sin cambios y cursor consumido. DT-36 implementada; DT-40 dataset único M06
+reutilizado. RF-01..04/06 backend preservados por401 pruebas previas sin cambios.
+ConsolaDemo ejecuta escenarios circulares e integrales, reporte15 y agotamiento;
+GUI académica y traspaso E2 no declarados completos. Ver M07_EVIDENCIAS.md.
