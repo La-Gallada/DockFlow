@@ -100,3 +100,12 @@ revisión final y aprobaciones E1/E2 siguen pendientes antes del cierre.
 - R-05/R-13/DT-33: créditos nominales, modelo de celdas y administración pendientes.
 - No GUI ni simulador. El servicio es secuencial; atomicidad de negocio no garantiza
   recuperación ante errores de JVM. Red requerida en primera resolución Maven.
+
+## 7. Revisión M07
+
+AUD-07 resuelto con prueba integral real. Cursor/PRNG avanzan incluso ante rechazos
+según contrato; los candidatos permanecen visibles, sin rollback implícito. Reinicios
+independientes probados. El simulador es secuencial y no tiene parada automática;
+futura UI controla los pasos. Pruebas deterministas no prueban todas las secuencias.
+R-12/R-13, créditos y DT-33 siguen pendientes. R-01/R-02: traspaso formal sólo M08,
+con aceptación E2 real; no se declara BACKEND READY por aprobar pruebas M07.

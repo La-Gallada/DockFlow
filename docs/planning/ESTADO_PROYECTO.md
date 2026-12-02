@@ -591,3 +591,12 @@ HEAD5215bc57491533717ea057f7e84eb318218b75c0, baseb912194, CI46970980701 PASS
 Windows/Linux, árbol limpio y ambas etiquetas intactas. main local/origin/main
 sincronizados y original-import alcanzable. M06 cerrado por autorización del director.
 Rama backend/m07-simulacion-pruebas-integrales creada desde ese merge.
+
+## 22. Implementación M07
+
+Simulador por pasos y ConsolaDemo implementados; M06 cerrado. PASS local core/reactor
+429/0/0/0 (401 anteriores+28 nuevas); AUD-07 y reinicios independientes. Oráculo M05
+180000 operaciones intacto;20 escenarios M07 contrastan6000 intentos con Random
+separado y servicio manual. AST25 fuentes, self-test6 negativos/2 positivos PASS.
+No se modifica contrato ni etiquetas. Publicación y CI finales en M07_EVIDENCIAS.md.
+M08_AUDIT_BRIEF preparado únicamente; M08 no iniciado, no backend-v1.0, no GUI.

@@ -21,6 +21,7 @@ public final class SimuladorPatioDeterminista implements SimuladorPatio {
     private Random generador;
 
     /**
+     * Crea un simulador con cursor inicial cero y generador sembrado explícitamente.
      * @param servicio instancia compartida de la sesión, no nula
      * @param semilla cualquier long; no depende del reloj
      * @throws IllegalArgumentException si servicio es null

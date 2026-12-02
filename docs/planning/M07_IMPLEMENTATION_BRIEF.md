@@ -1,9 +1,9 @@
 # M07 — Brief de simulación, consola y pruebas integrales
 
-Planificación únicamente: M07 NO iniciado. Requiere M06 integrado y autorización
-explícita posterior del director. Fuente vinculante: contrato v1.0 §7 y roadmap.
+M07 implementado para revisión. Se verificaron M06 integrado y autorización
+explícita del director. Fuente vinculante: contrato v1.0 §7 y roadmap.
 
-## Alcance futuro
+## Alcance autorizado
 
 Implementar SimuladorPatioDeterminista en servicio, conforme a SimuladorPatio,
 sin modificar el contrato congelado. Consumir exclusivamente
@@ -24,7 +24,7 @@ el contrato. Crear/adaptar ConsolaDemo para la demostración integral sin UI.
 - Agotamiento, parada y reinicios seguirán literalmente el contrato aprobado;
   no redefinirlos para acomodar la implementación.
 
-## Pruebas y aceptación futura
+## Pruebas y aceptación
 
 Conservar las401 ejecuciones M06. Añadir SimuladorPatioTest y
 EscenariosIntegralesTest con aserciones reales: semilla reproducible, cursor,
@@ -43,3 +43,5 @@ matriz, riesgos y estado. Publicar sólo rama autorizada y PR; no fusionar sin a
 No UI, FXML, CSS, controladores, bases de datos ni cambios del motor/servicio fuera
 de defectos autorizados. R-12 y créditos siguen pendientes. M08 realiza el traspaso
 formal: no declarar BACKEND READY ni aceptación E2 desde este brief.
+
+Resultados reales en M07_EVIDENCIAS.md. No se inicia M08.
