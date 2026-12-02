@@ -1,22 +1,25 @@
 # Estado del proyecto
 
-**Última actualización:** 2026-12-02 — M01-HF01 publicado; PR #1 abierto, pendiente de revisión e integración.
+**Última actualización:** 2026-12-02 — M01 integrado y cerrado; M02 validado localmente, pendiente de publicación y revisión.
 
 ## 1. Milestone actual
 
 | Milestone | Estado |
 |---|---|
 | M00 — Auditoría y planificación | Completado; arranque autorizado por la orden de M01 |
-| M01 — Preservación del código original | **READY FOR REVIEW** — publicación segura realizada; PR #1 abierto; aprobación e integración pendientes |
-| M02–M15 | No iniciados |
+| M01 — Preservación del código original | **Cerrado**, PR #1 integrado mediante merge commit y verificado |
+| M02 — Repositorio y build reproducible | Validado localmente; publicación y revisión pendientes |
+| M03–M15 | No iniciados |
 
 ## 2. Estado real del repositorio local
 
-- Ruta: `<RAIZ_REPOSITORIO>`.
-- Rama `main` con el commit de planificación M00; trabajo M01 en `backend/m01-preservacion-original`.
-- Remoto `origin` = `https://github.com/La-Gallada/DockFlow.git`; main, rama M01 y original-import publicados y verificados (ver §11).
-- Se conservan los diez documentos de planificación y se importaron los seis archivos originales autorizados.
-- Cuatro commits de preservación publicados y etiqueta anotada `original-import` intacta. Un commit documental adicional registra el cierre de publicación. PR #1 abierto. No existen módulos nuevos.
+- main y origin/main sincronizados en 144672aa2fc0246ad7762ac2a421a6d890b01650.
+- PR #1 merged, con padres de main y de la rama M01 esperados.
+- Rama actual: backend/m02-build-reproducible, creada desde ese main limpio.
+- original-import conserva objeto y destino; la importación es alcanzable desde main.
+- M02: política de finales de línea, Maven Wrapper 3.3.4/Maven 3.10.2, pom Java 21,
+  README, plantilla de PR y documentación de build. Sin módulos nuevos ni JavaFX.
+- Validaciones y publicación de M02: ver §12 y docs/BUILD.md.
 
 ## 3. Estado del código original
 
@@ -258,3 +261,71 @@ mediante merge commit (sin squash ni rebase), confirmación nominal y consentimi
 del compañero autor original. El respaldo privado permanece conservado.
 No se inició M02 ni se implementó JavaFX; no se cambió configuración Git,
 visibilidad del repositorio ni los seis archivos originales.
+
+## 12. Cierre de M01 y ejecución de M02
+
+Los apartados 9–11 son registros históricos de M01 y sus hotfixes; este apartado
+es el estado vigente. La orden del director autoriza el merge de M01 y M02,
+incluido el ajuste del pom a Java 21, originalmente previsto para M03.
+El roadmap v2.0 conserva la secuencia y M03 no se ha iniciado.
+
+### Cierre de M01 — PASS
+
+PR #1 integrado mediante merge commit 144672aa2fc0246ad7762ac2a421a6d890b01650.
+Se comprobaron antes del merge base a56bfc826d341856d3a8df8d6619196bcb0dced4,
+HEAD 668b1ee629057c88336847e42a680acae1b4b565, ramas esperadas y árbol limpio.
+Después: GitHub merged=true; main local igual a origin/main; commit de importación
+5e16c0a41a6338c36adf69f81f44aecc4e9ac2c4 alcanzable; etiqueta anotada intacta.
+M01 queda formalmente cerrado. El respaldo privado de M01 se conserva sin publicar.
+
+### M02 — Entorno, decisiones y alcance
+
+- Base inicial limpia: merge de M01. Rama backend/m02-build-reproducible.
+- JDK/Javac 21.0.12.1. Maven global no disponible; JAVA_HOME de proceso inicialmente vacío.
+- core.autocrlf=true procede del sistema y no fue modificado. El checkout inicial
+  tenía CRLF; la política explícita de M02 evita depender de esa configuración.
+- Maven 3.10.2 estable recomendado por Apache; Wrapper oficial 3.3.4 only-script.
+  Distribución temporal validada por SHA-512 oficial y SHA-256 fijado en el wrapper.
+- Pom: release 21, UTF-8, timestamp fijo y versiones explícitas de plugins de clean verify.
+  Excepción de alcance autorizada por el director; sin cambios funcionales Java.
+- README y plantilla de PR creados conforme al roadmap. .gitignore excluye también
+  JAR, listados, cachés y bundles. No se añadió licencia propia, CI ni CODEOWNERS.
+
+### Criterios y resultados
+
+| Criterio | Estado | Evidencia |
+|---|---|---|
+| Wrapper con Maven fijado y Java 21 | PASS | mvnw.cmd -v y mvnw -v en Git Bash, workspace y clon |
+| Build sin Maven global | PASS | clean verify mediante wrapper; cinco fuentes compiladas |
+| Clon limpio | PASS | Clon --no-local, cachés wrapper y dependencias nuevas |
+| Build reproducible | PASS | SHA-256 del JAR idéntico en workspace y clon |
+| Normalización separada | PASS | Commit específico; diff sin cambios lógicos |
+| Integridad de original-import | PASS | Seis blobs crudos y SHA-256 originales; etiqueta intacta |
+| Demostraciones originales | PASS | Menú con entradas 6/0 y PruebaConsola; salida 0 |
+| Pruebas automatizadas | NOT RUN | No existen; Surefire informa No tests to run |
+| Rechazo de distribución con checksum incorrecto | PASS | Windows y Git Bash, copias temporales |
+| Exclusión de artefactos | PASS | target, .class y JAR ignorados; ninguno versionado |
+| Finales de línea | PASS | LF en fuentes, XML, Markdown y mvnw; checkout CRLF en mvnw.cmd |
+| Linux/macOS nativos | NOT RUN | Script POSIX verificado en Git Bash sobre Windows |
+
+Comandos, versiones de plugins, checksums, fuentes oficiales y limitaciones en
+[BUILD.md](../BUILD.md). El resultado BUILD SUCCESS no se presenta como éxito de
+pruebas JUnit. Se mantienen los defectos funcionales originales, incluido CP-04
+parcial y fallo de consola ante EOF. La salida se verificó con stdout/stderr UTF-8.
+
+### Commits y publicación
+
+- b2d387985070944285cf16a900f67be504c17a5f: política de finales de línea y normalización.
+- 24bd61d96cdc9e09b230bff842413cb0cf07c673: wrapper, exclusiones y compatibilidad Java 21.
+- El commit que incorpora esta sección documenta el build y el cierre de M01;
+  su hash se obtiene en el historial, sin autorreferencias imposibles.
+
+Estado de publicación al redactar: pendiente de push exclusivo de la rama M02 y
+creación de su PR hacia main. No se autoriza fusionarlo. Riesgos pendientes:
+créditos nominales y consentimiento, revisión del director, cobertura automatizada
+y portabilidad nativa pendientes. El paquete de distribución del wrapper sólo
+publica SHA-1; se contrastó por HTTPS y se compararon los scripts oficiales.
+Maven sí está protegido por SHA-512 oficial y SHA-256 fijado. Firmas OpenPGP: NOT RUN.
+
+No se modificaron configuraciones globales, paquetes, motor ni reglas de negocio.
+No se creó arquitectura multimódulo ni funcionalidades de M03.
