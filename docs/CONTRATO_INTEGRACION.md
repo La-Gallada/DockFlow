@@ -1,11 +1,11 @@
-# Contrato de integración — candidato a v1.0
+# Contrato de integración — v1.0
 
-**Estado: PROPUESTA PARA AUDITORÍA, no aprobado ni congelado.** Fecha: 2026-12-02.
-Auditoría independiente M04-AUD01: APPROVED WITH CONDITIONS; requiere revisión final y aprobación explícita de E1 y E2;
-la autorización del director para redactar/publicar no sustituye esas aprobaciones.
-No existe etiqueta `contrato-v1.0`. Ninguna firma o ejemplo de este documento
-declara servicio o simulador implementado. M04-HF01 materializa interfaces, enums y DTO; Vehiculo sólo incorpora final.
-
+Estado: aprobado conjuntamente por el equipo según confirmación escrita del director
+el 2026-12-02 sobre HEAD `60a31a44142f6fe3ce573ce737b0fde6d473adb3`.
+Se aceptan correcciones M04-HF01, responsabilidades y DT-40. No se atribuyen
+identidades ni revisiones individuales de GitHub. Véase [aprobación](planning/M04_APROBACION.md).
+Este cierre documental no cambia firmas ni semántica. Servicio, simulador y dataset
+siguen pendientes. Integración y etiqueta autorizadas, pendientes de verificación.
 ## 1. Autoridad, alcance y decisiones
 
 Fuente académica consultada: `03_Cola_Circular_Centro_Distribucion.docx`, §§3–9.
@@ -16,16 +16,15 @@ ejecutar operaciones. Secuencia: [ROADMAP v2.0](planning/ROADMAP.md).
 |---|---|
 | Obligatorio docente | RF-01..06; arreglo fijo manual, FIFO, índices modulares, contador, sin colecciones prohibidas como motor; GUI obligatoria; ≥12 datos ficticios y CP-01..04/casos límite; Java 17+ |
 | Previamente aprobado | Java 21, JavaFX 21, JUnit 5, módulos core/UI, independencia del núcleo, raíz cr.ulatina.dockflow, preservación original (DT-01..16 pertinentes) |
-| Propuesto en este candidato | Capacidad 1..20, recomendada 8; formatos, precedencia, reingreso, historial auxiliar, dataset 15, simulación, DTO y mensajes de este documento |
-| Pendiente humano | E1/E2 y revisión final del hotfix; aceptación académica del historial auxiliar R-12; interpretación de modelo de nodos R-13; créditos nominales |
+| Aprobado por el equipo | Capacidad 1..20, recomendada 8; formatos, precedencia, reingreso, historial auxiliar, dataset 15, simulación, DTO y mensajes de este documento |
+| Pendiente humano | Aceptación académica del historial auxiliar R-12; interpretación de modelo de nodos R-13; créditos nominales |
 
 Las palabras «debe» y las tablas normativas siguientes describen el contrato
-**propuesto**, no una aprobación humana. El docente no impone el máximo 20,
+aprobado por confirmación conjunta del director, sin aprobación docente implícita. El docente no impone el máximo 20,
 el valor inicial 8, expresiones regulares ni estas firmas Java.
 
 M04-HF01 materializa las interfaces y DTO, validaciones y pruebas; no implementa
-servicio, simulador ni dataset. La autorización técnica del director para final
-(AUD-04) y redistribuir DT-40 no sustituye aprobación E1/E2. No se crea etiqueta.
+servicio, simulador ni dataset. La confirmación conjunta aprueba el contrato y autoriza la etiqueta tras integrar; no implica aceptación docente.
 La ubicación vigente es docs/CONTRATO_INTEGRACION.md. El roadmap M04 sólo se cierra
 con revisión final, aprobación escrita de ambos estudiantes sobre HEAD final,
 integración y etiqueta autorizadas por el director.
@@ -509,9 +508,9 @@ Cobertura documental no equivale a cumplimiento gráfico: la rúbrica mantiene
 5 demostración/complejidad. Dataset15 cubre mínimo12, pero casos inválidos, estados
 diversos y demostración de5–8 minutos aún requieren evidencias posteriores.
 
-## 10. Auditoría y cierre pendiente
+## 10. Auditoría y aprobación
 
-Checklist contractual: firmas y paquetes cerrados como propuesta; nulos/valores
+Checklist contractual: firmas y paquetes aprobados; nulos/valores
 especiales; errores ordenados; precedencia con condiciones concurrentes; reset
 atómico; casos c=1/3/20; carga repetida; cursor agotado/rechazado; PRNG separado;
 copias defensivas; igualdad por contenido; complejidad de snapshot e historial.
@@ -521,20 +520,19 @@ definitivamente la tensión entre validación exhaustiva de DTO y costo lineal,
 la propuesta es: constructor valida rangos, índices, banderas y correspondencia
 por todos los campos en O(c); **unicidad de placas es obligación del servicio**
 y sus tests, no un barrido cuadrático adicional del constructor. Esta precisión
-aplica a la regla de EstadoPatio en §3 y será revisada expresamente por E1/E2.
+aplica a la regla de EstadoPatio en §3 y queda incluida en la aprobación conjunta.
 
 Validaciones reales: ESTADO_PROYECTO §15 y trazabilidad M04_HF01. Interfaces/DTO
 materializados no equivalen a servicio/simulador implementado. Auditoría original
 M04-AUD01: APPROVED WITH CONDITIONS; sus100000 operaciones pertenecen a un arnés
-externo, no a pruebas versionadas. Revisión final del hotfix, aprobación escrita
-E1/E2 sobre HEAD final, merge y etiqueta autorizados siguen pendientes.
+externo, no a pruebas versionadas. Revisión técnica aceptada y aprobación conjunta confirmada por el director. Merge y etiqueta autorizados; su resultado se registra en ESTADO_PROYECTO.
 
 | Revisión | Estado |
 |---|---|
 | Auditoría independiente M04-AUD01 | Realizada, APPROVED WITH CONDITIONS |
-| Revisión final M04-HF01 | PENDIENTE |
-| Aprobación E1 y E2 | PENDIENTE ambas |
-| Integración/contrato-v1.0 | No autorizadas en esta entrega |
+| Revisión final M04-HF01 | Aceptada por supervisión arquitectónica y director |
+| Aprobación E1 y E2 | Confirmación conjunta escrita del director; no revisiones individuales de GitHub |
+| Integración/contrato-v1.0 | Autorizadas expresamente; verificar ejecución |
 No se presupone compatibilidad de cambios futuros: modificar firmas/campos o
 semántica tras aprobación requiere PR revisado por ambos; después de M08 sólo
 cambios aditivos compatibles. Cambios incompatibles requieren versión mayor.

@@ -537,3 +537,10 @@ registra en PR/reporte final, sin una autorreferencia imposible en este archivo.
 hallazgos están trazados. M04 no cerrado: faltan aprobación explícita escrita E1/E2
 sobre HEAD final, integración y etiqueta autorizadas. R-12/R-13/autoría siguen
 pendientes. No se iniciaron M05/M06/M07. No se publicó el adjunto con ruta personal.
+
+## 16. Autorización definitiva M04 — 2026-12-02
+
+Confirmación conjunta del director para HEAD60a31a44142f6fe3ce573ce737b0fde6d473adb3,
+sin revisiones individuales inventadas. Véase M04_APROBACION.md. Contrato v1.0
+aprobado por el equipo; cierre pendiente de CI del commit documental, merge y etiqueta.
+Se autoriza M05 sólo después del cierre verificado. R-12 y créditos siguen pendientes.
