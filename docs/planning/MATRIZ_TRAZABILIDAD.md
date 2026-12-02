@@ -105,3 +105,22 @@ en búsqueda del motor, servicio pendiente M06. CP-X3 sigue en M06.
 ALG-01..06: PASS en alcance motor: arreglo manual, invariantes, FIFO, consultas,
 complejidad y control AST de 20 fuentes productivas. RF-04/UI siguen pendientes.
 200 ejecuciones JUnit, 0 fallos/errores/omitidas; detalle M05_EVIDENCIAS.md.
+
+## 9. Cobertura funcional M06 (prevalece sobre estados históricos)
+
+| Requisito | Backend implementado y verificado | Pendiente |
+|---|---|---|
+| RF-01 | Registro, normalización, validación conjunta ordenada, quince datos reales ficticios | Formulario E2 |
+| RF-02 | Precedencia, lleno/vacío, duplicados sólo en espera, snapshots | Interfaz E2 |
+| RF-03 | Atención FIFO, consulta, historial con índice liberado y reingreso | Interfaz E2 |
+| RF-04 | Búsqueda física/lógica y EstadoPatio completo, copias defensivas | Vistas físicas/FIFO E2 |
+| RF-05 | Dataset único disponible | Simulador M07 y Timeline/UI E2 |
+| RF-06 | Reinicio atómico, historial manual y reporte exacto | Confirmación/presentación E2; aceptación docente historial |
+
+CP-X2 búsqueda: PASS servicio y motor. CP-X3 validación: PASS, todas las ramas
+contractuales relevantes probadas. CP-01..04 y200 pruebas anteriores intactas.
+AUD-01/02/17 validación cruda/Unicode PASS; AUD-11 API única PASS; AUD-16 ROOT/EOF
+PASS; AUD-13 arreglo auxiliar implementado y justificado, aceptación docente pendiente.
+401 ejecuciones JUnit/0 fallos/0 errores/0 omisiones;201 nuevas de operaciones reales,
+no sustituidas por pruebas de DTO. Evidencia y límites en M06_EVIDENCIAS.md.
+No se declara satisfecha la presentación visual ni RF-05 completo.

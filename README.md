@@ -8,7 +8,7 @@ accesos ni seguridad real.
 
 ## Estado actual
 
-M01–M04 están integrados. M03 establece la arquitectura Maven multimódulo,
+M01–M05 están integrados. M06 implementa el servicio contractual y está pendiente de revisión/integración. M03 establece la arquitectura Maven multimódulo,
 seis pruebas JUnit de caracterización y CI para Windows/Linux con JDK 21.
 El prototipo es de consola; `dockflow-ui` contiene únicamente infraestructura Maven
 y de recursos, sin aplicación gráfica. `original-import` conserva la entrega
@@ -48,7 +48,7 @@ Linux/macOS o shell compatible:
 
 El POM padre reside en la raíz. El segundo comando construye y prueba sólo el
 núcleo, sin construir la interfaz ni resolver JavaFX para él. Los artefactos quedan
-en el `target/` de cada módulo y no se versionan. Surefire ejecuta caracterización y pruebas contractuales en
+en el `target/` de cada módulo y no se versionan. Surefire ejecuta caracterización, invariantes, contratos y operaciones reales del servicio en
 core; UI informa `No tests to run` porque aún no tiene clases.
 
 ## Ejecución del prototipo
@@ -81,10 +81,12 @@ dockflow-core/
   src/main/java/cr/ulatina/dockflow/
     modelo/Vehiculo.java
     estructura/ColaCircularVehiculos.java
-    servicio/GestorPatioLogistico.java
+    servicio/                Gestor, interfaces, validador e historial internos
+    servicio/dto/            Enums y records contractuales
+    demo/DatosDemostracion.java
     consola/CentroDistribucionColaCircular.java
     consola/PruebaConsola.java
-  src/test/java/cr/ulatina/dockflow/estructura/ColaCircularVehiculosTest.java
+  src/test/java/             Caracterización, motor, DTO, servicio y consolas
 dockflow-ui/
   pom.xml                    Depende de core y JavaFX 21
   src/main/resources/.gitkeep
@@ -102,13 +104,11 @@ identidad nominal y el consentimiento de atribución formal siguen pendientes.
 Los comentarios y atribuciones originales se conservan; sus paquetes históricos
 siguen en la etiqueta. Véase [CREDITOS.md](CREDITOS.md).
 
-- La consola original puede fallar ante EOF; finalizar con la opción `0`.
-- El escenario CP-04 sólo vuelve a insertar dos vehículos de capacidad tres.
-- Persisten las limitaciones de validación y confirmación registradas en M00.
-- Las seis pruebas caracterizan el motor; no cubren aún todos los casos límite,
-  invariantes ni reglas del servicio.
-- No hay interfaz gráfica ni paquete de entrega. E2 desarrollará la interfaz.
-- M04 cerrado y contrato-v1.0 etiquetado; M05 implementado, PR #5 pendiente de revisión.
+- Servicio secuencial de un solo hilo; no se promete recuperación ante errores JVM.
+- 401 ejecuciones JUnit locales, incluidas las200 anteriores; no equivalen a prueba formal.
+- Historial auxiliar manual pendiente de aceptación docente; créditos nominales pendientes.
+- No hay simulador, interfaz gráfica ni paquete de entrega. E2 desarrollará la interfaz.
+- M06 pendiente de revisión; M07 y el traspaso M08 requieren autorización posterior.
 
 La normalización a LF y el ajuste del pom de trabajo no modifican la etiqueta
 histórica. No se ha incorporado una licencia propia al proyecto.
@@ -140,11 +140,11 @@ Detalles y resultados: [compilación reproducible](docs/BUILD.md) y
 ## Contrato v1.0 (materializado en M04-HF01)
 
 Interfaces, tres enums y nueve records disponibles en core, con validación de
-constructores, copias defensivas y pruebas contractuales. Vehiculo ahora es final;
-el motor y Gestor originales conservan su comportamiento. El servicio contractual,
-el simulador y el dataset todavía no están implementados. Las seis pruebas M03
-se conservan junto con las nuevas pruebas; resultados actuales y trazabilidad en
-[reporte HF01](docs/planning/M04_HF01_TRAZABILIDAD.md).
+constructores y copias defensivas. Vehiculo final y motor M05 permanecen intactos.
+GestorPatioLogistico implementa las ocho operaciones; validador interno, historial
+manual y quince datos ficticios compartidos por las consolas. SimuladorPatio sigue
+siendo sólo una interfaz, sin implementación. Evidencia de las operaciones reales:
+[M06_EVIDENCIAS](docs/planning/M06_EVIDENCIAS.md).
 
 Contrato aprobado: [CONTRATO_INTEGRACION](docs/CONTRATO_INTEGRACION.md).
 Aprobación conjunta confirmada por el director; M04 integrado y contrato-v1.0 publicado.
@@ -154,4 +154,4 @@ Aprobación conjunta confirmada por el director; M04 integrado y contrato-v1.0 p
 Contrato v1.0 aprobado por confirmación conjunta del director y etiquetado.
 M05 agrega consultas del motor y pruebas de invariantes: 200 ejecuciones JUnit,
 180000 operaciones del oráculo por suite. Ver [evidencia](docs/planning/M05_EVIDENCIAS.md).
-Servicio definitivo, dataset, simulador e interfaz siguen pendientes de sus milestones.
+M06 incorpora servicio y dataset; simulador e interfaz permanecen pendientes.

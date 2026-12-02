@@ -85,3 +85,14 @@ No implica aprobación docente del historial ni confirma créditos nominales.
 M04_APROBACION.md registra la fuente; contrato-v1.0 apunta al merge14b1990.
 M05 agrega consultas y verificador de paquete sin cambiar algoritmos originales.
 AUD-12 usa parser AST del JDK21, sin dependencias nuevas; control conservador más revisión.
+
+## Ejecución M06 — 2026-12-02
+
+DT-35/37/38/39/40 implementadas conforme al contrato congelado, sin redefinirlo:
+servicio real, validación cruda, snapshots, API única y dataset/carga de quince filas.
+Historial original adaptado a RegistroAtencion[] en auxiliar interno de paquete;
+capacidad16 y crecimiento por duplicación preservan su naturaleza manual. No cambia
+el motor, Vehiculo ni DTO. Reporte explícito con escapes y LF; sin reloj.
+Consolas migradas junto al servicio para evitar un commit con llamadores rotos.
+DT-36 simulación sigue pendiente M07. R-12 no obtiene aprobación académica por esta
+implementación. E1 implementa backend; E2 conserva responsabilidad de interfaz.

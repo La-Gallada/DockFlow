@@ -1,4 +1,4 @@
-# Compilación reproducible — evidencia M03 y actualización M04-HF01
+# Compilación reproducible — evidencia histórica y actualización M06
 
 Validación local: 2026-12-02. M02 está integrado mediante PR #2, merge
 `9c3468a8bbbba0fcf573fc28cde751bb3f53eac3`. La versión M02 de este documento
@@ -49,7 +49,7 @@ SNAPSHOT. El reactor completo resuelve la dependencia sin una instalación previ
 La secuencia futura de `javafx:run` está en el README; no debe ejecutarse con `-am`.
 No existe aún la clase gráfica configurada y no se afirma que el arranque funcione.
 
-## Resultados locales
+## Resultados locales históricos M03
 
 | Validación | Resultado | Evidencia |
 |---|---|---|
@@ -109,8 +109,7 @@ ZIP original SHA-256: `8bfd2a7b5b631109413d176823e5bac08d46ddf50bebf9ddc5ca805c4
 
 ## Límites
 
-Continúan los defectos de M00: EOF de consola, validaciones incompletas e historial
-auxiliar pendiente de decisión. No hay GUI ni pruebas exhaustivas del servicio.
+M06 corrige EOF y validación del servicio con pruebas contractuales reales. Historial auxiliar pendiente de aceptación docente; no hay GUI ni simulador.
 Se necesita red la primera vez y un JDK 21 instalado. No se fija el parche del
 JDK de CI: no se afirma equivalencia binaria entre todos los SO o parches Java.
 No se cambió configuración global ni se instaló Maven globalmente.
@@ -153,3 +152,23 @@ La evidencia M03 anterior es histórica. El hotfix añade pruebas de DTO y firma
 cambiar POM, dependencias, wrapper ni CI. Comandos actuales: los mismos clean verify
 de core y reactor. Resultados de la suite y CI final: [trazabilidad HF01](planning/M04_HF01_TRAZABILIDAD.md).
 JavaDoc contractual se verificó con JDK21 y doclint, en un directorio temporal.
+
+## Validación M06
+
+Mismos comandos, POM, wrapper y dependencias. PASS core independiente y reactor:
+401 ejecuciones JUnit, 0 fallos/errores/omitidas. Las200 anteriores se conservan.
+AST PASS23 fuentes y autoprueba6 negativos/2 positivos. Enforcer y dependency:tree
+confirman independencia de JavaFX. Ambas consolas adaptadas pasan, incluido EOF.
+JavaDoc de servicio/dataset: JDK21, UTF-8, -private -Xdoclint:all,-missing, salida
+temporal. No se cambian PATH ni JAVA_HOME ni se instala Maven globalmente.
+
+Para repetir el control adicional desde la raíz:
+
+```powershell
+java tools/VerificarFuentes.java --self-test
+java tools/VerificarFuentes.java
+```
+
+Detalle de suites, clon independiente y CI en
+[M06_EVIDENCIAS](planning/M06_EVIDENCIAS.md). Los resultados históricos anteriores
+no se presentan como mediciones nuevas de M06. Arranque gráfico: NOT RUN.
