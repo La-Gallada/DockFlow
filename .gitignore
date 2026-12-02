@@ -1,0 +1,26 @@
+# Artefactos de build de Maven
+target/
+*.class
+
+# Configuración de IDE
+.idea/
+*.iml
+.vscode/
+nbproject/
+nbactions.xml
+nb-configuration.xml
+.classpath
+.project
+.settings/
+
+# Sistema operativo
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Registros y temporales
+*.log
+*.tmp
+
+# Archivos originales entregados fuera del repositorio
+*.zip
