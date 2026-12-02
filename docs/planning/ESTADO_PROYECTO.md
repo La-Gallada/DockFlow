@@ -1,6 +1,6 @@
 # Estado del proyecto
 
-**Última actualización:** 2026-12-02 — M01–M03 cerrados; M04 candidato contractual en preparación para revisión.
+**Última actualización:** 2026-12-02 — M01–M03 cerrados; M04 publicado en PR #4: READY FOR CONTRACT REVIEW.
 
 ## 1. Milestone actual
 
@@ -10,7 +10,7 @@
 | M01 — Preservación del código original | **Cerrado**, PR #1 integrado mediante merge commit y verificado |
 | M02 — Repositorio y build reproducible | **Cerrado**, PR #2 integrado mediante merge commit y verificado |
 | M03 — Arquitectura multimódulo | **Cerrado**, PR #3 integrado mediante merge commit y verificado |
-| M04 — Contrato de integración | Candidato documental; no aprobado ni cerrado |
+| M04 — Contrato de integración | **READY FOR CONTRACT REVIEW**, PR #4 abierto; no aprobado ni cerrado |
 | M05–M15 | No iniciados; briefs M05/M06 preparados sin ejecutar |
 
 ## 2. Estado real del repositorio local
@@ -464,10 +464,35 @@ el docente. E1/E2 y auditoría independiente no se registran como aprobaciones.
 | Preservación ejecutable | PASS | Diff vacío en core/UI, POM, wrapper y CI frente a main M03 |
 | Independencia JavaFX | PASS | Sin nuevas dependencias/imports; Enforcer transitivo aprobado |
 | original-import | PASS | Objeto/destino intactos, original alcanzable; sin nuevas etiquetas |
-| CI de rama M04 | NOT RUN | Pendiente de publicación del PR |
+| CI de rama M04 | PASS | Run 46954914505: Linux31s y Windows41s, sobre 32fbdf2; el commit final sólo registra evidencia |
 | Aprobaciones Claude Opus/E1/E2 | NOT RUN | Revisión humana pendiente; M04 no cerrado |
 
 Archivos nuevos: contrato, M05_IMPLEMENTATION_BRIEF y M06_IMPLEMENTATION_BRIEF.
 Actualizados: decisiones, matriz, riesgos, estado, arquitectura y enlace desde
 preliminar. No se alteraron fuentes Java, pruebas, POM ni configuración del build.
 No se inició M05/M06; sólo se prepararon sus instrucciones para autorización posterior.
+
+### Publicación del candidato y commits
+
+PR [#4](https://github.com/La-Gallada/DockFlow/pull/4) hacia main; no fusionado.
+Sólo rama backend/m04-contrato-integracion publicada; sin force-push ni etiquetas.
+[CI 46954914505](https://github.com/La-Gallada/DockFlow/actions/runs/46954914505):
+PASS Windows/Linux, HEAD `32fbdf2b130a796cc0bae9b01d7be9376f8ae05f`.
+
+| Commit | Responsabilidad |
+|---|---|
+| `8f9c2a1940d86c18ef858aa279251e3a54bd39b4` | Candidato contractual, decisiones propuestas y enlace desde preliminar |
+| `ef55bd394a9568c65f7644d247ba4b9a6ac1304b` | Briefs M05/M06, sin ejecución |
+| `32fbdf2b130a796cc0bae9b01d7be9376f8ae05f` | Cierre M03, arquitectura, matriz, riesgos y validaciones |
+
+Este commit adicional documenta PR/CI ya observados; su hash se obtiene con git log,
+no se incluye autorreferencia. La CI del HEAD definitivo se verificará tras publicar
+esta actualización y se registrará en el reporte final/PR. Árbol limpio antes de
+la actualización; fuentes, POM, dependencias y workflow permanecen idénticos a main.
+Los seis SHA-256/blobs de la importación también fueron revalidados en esta entrega.
+
+**READY FOR CONTRACT REVIEW**, no cierre de M04. Pendientes: auditoría Claude Opus,
+aprobación E1/E2, DT-40 y aceptación del historial auxiliar; materialización de
+interfaces/DTO y pruebas dentro de M04 antes de su cierre. No se creó contrato-v1.0
+ni se inició M05/M06. El visto bueno técnico de CI no representa aprobación humana
+ni prueba del comportamiento contractual todavía inexistente.
