@@ -1,5 +1,5 @@
 
-package alejandro.centrodistribucioncolacircular;
+package cr.ulatina.dockflow.modelo;
 
 import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;

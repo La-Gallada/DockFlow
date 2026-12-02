@@ -1,6 +1,8 @@
 
 
-package alejandro.centrodistribucioncolacircular;
+package cr.ulatina.dockflow.consola;
+import cr.ulatina.dockflow.modelo.Vehiculo;
+import cr.ulatina.dockflow.servicio.GestorPatioLogistico;
 
 import java.time.LocalTime;
 import java.util.Scanner;

@@ -1,0 +1,51 @@
+name: Maven verify
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Java 21 / ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Verificar independencia de fuentes del núcleo
+        shell: pwsh
+        run: |
+          $sources = Get-ChildItem dockflow-core/src/main/java -Recurse -Filter '*.java'
+          if ($sources | Select-String -Pattern '\bjavafx\.') {
+            throw 'dockflow-core no puede importar ni referenciar JavaFX'
+          }
+          $motor = Get-Content dockflow-core/src/main/java/cr/ulatina/dockflow/estructura/ColaCircularVehiculos.java -Raw
+          if ($motor -match '\b(Stack|Queue|PriorityQueue|ArrayDeque|LinkedList|ArrayList|TreeMap|TreeSet)\b') {
+            throw 'Colección prohibida detectada en el motor'
+          }
+      - name: Núcleo independiente (Linux)
+        if: runner.os == 'Linux'
+        run: ./mvnw -B -ntp -pl dockflow-core clean verify
+      - name: Núcleo independiente (Windows)
+        if: runner.os == 'Windows'
+        run: .\mvnw.cmd -B -ntp -pl dockflow-core clean verify
+      - name: Reactor completo (Linux)
+        if: runner.os == 'Linux'
+        run: ./mvnw -B -ntp clean verify
+      - name: Reactor completo (Windows)
+        if: runner.os == 'Windows'
+        run: .\mvnw.cmd -B -ntp clean verify

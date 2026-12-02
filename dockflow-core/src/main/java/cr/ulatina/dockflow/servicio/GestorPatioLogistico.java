@@ -1,6 +1,8 @@
 
 
-package alejandro.centrodistribucioncolacircular;
+package cr.ulatina.dockflow.servicio;
+import cr.ulatina.dockflow.modelo.Vehiculo;
+import cr.ulatina.dockflow.estructura.ColaCircularVehiculos;
 
 
 public class GestorPatioLogistico {

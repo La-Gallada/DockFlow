@@ -1,5 +1,6 @@
 
-package alejandro.centrodistribucioncolacircular;
+package cr.ulatina.dockflow.estructura;
+import cr.ulatina.dockflow.modelo.Vehiculo;
 
 
 public class ColaCircularVehiculos {
