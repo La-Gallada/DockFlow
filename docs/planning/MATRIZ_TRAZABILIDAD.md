@@ -1,7 +1,7 @@
 # Matriz de trazabilidad
 
 Estados: **CUMPLE** · **CUMPLE PARCIALMENTE** · **NO CUMPLE** · **NO VERIFICADO**.
-Estado actualizado a M03 (2026-12-02). Las referencias de línea heredadas de M00 describen el original; la ubicación actual está en docs/ARCHITECTURE.md. El contrato sigue preliminar hasta M04.
+Estado ejecutable M03; cobertura contractual candidata M04 (2026-12-02). Las referencias de línea heredadas de M00 describen el original; la ubicación actual está en docs/ARCHITECTURE.md. El candidato M04 está pendiente de auditoría y aprobación; no representa funcionalidad implementada.
 
 ## 1. Requisitos funcionales
 
@@ -74,3 +74,23 @@ Estado actualizado a M03 (2026-12-02). Las referencias de línea heredadas de M0
 Seis pruebas JUnit en dockflow-core: instanciación, encolar/desencolar y CP-01..04.
 PASS antes y después de migrar; 0 fallos/errores/omitidas. Reactor y núcleo independiente
 aprobados desde clon limpio. Core sin JavaFX; UI no implementada. Ver docs/BUILD.md.
+
+## 7. Cobertura contractual M04 (documental, no aprobación funcional)
+
+Matriz completa operación/DTO/control/éxito/error/aceptación visual:
+[Contrato candidato §9](../CONTRATO_INTEGRACION.md#9-matriz-académica-y-criterios-de-aceptación-visual).
+
+| ID | Propuesta de contrato | Evidencia de diseño | Implementación pendiente |
+|---|---|---|---|
+| RF-01 | registrarVehiculo(SolicitudRegistro), errores conjuntos ordenados | §3 y §4.1, formatos y nulos exactos | M06; formulario E2 M09 |
+| RF-02 | registrarVehiculo y EstadoPatio | §4 precedencia; §5 lleno/vacío e invariantes | M05/M06 y UI |
+| RF-03 | llamarSiguiente, consultarFrente, RegistroAtencion | FIFO, referencia liberada, historial y reingreso | M06; UI |
+| RF-04 | obtenerEstado, buscarPorPlaca, CeldaArreglo, ResultadoBusqueda | §5 índices/turnos/etiquetas simultáneas; §9 indicadores/vistas | M05/M06; visualización E2 |
+| RF-05 | SimuladorPatio, EventoSimulacion, TipoEvento | §7 cursor, semilla, rechazo, agotamiento y Timeline externo | M07; simulación visual E2 |
+| RF-06 | reiniciar(int), Resultado<Void>, generarReporte | §4 atomicidad, confirmación UI, historial/texto | M06; confirmación/reporte E2 |
+
+PASS documental: RF-01..06 tienen operación, tipos y criterio visual. No se modifica
+el estado funcional de las tablas anteriores por esta propuesta. Dataset propuesto
+15 registros válidos/únicos supera12; no se implementó ni demuestra por sí solo
+estados diversos o cobertura de casos límite. Java21 y cero dependencia JavaFX en
+core preservados. Pruebas DTO/servicio contractual: NOT RUN, aún no materializados.

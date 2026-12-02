@@ -50,9 +50,23 @@ Esto no demuestra corrección de los casos todavía fuera de cobertura.
 
 ## Límites y evolución autorizada
 
-El contrato sigue **preliminar** hasta M04. No se crean interfaces ni DTO del
-contrato, ni se corrigen validaciones o algoritmos destinados a M05/M06. E2 es
+El contrato tiene un [candidato M04](CONTRATO_INTEGRACION.md), **sin aprobación**.
+Esta entrega es documental: no se materializan aún interfaces/DTO ni se corrigen
+validaciones o algoritmos destinados a M05/M06. E2 es
 responsable de la UI en sus milestones. El arranque `javafx:run` queda NOT RUN
 hasta contar con una clase ejecutable: compilar un módulo vacío no equivale a
 ejecutar JavaFX. Tampoco se ha definido modularidad JPMS (`module-info.java`);
 la separación actual es mediante módulos Maven.
+
+## Frontera contractual propuesta en M04
+
+UI consumirá PatioLogisticoService y SimuladorPatio del paquete servicio, con DTO
+en servicio.dto. GestorPatioLogistico se adaptará en M06; el simulador determinista
+se implementará en M07. El contrato especifica construcción, un solo hilo llamador,
+snapshots copiados y confirmaciones a cargo de E2. El acceso legado al motor no
+forma parte de la API propuesta. No hay nuevas capas ni dependencias.
+
+Las ocho operaciones de servicio, cuatro de simulación y doce tipos están
+documentados, no implementados. M04 sigue abierto: falta auditoría independiente,
+aprobaciones E1/E2 y materializar/probar DTO antes de su cierre conforme al roadmap.
+Los briefs M05/M06 son preparación documental, no autorización para ejecutarlos.

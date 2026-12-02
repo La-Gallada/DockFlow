@@ -1,6 +1,6 @@
 # Estado del proyecto
 
-**Última actualización:** 2026-12-02 — M01 y M02 cerrados; M03 publicado en PR #3, READY FOR REVIEW.
+**Última actualización:** 2026-12-02 — M01–M03 cerrados; M04 candidato contractual en preparación para revisión.
 
 ## 1. Milestone actual
 
@@ -9,17 +9,18 @@
 | M00 — Auditoría y planificación | Completado; arranque autorizado por la orden de M01 |
 | M01 — Preservación del código original | **Cerrado**, PR #1 integrado mediante merge commit y verificado |
 | M02 — Repositorio y build reproducible | **Cerrado**, PR #2 integrado mediante merge commit y verificado |
-| M03 — Arquitectura multimódulo | **READY FOR REVIEW**, PR #3 abierto; pendiente de aprobación e integración |
-| M04–M15 | No iniciados |
+| M03 — Arquitectura multimódulo | **Cerrado**, PR #3 integrado mediante merge commit y verificado |
+| M04 — Contrato de integración | Candidato documental; no aprobado ni cerrado |
+| M05–M15 | No iniciados; briefs M05/M06 preparados sin ejecutar |
 
 ## 2. Estado real del repositorio local
 
-- main y origin/main coinciden en `9c3468a8bbbba0fcf573fc28cde751bb3f53eac3`.
-- PR #2 merged mediante merge commit, sin squash/rebase, con HEAD/base esperados.
-- Rama M03: `backend/m03-arquitectura-multimodulo`, creada desde main limpio.
-- Importación original alcanzable desde main; etiqueta intacta.
-- M03: padre + core + UI (sólo infraestructura), seis pruebas JUnit y workflow CI.
-- Validación y publicación M03: §13. Las secciones M01/M02 conservan evidencia histórica.
+- main y origin/main coinciden en `d5c1217dee58279f1a46196ecf36cbd2c3f416f2`.
+- PR #3 merged mediante merge commit; HEAD/base y CI de referencia verificados.
+- Rama actual: `backend/m04-contrato-integracion`, creada desde main limpio.
+- original-import intacta; importación original alcanzable desde main.
+- M04 sólo documentación: candidato, decisiones, cobertura y briefs; código y dependencias intactos.
+- Evidencias actuales: §14. Secciones anteriores conservan sus estados históricos.
 
 ## 3. Estado del código original
 
@@ -416,3 +417,57 @@ respaldos ni referencias internas. No se utilizó force-push.
 
 **Veredicto: READY FOR REVIEW.** M03 no está integrado ni cerrado formalmente.
 PR pendiente de aprobación del director; no se fusiona. M04 no iniciado.
+
+## 14. Cierre M03 y candidato M04 — 2026-12-02
+
+### Cierre verificado de M03
+
+PR #3 abierto hacia main, rama backend/m03-arquitectura-multimodulo, HEAD
+`7c6dc10380f23fa54e68ed6fc3f4563136e58d31`, base
+`9c3468a8bbbba0fcf573fc28cde751bb3f53eac3`: PASS. CI 46951659427 Windows/Linux
+PASS; árbol limpio, sin cambios inesperados y tag intacto.
+Merge commit autorizado: `d5c1217dee58279f1a46196ecf36cbd2c3f416f2`.
+PR #3 merged confirmado; main local/remoto coinciden; original alcanzable: PASS.
+**M03 cerrado** sólo después de estas verificaciones.
+
+### Alcance del candidato M04
+
+Contrato en docs/CONTRATO_INTEGRACION.md: candidato a v1.0, no aprobado. Se
+prioriza diseño/documentación según la orden actual. El roadmap M04 completo
+incluye interfaces/DTO con JavaDoc y pruebas: pendientes dentro de M04, no se
+simulan con stubs, null ni implementaciones vacías. Tampoco se crea contrato-v1.0.
+La ruta solicitada docs/ reemplaza la ubicación prevista inicialmente en planning.
+
+Propuestas: c=1..20, UI8, dataset15, reingreso permitido, duplicados sólo en espera,
+formatos exactos/Locale.ROOT, error conjunto estable, snapshots y atomicidad,
+semántica de carga repetida y cursor/PRNG, confirmación UI, servicio de un hilo.
+Se distingue cada propuesta de los requisitos docentes y las decisiones ya aprobadas.
+
+Hallazgo de secuencia DT-40: M06 operaciones frente a dataset M07; decisión
+explícita pendiente antes de cerrar M04. R-12 historial auxiliar no aprobado por
+el docente. E1/E2 y auditoría independiente no se registran como aprobaciones.
+
+### Validaciones de esta entrega
+
+| Validación | Resultado | Evidencia |
+|---|---|---|
+| Consulta de fuentes | PASS | Roadmap2.0, decisiones, preliminar, responsabilidades, matriz, riesgos, arquitectura y texto completo del DOCX académico |
+| Cobertura RF-01..06 | PASS documental | Matriz contractual §9 con operación, DTO, control, éxito/error y aceptación visual |
+| Coherencia contractual | PASS revisión local | Firmas/tipos/nulos, códigos, mensajes, precedencia, carga repetida, simulador y complejidad definidos; DT-40 pendiente de decisión de secuencia |
+| Ejemplos circulares c=3 | PASS | Diez estados verificados por script: índices, último, ocupación/nulls y orden FIFO |
+| Dataset propuesto | PASS | Quince filas, placas únicas, formatos, horas y longitudes válidas; sólo documentación |
+| Ejemplos Java21 temporales | PASS | javac --release21; horas válidas/inválidas, Locale.ROOT bajo locale turco y c=1 |
+| Núcleo independiente | PASS | mvnw.cmd -B -ntp -pl dockflow-core clean verify |
+| Reactor | PASS | mvnw.cmd -B -ntp clean verify |
+| JUnit existente | PASS | 6 pruebas, 0 fallos, 0 errores, 0 omitidas en ambos builds |
+| Pruebas DTO/servicio candidato | NOT RUN | No existen tipos/implementación nuevos; no confundir JUnit M03 con cumplimiento del contrato |
+| Preservación ejecutable | PASS | Diff vacío en core/UI, POM, wrapper y CI frente a main M03 |
+| Independencia JavaFX | PASS | Sin nuevas dependencias/imports; Enforcer transitivo aprobado |
+| original-import | PASS | Objeto/destino intactos, original alcanzable; sin nuevas etiquetas |
+| CI de rama M04 | NOT RUN | Pendiente de publicación del PR |
+| Aprobaciones Claude Opus/E1/E2 | NOT RUN | Revisión humana pendiente; M04 no cerrado |
+
+Archivos nuevos: contrato, M05_IMPLEMENTATION_BRIEF y M06_IMPLEMENTATION_BRIEF.
+Actualizados: decisiones, matriz, riesgos, estado, arquitectura y enlace desde
+preliminar. No se alteraron fuentes Java, pruebas, POM ni configuración del build.
+No se inició M05/M06; sólo se prepararon sus instrucciones para autorización posterior.
