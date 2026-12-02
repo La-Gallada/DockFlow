@@ -2,11 +2,12 @@ package cr.ulatina.dockflow.demo;
 
 import cr.ulatina.dockflow.servicio.dto.SolicitudRegistro;
 
-/** Dataset ficticio único del contrato v1.0, compartido por carga y futuro simulador. */
+/** Dataset ficticio único del contrato v1.0, compartido por carga y simulador. */
 public final class DatosDemostracion {
     private DatosDemostracion() { }
 
-    /** @return arreglo nuevo de quince solicitudes inmutables, en orden determinista */
+    /** Construye el dataset ficticio contractual; tiempo y espacio O(d) para d registros fijos.
+     * @return arreglo nuevo de quince solicitudes inmutables, en orden determinista */
     public static SolicitudRegistro[] crearSolicitudes() {
         return new SolicitudRegistro[] {
             new SolicitudRegistro("DF-001", "Carga Norte", "Granos", "08:00", "M-01"),

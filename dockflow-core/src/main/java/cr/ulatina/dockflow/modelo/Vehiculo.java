@@ -5,6 +5,11 @@ import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
 import java.util.Objects;
 
+/**
+ * Modelo inmutable original; igualdad y hash se basan en placa.
+ * La validación completa de negocio corresponde al servicio.
+ * Conserva la normalización original con la región predeterminada.
+ */
 public final class Vehiculo {
 
     private static final DateTimeFormatter HORA_FMT = DateTimeFormatter.ofPattern("HH:mm");
@@ -15,6 +20,17 @@ public final class Vehiculo {
     private final LocalTime horaLlegada;
     private final String muelleSolicitado;
 
+    /**
+     * Construye el modelo validando obligatoriedad y recortando los textos.
+     * Tiempo y espacio proporcionales a la longitud de los textos procesados.
+     * @param placa placa no nula ni en blanco; se convierte a mayúsculas
+     * @param transportista transportista no nulo ni en blanco
+     * @param mercancia mercancía no nula ni en blanco
+     * @param horaLlegada hora no nula
+     * @param muelleSolicitado muelle no nulo ni en blanco; se convierte a mayúsculas
+     * @throws IllegalArgumentException si algún texto es nulo o está en blanco
+     * @throws NullPointerException si horaLlegada es nula
+     */
     public Vehiculo(String placa, String transportista, String mercancia,
                     LocalTime horaLlegada, String muelleSolicitado) {
         this.placa = validarNoVacio(placa, "placa").trim().toUpperCase();
@@ -31,22 +47,37 @@ public final class Vehiculo {
         return valor;
     }
 
+    /** Consulta la placa en O(1).
+     * @return placa almacenada, no nula
+     */
     public String getPlaca() {
         return placa;
     }
 
+    /** Consulta el transportista en O(1).
+     * @return transportista almacenado, no nulo
+     */
     public String getTransportista() {
         return transportista;
     }
 
+    /** Consulta la mercancía en O(1).
+     * @return mercancía almacenada, no nula
+     */
     public String getMercancia() {
         return mercancia;
     }
 
+    /** Consulta la hora inmutable en O(1).
+     * @return hora de llegada, no nula
+     */
     public LocalTime getHoraLlegada() {
         return horaLlegada;
     }
 
+    /** Consulta el muelle en O(1).
+     * @return muelle almacenado, no nulo
+     */
     public String getMuelleSolicitado() {
         return muelleSolicitado;
     }

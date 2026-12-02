@@ -19,6 +19,7 @@ public record ReporteAtendidos(int total, RegistroAtencion[] registros, String t
         }
     }
 
-    /** @return copia nueva; tiempo y espacio O(h). Guardar antes de iterar para evitar O(h²). */
+    /** Obtiene los registros cronológicos mediante una copia defensiva.
+     * @return copia nueva; tiempo y espacio O(h). Guardar antes de iterar para evitar O(h²). */
     @Override public RegistroAtencion[] registros() { return registros.clone(); }
 }

@@ -9,7 +9,8 @@ import cr.ulatina.dockflow.modelo.Vehiculo;
  * @param posicionLogica lugar FIFO base cero, sin -1 para ausencia
  */
 public record ResultadoBusqueda(Vehiculo vehiculo, int indiceFisico, int posicionLogica) {
-    /** @throws IllegalArgumentException ante null o índices fuera de rango contractual */
+    /** Valida vehículo e índices de la coincidencia en O(1).
+     * @throws IllegalArgumentException ante null o índices fuera de rango contractual */
     public ResultadoBusqueda {
         ValidacionDto.exigir(vehiculo != null, "El vehículo es obligatorio.");
         ValidacionDto.indice(indiceFisico);

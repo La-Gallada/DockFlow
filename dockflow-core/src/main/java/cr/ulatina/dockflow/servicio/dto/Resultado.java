@@ -4,7 +4,7 @@ package cr.ulatina.dockflow.servicio.dto;
  * Resultado genérico con snapshot posterior y errores copiados.
  * El constructor no infiere T ni operación; OK/null es válido en el constructor.
  * Use ok para éxitos con valor y okSinValor para Void. La coherencia valor/estado
- * de cada operación corresponde a M06. Un T arbitrario no es necesariamente inmutable.
+ * de cada operación la garantiza el servicio y sus pruebas. Un T arbitrario no es necesariamente inmutable.
  * @param <T> tipo del valor
  * @param exito equivale a codigo == OK
  * @param codigo código no nulo
@@ -38,7 +38,8 @@ public record Resultado<T>(boolean exito, CodigoResultado codigo, String mensaje
         }
     }
 
-    /** @return copia defensiva nueva; tiempo y espacio O(e). Guardarla antes de iterar. */
+    /** Obtiene los errores mediante una copia defensiva.
+     * @return copia defensiva nueva; tiempo y espacio O(e). Guardarla antes de iterar. */
     @Override public ErrorCampo[] errores() { return errores.clone(); }
 
     /**
@@ -56,6 +57,8 @@ public record Resultado<T>(boolean exito, CodigoResultado codigo, String mensaje
     }
 
     /**
+     * Construye éxito sin valor para operaciones Void.
+     * @throws IllegalArgumentException si mensaje o estado son inválidos
      * @param mensaje texto no blank
      * @param estado snapshot no nulo
      * @return éxito Void cuyo valor es null
@@ -65,6 +68,8 @@ public record Resultado<T>(boolean exito, CodigoResultado codigo, String mensaje
     }
 
     /**
+     * Construye rechazo sin valor ni errores de campo.
+     * @throws IllegalArgumentException si código, mensaje o estado son inválidos
      * @param codigo código de rechazo, nunca OK ni null
      * @param mensaje texto no blank
      * @param estado snapshot no nulo
@@ -77,6 +82,8 @@ public record Resultado<T>(boolean exito, CodigoResultado codigo, String mensaje
     }
 
     /**
+     * Construye un rechazo de validación y copia los errores en O(e).
+     * @throws IllegalArgumentException ante errores, mensaje o estado inválidos
      * @param errores errores ordenados, no nulos; vacío para solicitud null
      * @param mensaje texto no blank
      * @param estado snapshot no nulo

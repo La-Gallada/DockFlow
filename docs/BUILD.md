@@ -109,7 +109,7 @@ ZIP original SHA-256: `8bfd2a7b5b631109413d176823e5bac08d46ddf50bebf9ddc5ca805c4
 
 ## Límites
 
-M06 corrige EOF y validación del servicio con pruebas contractuales reales. Historial auxiliar pendiente de aceptación docente; no hay GUI ni simulador.
+M06 corrige EOF y validación del servicio con pruebas contractuales reales. Historial auxiliar pendiente de aceptación docente; no hay GUI. El simulador se incorporó posteriormente en M07.
 Se necesita red la primera vez y un JDK 21 instalado. No se fija el parche del
 JDK de CI: no se afirma equivalencia binaria entre todos los SO o parches Java.
 No se cambió configuración global ni se instaló Maven globalmente.

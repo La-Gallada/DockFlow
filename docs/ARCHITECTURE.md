@@ -67,7 +67,7 @@ snapshots copiados y confirmaciones a cargo de E2. El acceso legado al motor no
 forma parte de la API contractual. No hay nuevas capas ni dependencias.
 
 Las ocho operaciones de servicio están implementadas; las cuatro de simulación están implementadas desde M07. Los doce tipos se materializaron y probaron. Auditoría M04-AUD01
-realizada con condiciones resueltas en HF01 y aceptadas conjuntamente por el equipo según el director. M05/M06 cerrados; M07 implementado y pendiente de revisión.
+realizada con condiciones resueltas en HF01 y aceptadas conjuntamente por el equipo según el director. M05/M06 cerrados; M07 cerrado; M08-B prepara el traspaso, pendiente de aceptación de E2.
 
 Vehiculo es final (único cambio autorizado HF01). ValidacionDto es un helper interno
 no público para comprobaciones estructurales; no agrega una capa ni validador de negocio.
@@ -119,4 +119,4 @@ hilos ni bucles automáticos. ConsolaDemo es el llamador de una secuencia finita
 Rechazos consumen candidato; agotamiento conserva cursor y permite seguir atendiendo.
 Reset del patio no cambia PRNG/cursor, reset de semilla no cambia patio/historial.
 Los dos componentes deben usarse desde un solo hilo. E2 decidirá cuándo invocar o
-pausar pasos desde su futura UI. M08 realizará el traspaso, todavía no autorizado.
+pausar pasos desde su futura UI. M08-B prepara el traspaso autorizado; su cierre requiere aceptación real de E2.

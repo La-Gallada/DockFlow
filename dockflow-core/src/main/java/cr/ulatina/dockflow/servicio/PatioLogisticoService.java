@@ -4,8 +4,8 @@ import cr.ulatina.dockflow.modelo.Vehiculo;
 import cr.ulatina.dockflow.servicio.dto.*;
 
 /**
- * Contrato candidato de patio, independiente de la interfaz y de un solo hilo.
- * No tiene implementación contractual todavía. Todo rechazo preserva patio e historial;
+ * Contrato v1.0 de patio, independiente de la interfaz y de un solo hilo.
+ * Implementado por GestorPatioLogistico. Todo rechazo preserva patio e historial;
  * cada Resultado contiene el estado posterior. Las confirmaciones pertenecen al llamador.
  */
 public interface PatioLogisticoService {
@@ -22,9 +22,11 @@ public interface PatioLogisticoService {
      * @return vehículo registrado o rechazo, con estado no nulo
      */
     Resultado<Vehiculo> registrarVehiculo(SolicitudRegistro solicitud);
-    /** @return vehículo retirado y estado posterior, o COLA_VACIA sin cambios */
+    /** Atiende el frente y agrega su registro al historial; incluye el snapshot posterior.
+     * @return vehículo retirado y estado posterior, o COLA_VACIA sin cambios */
     Resultado<Vehiculo> llamarSiguiente();
-    /** @return frente sin mutación, o COLA_VACIA */
+    /** Consulta el próximo vehículo sin alterar cola ni historial.
+     * @return frente sin mutación, o COLA_VACIA */
     Resultado<Vehiculo> consultarFrente();
     /**
      * Busca sólo en espera; formato inválido precede a NO_ENCONTRADO.
@@ -43,8 +45,10 @@ public interface PatioLogisticoService {
      * @return OK con cantidad positiva, COLA_LLENA inicial o PLACA_DUPLICADA si no incorpora
      */
     Resultado<Integer> cargarDatosDemostracion();
-    /** @return snapshot no nulo, sin mutación; construcción O(c) con textos acotados */
+    /** Construye un snapshot consistente de la vista física y FIFO.
+     * @return snapshot no nulo, sin mutación; construcción O(c) con textos acotados */
     EstadoPatio obtenerEstado();
-    /** @return copia cronológica no nula del historial; O(h) con textos acotados */
+    /** Construye el reporte determinista y una copia cronológica del historial.
+     * @return copia cronológica no nula del historial; O(h) con textos acotados */
     ReporteAtendidos generarReporte();
 }

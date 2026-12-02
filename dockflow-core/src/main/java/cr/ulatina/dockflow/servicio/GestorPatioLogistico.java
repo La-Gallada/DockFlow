@@ -15,6 +15,7 @@ public class GestorPatioLogistico implements PatioLogisticoService {
     private HistorialAtenciones historial;
 
     /**
+     * Construye un patio vacío y su historial auxiliar; tiempo y espacio O(c).
      * @param capacidadPatio capacidad contractual entre 1 y 20
      * @throws IllegalArgumentException si la configuración no pertenece al rango
      */

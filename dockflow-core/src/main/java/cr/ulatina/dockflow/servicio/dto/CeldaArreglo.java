@@ -15,7 +15,8 @@ import cr.ulatina.dockflow.modelo.Vehiculo;
  */
 public record CeldaArreglo(int indice, Vehiculo vehiculo, boolean ocupada, boolean esFrente,
                            boolean esFin, boolean esUltimo, int posicionLogica) {
-    /** @throws IllegalArgumentException ante incoherencia local */
+    /** Valida la ocupación y los índices locales de la celda en O(1).
+     * @throws IllegalArgumentException ante incoherencia local */
     public CeldaArreglo {
         ValidacionDto.indice(indice);
         ValidacionDto.exigir(ocupada == (vehiculo != null), "I10: ocupación y vehículo incoherentes.");

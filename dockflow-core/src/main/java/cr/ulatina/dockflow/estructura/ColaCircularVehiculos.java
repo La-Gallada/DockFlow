@@ -21,6 +21,11 @@ public class ColaCircularVehiculos {
     private int fin;
     private int cantidad;
 
+    /**
+     * Crea un arreglo vacío de capacidad fija; tiempo y espacio O(c).
+     * @param capacidad número positivo de celdas; sin límite visual de veinte
+     * @throws IllegalArgumentException si la capacidad no es positiva
+     */
     public ColaCircularVehiculos(int capacidad) {
         if (capacidad <= 0) {
             throw new IllegalArgumentException("La capacidad de la cola debe ser mayor que cero.");
@@ -32,30 +37,51 @@ public class ColaCircularVehiculos {
         this.cantidad = 0;
     }
 
+    /** Consulta ocupación en tiempo y espacio O(1).
+     * @return true si cantidad es cero
+     */
     public boolean estaVacia() {
         return cantidad == 0;
     }
 
+    /** Consulta saturación en tiempo y espacio O(1).
+     * @return true si cantidad coincide con capacidad
+     */
     public boolean estaLlena() {
         return cantidad == capacidad;
     }
 
+    /** Consulta la capacidad fija en O(1).
+     * @return número positivo de celdas
+     */
     public int getCapacidad() {
         return capacidad;
     }
 
+    /** Consulta la ocupación en O(1).
+     * @return número de vehículos en espera
+     */
     public int getCantidad() {
         return cantidad;
     }
 
+    /** Consulta espacio disponible en O(1).
+     * @return capacidad menos cantidad
+     */
     public int getPosicionesLibres() {
         return capacidad - cantidad;
     }
 
+    /** Consulta el puntero de extracción en O(1).
+     * @return índice físico válido, incluso en cola vacía
+     */
     public int getFrenteIndice() {
         return frente;
     }
 
+    /** Consulta el puntero de inserción en O(1).
+     * @return siguiente índice de inserción; puede estar ocupado si llena
+     */
     public int getFinIndice() {
         return fin;
     }
@@ -63,6 +89,9 @@ public class ColaCircularVehiculos {
     /**
      * Inserta un vehículo al final lógico de la cola circular.
      * Complejidad temporal: O(1).
+     * @param vehiculo vehículo no nulo; no se validan duplicados
+     * @return true si se insertó; false si llena, sin mutación
+     * @throws IllegalArgumentException si vehiculo es nulo, incluso estando llena
      */
     public boolean encolar(Vehiculo vehiculo) {
         if (vehiculo == null) {
@@ -80,6 +109,7 @@ public class ColaCircularVehiculos {
     /**
      * Extrae y retorna el vehículo al frente de la cola (orden FIFO).
      * Complejidad temporal: O(1).
+     * @return vehículo retirado, o null si vacía, sin mutación
      */
     public Vehiculo desencolar() {
         if (estaVacia()) {
@@ -95,6 +125,7 @@ public class ColaCircularVehiculos {
     /**
      * Consulta el vehículo al frente sin retirarlo.
      * Complejidad temporal: O(1).
+     * @return vehículo al frente o null si vacía
      */
     public Vehiculo consultarFrente() {
         if (estaVacia()) {
@@ -119,6 +150,9 @@ public class ColaCircularVehiculos {
     /**
      * Verifica si existe un vehículo con la placa indicada dentro de la cola actual.
      * Complejidad temporal: O(n).
+     * Esta cota supone textos acotados; con longitud máxima L cuesta O(L+n*L).
+     * @param placa texto recortado y convertido a mayúsculas con la región predeterminada
+     * @return true si coincide ignorando mayúsculas; false para null o ausencia
      */
     public boolean contienePlaca(String placa) {
         if (placa == null || estaVacia()) {
@@ -156,7 +190,8 @@ public class ColaCircularVehiculos {
         return -1;
     }
 
-    /** @return último índice ocupado o -1 si vacía; tiempo y espacio O(1). */
+    /** Consulta el último índice ocupado sin recorrer el arreglo.
+     * @return último índice ocupado o -1 si vacía; tiempo y espacio O(1). */
     public int getIndiceUltimo() {
         return estaVacia() ? -1 : (fin == 0 ? capacidad - 1 : fin - 1);
     }
@@ -198,6 +233,7 @@ public class ColaCircularVehiculos {
     /**
      * Retorna una copia del arreglo interno para inspección/visualización.
      * Tiempo y espacio adicional O(c); sus elementos Vehiculo son inmutables.
+     * @return copia física de capacidad c, con null en posiciones libres
      */
     public Vehiculo[] obtenerSnapshotArreglo() {
         Vehiculo[] copia = new Vehiculo[capacidad];
@@ -210,6 +246,7 @@ public class ColaCircularVehiculos {
     /**
      * Retorna los vehículos en orden lógico FIFO.
      * Tiempo y espacio adicional O(n); el arreglo devuelto es independiente.
+     * @return copia lógica de n vehículos en orden de atención
      */
     public Vehiculo[] obtenerEnOrdenFIFO() {
         Vehiculo[] ordenados = new Vehiculo[cantidad];

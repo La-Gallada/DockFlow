@@ -9,7 +9,8 @@ import cr.ulatina.dockflow.modelo.Vehiculo;
  * @param indiceFisicoLiberado índice del arreglo al atender
  */
 public record RegistroAtencion(int orden, Vehiculo vehiculo, int indiceFisicoLiberado) {
-    /** @throws IllegalArgumentException ante orden, índice o vehículo inválidos */
+    /** Valida orden, vehículo e índice histórico en O(1).
+     * @throws IllegalArgumentException ante orden, índice o vehículo inválidos */
     public RegistroAtencion {
         ValidacionDto.exigir(orden >= 1, "El orden comienza en uno.");
         ValidacionDto.exigir(vehiculo != null, "El vehículo es obligatorio.");
