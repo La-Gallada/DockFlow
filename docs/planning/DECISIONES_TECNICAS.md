@@ -29,11 +29,11 @@ Estados: **Aprobada** (por el director en M00-C), **Propuesta** (requiere aproba
 | DT-23 | DTO tipo `record` con arreglos aplican copias defensivas en constructor y accesor | Propuesta (M04) | M00-C §3.2 |
 | DT-24 | La confirmación de reinicio es responsabilidad de JavaFX; el servicio garantiza que un reinicio inválido no altera el estado | Propuesta (M04) | M00-C §3.10 |
 | DT-25 | El simulador es determinista y avanza por pasos; el temporizador (`Timeline`) pertenece a la interfaz | Propuesta (M04) | M00-A §17.2 |
-| DT-26 | El servicio no es thread-safe; se invoca sólo desde el hilo de aplicación JavaFX | Propuesta (M04) | M00-A §17.2 |
+| DT-26 | El servicio no es thread-safe; un solo hilo llamador, el de aplicación cuando se usa JavaFX | Propuesta (M04) | M00-A §17.2 |
 | DT-27 | Convención de commits: `tipo(mXX): descripción` en español | Propuesta (M02) | ESTRATEGIA_GIT |
 | DT-28 | Merge del PR de M01 con *merge commit* (nunca squash ni rebase) para preservar `original-import` en `main` | Aprobada | M00-C §6 |
-| DT-29 | Capacidad máxima de la cola para efectos de visualización | Pendiente (M04) | M00-C |
-| DT-30 | Política de reingreso de placas ya atendidas | Pendiente (M04) | M00-A |
+| DT-29 | Capacidad de servicio 1..20; inicial recomendada 8 | Propuesta (M04) | M00-C |
+| DT-30 | Reingreso permitido tras atención; duplicados sólo en espera | Propuesta (M04) | M00-A |
 | DT-31 | Interpretación de "modelo de nodos" para una estructura basada en arreglo | Pendiente (consulta docente / M13) | M00-A |
 | DT-32 | Estrategia de empaquetado final (jar ejecutable, `jlink` o `jpackage`) | Pendiente (M15) | M00-C |
 | DT-33 | `CODEOWNERS` y protección de `main` | Pendiente (usuarios de GitHub y permisos) | M00-C §6 |
@@ -48,3 +48,25 @@ Estados: **Aprobada** (por el director en M00-C), **Propuesta** (requiere aproba
 | Dos módulos Maven | Garantiza en compilación que el motor no depende de JavaFX y permite probar el backend sin interfaz. |
 | Códigos de resultado en lugar de mensajes libres | La interfaz necesita reaccionar de forma determinista (marcar campos, deshabilitar botones). |
 | Copias defensivas en DTO | Un `record` con arreglos no es profundamente inmutable; la interfaz no debe poder alterar el estado del backend. |
+
+## Candidato M04 — propuestas, no aprobaciones (2026-12-02)
+
+Fuente vigente para revisión: [docs/CONTRATO_INTEGRACION.md](../CONTRATO_INTEGRACION.md).
+El preliminar se conserva como antecedente. Ninguna propuesta cambia automáticamente
+su estado a Aprobada por aparecer aquí. Auditoría Claude Opus, E1 y E2 pendientes.
+DT-19..26, DT-29 y DT-30 quedan concretadas como propuestas en ese candidato.
+
+| ID | Propuesta | Estado |
+|---|---|---|
+| DT-35 | Dataset15 fijo válido; carga desde0, omite duplicados actuales, llena al inicio→COLA_LLENA, cero por duplicados→PLACA_DUPLICADA, k>0→OK/k | Propuesta E1/E2 |
+| DT-36 | Cursor consume todo candidato intentado; semilla reinicia PRNG/cursor; reset patio no toca simulador; nextBoolean true=llegada | Propuesta E1/E2 |
+| DT-37 | DTO con copias entrada/salida; Vehiculo exacto sin subclases; igualdad por todos los campos; unicidad garantizada por servicio | Propuesta E1/E2 |
+| DT-38 | Formatos ASCII placa/muelle, Locale.ROOT; HH:mm estricto; límites texto2..40 UTF-16 y rechazo de controles/sustitutos aislados | Propuesta E1/E2 |
+| DT-39 | Adaptar Gestor existente a interfaz sin fábricas; retirar getter público de motor y sobrecarga legada de registro en M06 | Propuesta E1/E2 |
+| DT-40 | Secuencia carga/dataset entre M06/M07: elegir preparación de algoritmo y conexión M07, o autorizar dataset fijo M06 | Pendiente director; resolver antes de cerrar M04 |
+| DT-41 | Entrega actual M04 documental: candidato para auditoría; interfaces/DTO compilables y pruebas quedan como criterios pendientes dentro de M04, sin etiqueta | Alcance de esta entrega; no cierre de milestone |
+
+Los requisitos docentes no fijan capacidad20, formatos, semilla ni15 datos exactos:
+son decisiones propuestas sobre el mínimo académico12. Los mensajes son españoles;
+confirmación UI, snapshots no null, contrato sin JavaFX. Complejidad del servicio
+incluye O(c) por estado y O(L) por entrada cruda, corrigiendo el preliminar.

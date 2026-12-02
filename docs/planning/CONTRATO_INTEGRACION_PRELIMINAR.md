@@ -1,5 +1,10 @@
 # Contrato de integración — PRELIMINAR
 
+> Antecedente histórico de M00. Para la revisión actual usar
+> [candidato M04](../CONTRATO_INTEGRACION.md), aún sin aprobación ni etiqueta.
+> Sus precisiones de complejidad (c, n, h, d, L), carga, cursor, inmutabilidad y
+> ciclo de vida sustituyen estas propuestas para auditoría; no son implementación.
+
 > **Estado: PRELIMINAR.** Este contrato no es vinculante hasta que E1 y E2 lo aprueben explícitamente en el PR de **M04**,
 > momento en que se publicará como `CONTRATO_INTEGRACION.md` v1 con la etiqueta `contrato-v1.0`.
 > Las firmas son una propuesta de diseño; **no existe implementación** todavía.
