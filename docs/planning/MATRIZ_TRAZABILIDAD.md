@@ -1,15 +1,15 @@
 # Matriz de trazabilidad
 
 Estados: **CUMPLE** · **CUMPLE PARCIALMENTE** · **NO CUMPLE** · **NO VERIFICADO**.
-Estado ejecutable M03; cobertura contractual candidata M04 (2026-12-02). Las referencias de línea heredadas de M00 describen el original; la ubicación actual está en docs/ARCHITECTURE.md. El candidato M04 está pendiente de auditoría y aprobación; no representa funcionalidad implementada.
+Estado ejecutable M03; cobertura contractual candidata M04 (2026-12-02). Las referencias de línea heredadas de M00 describen el original; la ubicación actual está en docs/ARCHITECTURE.md. Contrato M04 aprobado por confirmación conjunta; no equivale a servicio implementado.
 
 ## 1. Requisitos funcionales
 
 | ID | Requisito oficial | Evidencia actual | Estado actual | Brecha | Milestone | Contrato | Prueba prevista |
 |---|---|---|---|---|---|---|---|
 | RF-01 | Registrar placa ficticia, transportista, mercancía, hora de llegada y muelle | `Vehiculo.java:18-25` | CUMPLE PARCIALMENTE | sin validación de formato; sin formulario gráfico | M06, M09 | `registrarVehiculo`, `ErrorCampo` | `ValidadorVehiculoTest`, checklist M09 |
-| RF-02 | Encolar en arreglo circular de capacidad N; rechazar si está lleno | `ColaCircularVehiculos.java:56-67`; CP-01 PASS (JUnit M03) | CUMPLE | casos límite pendientes de M05 | M03, M05 | `COLA_LLENA` | `ColaCircularVehiculosTest` |
-| RF-03 | Llamar siguiente y liberar espacio; FIFO | `:73-82`; CP-03 PASS (JUnit M03) | CUMPLE | casos límite pendientes de M05 | M03, M05 | `llamarSiguiente` | `ColaCircularVehiculosTest` |
+| RF-02 | Encolar en arreglo circular de capacidad N; rechazar si está lleno | `ColaCircularVehiculos.java:56-67`; CP-01 PASS (JUnit M03) | CUMPLE | casos límite M05 PASS | M03, M05 | `COLA_LLENA` | `ColaCircularVehiculosTest` |
+| RF-03 | Llamar siguiente y liberar espacio; FIFO | `:73-82`; CP-03 PASS (JUnit M03) | CUMPLE | casos límite M05 PASS | M03, M05 | `llamarSiguiente` | `ColaCircularVehiculosTest` |
 | RF-04 | Mostrar visualmente frente, fin, ocupación y libres | consola `CentroDistribucionColaCircular.java:103` | NO CUMPLE | no hay interfaz | M10 | `EstadoPatio`, `CeldaArreglo` | checklist M10 |
 | RF-05 | Simular llegadas y salidas (reutilización circular) | opción 6 de consola, fija | CUMPLE PARCIALMENTE | no interactiva ni visual | M07, M11 | `SimuladorPatio` | `SimuladorPatioTest`, checklist M11 |
 | RF-06 | Reiniciar con confirmación; reporte de atendidos | `:117`; `GestorPatioLogistico.java:64` | CUMPLE PARCIALMENTE | sin confirmación | M06, M11 | `reiniciar`, `generarReporte` | `PatioLogisticoServiceTest`, checklist M11 |
@@ -19,11 +19,11 @@ Estado ejecutable M03; cobertura contractual candidata M04 (2026-12-02). Las ref
 | ID | Requisito oficial | Evidencia actual | Estado actual | Brecha | Milestone | Prueba prevista |
 |---|---|---|---|---|---|---|
 | ALG-01 | Arreglo fijo de objetos `Vehiculo` | `:7`, `:18` | CUMPLE | — | M05 | invariante I5 |
-| ALG-02 | Índices `frente`, `fin` y contador `cantidad` | `:9-11` | CUMPLE | invariantes no documentadas | M05 | invariantes I1–I3 |
+| ALG-02 | Índices `frente`, `fin` y contador `cantidad` | `:9-11` | CUMPLE | JavaDoc y pruebas M05 PASS | M05 | invariantes I1–I3 |
 | ALG-03 | Operaciones `encolar`, `desencolar`, `consultarFrente`, `estaLlena`, `estaVacia` | presentes | CUMPLE | — | M05 | pruebas por operación |
 | ALG-04 | Actualización modular; sin desplazamiento | `:64`, `:79` | CUMPLE | — | M05 | múltiples vueltas |
 | ALG-05 | Sin colecciones prohibidas como motor | sólo `Scanner`, `Objects`, `java.time` | CUMPLE | historial auxiliar en zona gris (R-12) | M05, M06 | verificación estática en CI |
-| ALG-06 | Justificar invariantes, operaciones y complejidad | comentarios O() en 5 métodos | CUMPLE PARCIALMENTE | sin documento | M05, M13 | revisión documental |
+| ALG-06 | Justificar invariantes, operaciones y complejidad | JavaDoc y M05_EVIDENCIAS.md | CUMPLE | documento académico final en M13 | M05, M13 | revisión documental |
 
 ## 3. Requisitos de interfaz (§5 del documento)
 
@@ -78,7 +78,7 @@ aprobados desde clon limpio. Core sin JavaFX; UI no implementada. Ver docs/BUILD
 ## 7. Cobertura contractual M04 (documental, no aprobación funcional)
 
 Matriz completa operación/DTO/control/éxito/error/aceptación visual:
-[Contrato candidato §9](../CONTRATO_INTEGRACION.md#9-matriz-académica-y-criterios-de-aceptación-visual).
+[Contrato v1.0 §9](../CONTRATO_INTEGRACION.md#9-matriz-académica-y-criterios-de-aceptación-visual).
 
 | ID | Propuesta de contrato | Evidencia de diseño | Implementación pendiente |
 |---|---|---|---|
@@ -96,3 +96,12 @@ estados diversos o cobertura de casos límite. Java21 y cero dependencia JavaFX 
 core preservados. HF01: DTO y firmas materializados y probados; servicio/simulador NOT RUN, todavía sin implementar.
 
 DT-40 resuelta en HF01: dataset productivo15 y DatosDemostracionTest en M06; M07 consume esa única definición. AUD-15: checklist M10 exige leyenda FRENTE libre en vacío. AUD-07: M07 prueba carga previa8 seguida de8 llegadas duplicadas con candidato visible.
+
+## 8. Evidencia M05
+
+CP-01..04: PASS, seis tests originales intactos. CP-X1 y CP-X4: CUMPLE en motor
+con pruebas de límites y oráculo versionado (180000 operaciones); CP-X2: CUMPLE
+en búsqueda del motor, servicio pendiente M06. CP-X3 sigue en M06.
+ALG-01..06: PASS en alcance motor: arreglo manual, invariantes, FIFO, consultas,
+complejidad y control AST de 20 fuentes productivas. RF-04/UI siguen pendientes.
+200 ejecuciones JUnit, 0 fallos/errores/omitidas; detalle M05_EVIDENCIAS.md.

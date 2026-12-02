@@ -1,6 +1,6 @@
 # Estado del proyecto
 
-**Última actualización:** 2026-12-02 — M01–M03 cerrados; M04-HF01 publicado y CI aprobada: READY FOR FINAL CONTRACT REVIEW.
+**Última actualización:** 2026-12-02 — M01–M04 cerrados; M05 publicado en PR #5, validaciones PASS: READY FOR REVIEW.
 
 ## 1. Milestone actual
 
@@ -10,18 +10,17 @@
 | M01 — Preservación del código original | **Cerrado**, PR #1 integrado mediante merge commit y verificado |
 | M02 — Repositorio y build reproducible | **Cerrado**, PR #2 integrado mediante merge commit y verificado |
 | M03 — Arquitectura multimódulo | **Cerrado**, PR #3 integrado mediante merge commit y verificado |
-| M04 — Contrato de integración | **READY FOR FINAL CONTRACT REVIEW**, PR #4 abierto; aprobación E1/E2 y cierre pendientes |
-| M05–M15 | No iniciados; briefs M05/M06 preparados sin ejecutar |
+| M04 — Contrato de integración | **Cerrado**, confirmación conjunta del director, PR #4 merged y contrato-v1.0 verificados |
+| M05 | **READY FOR REVIEW**, PR #5 abierto; integración pendiente |
+| M06–M15 | No iniciados |
 
 ## 2. Estado real del repositorio local
 
-- main y origin/main coinciden en `d5c1217dee58279f1a46196ecf36cbd2c3f416f2`.
-- PR #3 merged mediante merge commit; HEAD/base y CI de referencia verificados.
-- Rama actual: `backend/m04-contrato-integracion`, creada desde main limpio.
-- original-import intacta; importación original alcanzable desde main.
-- M04-HF01: dos interfaces, tres enums, nueve records y pruebas; Vehiculo final aislado. Motor/servicio legado/dependencias intactos.
-- Evidencias actuales: §15 y M04_HF01_TRAZABILIDAD.md. Secciones anteriores conservan sus estados históricos.
-
+- main y origin/main: `14b199097336bf0708d95f79d8485b7d1e61c562`, merge de PR #4.
+- Rama M05: `backend/m05-consolidacion-algoritmica`, creada desde main limpio.
+- contrato-v1.0 publicada sobre el merge M04; original-import intacta y alcanzable.
+- Motor con consultas y JavaDoc; operaciones originales, servicio legado y contrato preservados.
+- Evidencias vigentes: M04_APROBACION.md y M05_EVIDENCIAS.md. Secciones previas son historia.
 ## 3. Estado del código original
 
 - Conservado fuera del repositorio: `<ZIP_ORIGINAL>` (SHA-256 `8bfd2a7b…a7971`), sin modificaciones.
@@ -33,7 +32,7 @@
 - Java 21 LTS, Maven Wrapper, JavaFX 21, JUnit 5.
 - Proyecto multimódulo: padre + `dockflow-core` (sin JavaFX) + `dockflow-ui` (depende de `dockflow-core`).
 - Paquete raíz `cr.ulatina.dockflow`; subpaquetes `modelo`, `estructura`, `servicio`, `servicio.dto`, `demo`, `consola` (core) y `ui` (interfaz).
-- Integración mediante interfaces públicas, DTO inmutables con copias defensivas y códigos de resultado (contrato **preliminar** hasta M04).
+- Integración mediante interfaces públicas, DTO inmutables con copias defensivas y códigos de resultado (contrato v1.0 aprobado por confirmación conjunta del director).
 - Ramas cortas por milestone; `main` estable; sin `develop`; CI con GitHub Actions desde M03.
 
 ## 5. Condiciones para iniciar M01
@@ -46,15 +45,12 @@
 
 | Tema | Quién | Condición |
 |---|---|---|
-| Contrato final M04 y cambios HF01 | E1 y E2 | Aprobación escrita sobre HEAD final antes de cierre |
-| Integración y etiqueta contrato-v1.0 | Director | Autorización posterior; no realizadas |
 | Historial auxiliar R-12 / modelo de nodos R-13 | Docente/director | Consulta pendiente M06/M13 |
 | Créditos nominales R-05 y nombres E1/E2 | Director y autor original | Consentimiento pendiente |
 | CODEOWNERS/protección DT-33 | Director | Identidades y permisos pendientes |
 | Empaquetado DT-32 | Director | M15 |
 
-M01–M03 cerrados; generación del wrapper resuelta en M02. DT-40 y final de
-Vehiculo autorizados técnicamente en HF01, sin equivaler a aprobación E1/E2.
+M01–M04 cerrados. Aprobación conjunta confirmada por el director; no se fabrican revisiones GitHub individuales.
 Visibilidad pública: riesgo aceptado, sin cambios. Secciones9–14 son evidencia histórica.
 ## 7. Riesgos principales abiertos
 
@@ -544,3 +540,20 @@ Confirmación conjunta del director para HEAD60a31a44142f6fe3ce573ce737b0fde6d47
 sin revisiones individuales inventadas. Véase M04_APROBACION.md. Contrato v1.0
 aprobado por el equipo; cierre pendiente de CI del commit documental, merge y etiqueta.
 Se autoriza M05 sólo después del cierre verificado. R-12 y créditos siguen pendientes.
+
+## 17. Cierre M04 e implementación M05 — 2026-12-02
+
+M04 cerrado tras CI PASS del commit documental a481f0d, merge14b1990, main sincronizado
+y etiqueta anotada verificada. M05: 200 pruebas JUnit PASS (160 existentes+40 nuevas),
+180000 operaciones del oráculo por ejecución, seis negativos AST y dos positivos PASS.
+Ver M05_EVIDENCIAS.md para semillas, comandos, límites, integridad y publicación.
+M06 no iniciado; no se implementaron servicio contractual, simulador, dataset ni UI.
+
+## 18. Publicación y CI M05
+
+PR #5 abierto: https://github.com/La-Gallada/DockFlow/pull/5.
+CI46965558368 sobre a28973e2d36f897dd89dbf96afabcf924027f7e1: PASS Linux34s/Windows54s.
+Clon independiente de ese commit: PASS reactor200/0/0/0 y control AST/autoprueba.
+El último commit sólo registra evidencia y corrige estados documentales; su CI se
+verifica antes de finalizar y queda enlazada en el PR/reporte, evitando autorreferencias.
+Veredicto: READY FOR REVIEW. No se fusiona M05 ni se inicia M06.

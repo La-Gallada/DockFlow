@@ -8,7 +8,7 @@ accesos ni seguridad real.
 
 ## Estado actual
 
-M01 y M02 están integrados. M03 establece la arquitectura Maven multimódulo,
+M01–M04 están integrados. M03 establece la arquitectura Maven multimódulo,
 seis pruebas JUnit de caracterización y CI para Windows/Linux con JDK 21.
 El prototipo es de consola; `dockflow-ui` contiene únicamente infraestructura Maven
 y de recursos, sin aplicación gráfica. `original-import` conserva la entrega
@@ -108,7 +108,7 @@ siguen en la etiqueta. Véase [CREDITOS.md](CREDITOS.md).
 - Las seis pruebas caracterizan el motor; no cubren aún todos los casos límite,
   invariantes ni reglas del servicio.
 - No hay interfaz gráfica ni paquete de entrega. E2 desarrollará la interfaz.
-- M04 materializa el contrato candidato; sigue pendiente de aprobación. M05 no iniciado.
+- M04 cerrado y contrato-v1.0 etiquetado; M05 implementado, PR #5 pendiente de revisión.
 
 La normalización a LF y el ajuste del pom de trabajo no modifican la etiqueta
 histórica. No se ha incorporado una licencia propia al proyecto.
@@ -137,7 +137,7 @@ demuestra funcionamiento gráfico. Esta alternativa respeta el alcance autorizad
 Detalles y resultados: [compilación reproducible](docs/BUILD.md) y
 [estado del proyecto](docs/planning/ESTADO_PROYECTO.md).
 
-## Candidato contractual M04-HF01
+## Contrato v1.0 (materializado en M04-HF01)
 
 Interfaces, tres enums y nueve records disponibles en core, con validación de
 constructores, copias defensivas y pruebas contractuales. Vehiculo ahora es final;
@@ -146,5 +146,12 @@ el simulador y el dataset todavía no están implementados. Las seis pruebas M03
 se conservan junto con las nuevas pruebas; resultados actuales y trazabilidad en
 [reporte HF01](docs/planning/M04_HF01_TRAZABILIDAD.md).
 
-Contrato candidato: [CONTRATO_INTEGRACION](docs/CONTRATO_INTEGRACION.md).
-Revisión final E1/E2 pendiente; no hay etiqueta contrato-v1.0 ni cierre de M04.
+Contrato aprobado: [CONTRATO_INTEGRACION](docs/CONTRATO_INTEGRACION.md).
+Aprobación conjunta confirmada por el director; M04 integrado y contrato-v1.0 publicado.
+
+## Consolidación del motor M05
+
+Contrato v1.0 aprobado por confirmación conjunta del director y etiquetado.
+M05 agrega consultas del motor y pruebas de invariantes: 200 ejecuciones JUnit,
+180000 operaciones del oráculo por suite. Ver [evidencia](docs/planning/M05_EVIDENCIAS.md).
+Servicio definitivo, dataset, simulador e interfaz siguen pendientes de sus milestones.

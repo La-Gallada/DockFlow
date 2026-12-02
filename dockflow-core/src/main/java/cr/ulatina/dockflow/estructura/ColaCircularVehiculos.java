@@ -3,6 +3,16 @@ package cr.ulatina.dockflow.estructura;
 import cr.ulatina.dockflow.modelo.Vehiculo;
 
 
+/**
+ * Cola FIFO manual de capacidad fija positiva c y espacio O(c), sin desplazamientos.
+ * Con n elementos: {@code 0 <= n <= c}; frente y fin pertenecen a [0,c), y
+ * fin = (frente + n) mod c. FIN es la siguiente inserción, incluso si está ocupado
+ * cuando la cola está llena. Frente y fin pueden coincidir tanto llena como vacía.
+ * La posición FIFO k ocupa (frente+k) mod c; las demás celdas contienen null.
+ * Extraer libera sólo el frente; limpiar recorre todo el arreglo y restablece índices.
+ * El motor admite capacidades superiores a 20; límites y duplicados son del servicio.
+ * Las banderas de presentación I7-I11 se validan en los DTO, no en este motor.
+ */
 public class ColaCircularVehiculos {
 
     private final Vehiculo[] arreglo;
@@ -95,7 +105,7 @@ public class ColaCircularVehiculos {
 
     /**
      * Limpia el arreglo y restablece punteros y contador.
-     * Complejidad temporal: O(n).
+     * Complejidad temporal: O(c), recorre la capacidad completa, incluso vacía.
      */
     public void limpiar() {
         for (int i = 0; i < capacidad; i++) {
@@ -126,7 +136,68 @@ public class ColaCircularVehiculos {
     }
 
     /**
+     * Busca la primera placa exacta en orden FIFO, únicamente entre celdas ocupadas.
+     * No normaliza ni valida formatos: recibe la placa ya normalizada.
+     * O(n) comparaciones, O(1) espacio; con longitud no acotada L, O(n*L).
+     * @param placa clave exacta; null o vacía no encuentra coincidencia
+     * @return índice físico de la primera coincidencia o -1
+     */
+    public int buscarPorPlaca(String placa) {
+        if (placa == null || placa.isEmpty()) {
+            return -1;
+        }
+        int indice = frente;
+        for (int posicion = 0; posicion < cantidad; posicion++) {
+            if (arreglo[indice].getPlaca().equals(placa)) {
+                return indice;
+            }
+            indice = (indice + 1) % capacidad;
+        }
+        return -1;
+    }
+
+    /** @return último índice ocupado o -1 si vacía; tiempo y espacio O(1). */
+    public int getIndiceUltimo() {
+        return estaVacia() ? -1 : (fin == 0 ? capacidad - 1 : fin - 1);
+    }
+
+    /**
+     * Traduce un índice físico a posición FIFO base cero sin modificar la cola.
+     * @param indiceFisico índice del arreglo
+     * @return posición lógica o -1 si está fuera de rango o libre; O(1)
+     */
+    public int obtenerPosicionLogica(int indiceFisico) {
+        if (indiceFisico < 0 || indiceFisico >= capacidad || arreglo[indiceFisico] == null) {
+            return -1;
+        }
+        int distancia = indiceFisico - frente;
+        return distancia < 0 ? distancia + capacidad : distancia;
+    }
+
+    /**
+     * Comprueba invariantes estructurales sin mutar; O(c) tiempo y O(1) espacio.
+     * Uso diagnóstico de paquete: no se invoca desde encolar/desencolar O(1).
+     * Las pruebas contrastan además snapshots FIFO con un oráculo independiente.
+     */
+    boolean invariantesValidas() {
+        if (capacidad <= 0 || arreglo.length != capacidad || cantidad < 0 || cantidad > capacidad
+                || frente < 0 || frente >= capacidad || fin < 0 || fin >= capacidad
+                || fin != ((long) frente + cantidad) % capacidad) {
+            return false;
+        }
+        for (int i = 0; i < capacidad; i++) {
+            int distancia = i - frente;
+            if (distancia < 0) distancia += capacidad;
+            if ((arreglo[i] != null) != (distancia < cantidad)) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    /**
      * Retorna una copia del arreglo interno para inspección/visualización.
+     * Tiempo y espacio adicional O(c); sus elementos Vehiculo son inmutables.
      */
     public Vehiculo[] obtenerSnapshotArreglo() {
         Vehiculo[] copia = new Vehiculo[capacidad];
@@ -138,6 +209,7 @@ public class ColaCircularVehiculos {
 
     /**
      * Retorna los vehículos en orden lógico FIFO.
+     * Tiempo y espacio adicional O(n); el arreglo devuelto es independiente.
      */
     public Vehiculo[] obtenerEnOrdenFIFO() {
         Vehiculo[] ordenados = new Vehiculo[cantidad];

@@ -26,17 +26,13 @@ jobs:
         with:
           distribution: temurin
           java-version: '21'
-      - name: Verificar independencia de fuentes del núcleo
+      - name: Control AST de todas las fuentes productivas y autoprueba negativa
         shell: pwsh
         run: |
-          $sources = Get-ChildItem dockflow-core/src/main/java -Recurse -Filter '*.java'
-          if ($sources | Select-String -Pattern '\bjavafx\.') {
-            throw 'dockflow-core no puede importar ni referenciar JavaFX'
-          }
-          $motor = Get-Content dockflow-core/src/main/java/cr/ulatina/dockflow/estructura/ColaCircularVehiculos.java -Raw
-          if ($motor -match '\b(Stack|Queue|PriorityQueue|ArrayDeque|LinkedList|ArrayList|TreeMap|TreeSet)\b') {
-            throw 'Colección prohibida detectada en el motor'
-          }
+          java tools/VerificarFuentes.java --self-test
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          java tools/VerificarFuentes.java
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - name: Núcleo independiente (Linux)
         if: runner.os == 'Linux'
         run: ./mvnw -B -ntp -pl dockflow-core clean verify
