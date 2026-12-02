@@ -1,6 +1,6 @@
 # Estado del proyecto
 
-**Última actualización:** 2026-12-02 — M01 y M02 cerrados; M03 validado localmente, pendiente de publicación y CI.
+**Última actualización:** 2026-12-02 — M01 y M02 cerrados; M03 publicado en PR #3, READY FOR REVIEW.
 
 ## 1. Milestone actual
 
@@ -9,7 +9,7 @@
 | M00 — Auditoría y planificación | Completado; arranque autorizado por la orden de M01 |
 | M01 — Preservación del código original | **Cerrado**, PR #1 integrado mediante merge commit y verificado |
 | M02 — Repositorio y build reproducible | **Cerrado**, PR #2 integrado mediante merge commit y verificado |
-| M03 — Arquitectura multimódulo | Validación local PASS; publicación/CI pendientes |
+| M03 — Arquitectura multimódulo | **READY FOR REVIEW**, PR #3 abierto; pendiente de aprobación e integración |
 | M04–M15 | No iniciados |
 
 ## 2. Estado real del repositorio local
@@ -386,11 +386,33 @@ responsabilidad diferenciada, conforme al roadmap.
 | Integridad histórica | PASS | Seis blobs y SHA-256, objeto/destino del tag y ZIP coinciden |
 | Wrapper y finales de línea | PASS | Sin cambios frente a main de M02 |
 | Ausencia de duplicados y artefactos | PASS | Cinco clases originales únicas; target/bytecode ignorados |
-| CI Windows/Linux | NOT RUN | Workflow preparado; ejecución pendiente de publicar PR |
-| Publicación M03 | NOT RUN | Pendiente de revisión de privacidad y push explícito de rama |
+| CI Windows/Linux | PASS | Workflow 46951089986 completado con éxito; logs de ambos SO: core y reactor BUILD SUCCESS, 6/6 pruebas |
+| Publicación M03 | PASS | Privacidad auditada en los seis commits; sólo rama M03 publicada; PR #3 abierto hacia main |
 
 Detalle de versiones, comandos, tests, clon y límites: docs/BUILD.md.
 Arquitectura, árbol y responsabilidades: README.md y docs/ARCHITECTURE.md.
 La matriz y los riesgos se actualizan sin declarar resueltos los defectos de M00.
 No se implementó GUI, no se cambió la lógica del motor/servicio ni se inició M04.
 La atribución nominal original y el consentimiento siguen pendientes.
+
+### Publicación y revisión
+
+PR [#3](https://github.com/La-Gallada/DockFlow/pull/3), abierto hacia main desde
+backend/m03-arquitectura-multimodulo. Commit documental previo:
+`c406a1ef63415a500026f8a7dac008d1d261eb4f`.
+
+CI [46951089986](https://github.com/La-Gallada/DockFlow/actions/runs/46951089986),
+HEAD `c406a1ef63415a500026f8a7dac008d1d261eb4f`: conclusión global success.
+Logs de Linux (job 143712235988) y Windows (job 143712236546) verifican núcleo
+independiente y reactor con BUILD SUCCESS, seis pruebas y cero fallos/errores/omitidas
+en cada ejecución. Los pasos del otro SO se omiten deliberadamente en cada job.
+
+Este commit adicional sólo registra publicación y resultados observados; no altera
+fuentes, POM, pruebas ni CI. Su propia nueva ejecución de CI se verifica después
+del push y se informa en el reporte final para evitar una referencia autorreferencial.
+main permanece en el merge de M02; original-import permanece intacta. Árbol limpio
+antes de esta actualización documental. No se publicaron otras ramas, etiquetas,
+respaldos ni referencias internas. No se utilizó force-push.
+
+**Veredicto: READY FOR REVIEW.** M03 no está integrado ni cerrado formalmente.
+PR pendiente de aprobación del director; no se fusiona. M04 no iniciado.

@@ -50,7 +50,7 @@ Estados: Abierto · En curso · Resuelto · Aceptado.
 - H-03: modelo, estructura, servicio y consola separados; módulo UI preparado, su código corresponde a E2. No se declara resuelta la entrega gráfica.
 - H-04 / R-15: seis pruebas reales de caracterización, CP-01..04; faltan casos límite e invariantes M05 y servicio M06.
 - R-09: install de core seguido de compile de UI PASS; javafx:run NOT RUN por ausencia deliberada de aplicación. Comando futuro documentado en README; evitar -am al arrancar.
-- R-10: dependencia JavaFX 21.0.13 resuelta en Windows; ejecución gráfica multiplataforma todavía pendiente. CI verificará infraestructura en Windows/Linux, no GUI.
+- R-10: dependencia JavaFX 21.0.13 resuelta en Windows; ejecución gráfica multiplataforma todavía pendiente. CI verificó infraestructura en Windows/Linux (PASS), no GUI.
 - R-05: identidad nominal y consentimiento del autor original continúan pendientes. Se conservan las atribuciones; no se inventan identidades.
 - H-09/H-10/H-12/H-13: no se corrigen defectos funcionales en esta migración.
 - No se aprobó el contrato de M04 ni se configuraron CODEOWNERS/protección de rama.

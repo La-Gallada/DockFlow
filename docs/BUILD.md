@@ -71,7 +71,7 @@ No existe aún la clase gráfica configurada y no se afirma que el arranque func
 | Seguimiento Git de cinco fuentes | PASS | git log --follow alcanza original-import |
 | Integridad histórica | PASS | Objeto/destino, seis blobs y SHA-256 originales idénticos |
 | Ejecución gráfica / javafx:run | NOT RUN | No existe aplicación gráfica; alcance autorizado |
-| CI Windows/Linux | NOT RUN | Pendiente de publicar PR; resultado actualizado en ESTADO_PROYECTO |
+| CI Windows/Linux | PASS | Run 46951089986: core y reactor, 6/6 en cada SO; detalle en ESTADO_PROYECTO |
 
 Se creó un clon con `git clone --no-local --single-branch --no-tags`, en el commit
 `fdc014e73d0eb420b34d52296930b9b8460463d3`, sin compartir objetos. MAVEN_USER_HOME
