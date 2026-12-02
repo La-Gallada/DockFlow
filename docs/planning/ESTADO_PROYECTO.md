@@ -1,22 +1,22 @@
 # Estado del proyecto
 
-**Última actualización:** 2026-12-02 — cierre de M00 (M00-A, M00-A §17, M00-C).
+**Última actualización:** 2026-12-02 — M01-HF01 publicado; PR #1 abierto, pendiente de revisión e integración.
 
 ## 1. Milestone actual
 
 | Milestone | Estado |
 |---|---|
-| M00 — Auditoría y planificación | **Completado**, pendiente de aprobación del director |
-| M01 — Preservación del código original | Preparado (`M01_IMPLEMENTATION_BRIEF.md`); **no iniciado** |
+| M00 — Auditoría y planificación | Completado; arranque autorizado por la orden de M01 |
+| M01 — Preservación del código original | **READY FOR REVIEW** — publicación segura realizada; PR #1 abierto; aprobación e integración pendientes |
 | M02–M15 | No iniciados |
 
 ## 2. Estado real del repositorio local
 
 - Ruta: `<RAIZ_REPOSITORIO>`.
-- Rama `main` **sin commits**.
-- Remoto `origin` = `https://github.com/La-Gallada/DockFlow.git`, **vacío** (sin referencias) al 2026-12-02.
-- Contenido no versionado: `docs/planning/` con los 10 documentos de planificación.
-- No se ha importado código, no existen módulos Maven, no hay commits, pushes ni cambios remotos.
+- Rama `main` con el commit de planificación M00; trabajo M01 en `backend/m01-preservacion-original`.
+- Remoto `origin` = `https://github.com/La-Gallada/DockFlow.git`; main, rama M01 y original-import publicados y verificados (ver §11).
+- Se conservan los diez documentos de planificación y se importaron los seis archivos originales autorizados.
+- Cuatro commits de preservación publicados y etiqueta anotada `original-import` intacta. Un commit documental adicional registra el cierre de publicación. PR #1 abierto. No existen módulos nuevos.
 
 ## 3. Estado del código original
 
@@ -45,7 +45,7 @@
 | DT-34 / R-05 | Identidad y consentimiento del autor original para créditos formales | Director + autor original | M01 (se registra como pendiente si no hay respuesta) |
 | — | Nombres de E1 y E2 para créditos | Director | M02 (README) |
 | DT-33 | Usuarios de GitHub de E1 y E2, y quién administra el repositorio (CODEOWNERS, protección de `main`) | Director | M02 |
-| — | Autorización de push y PR de M01 | Director | M01 |
+| — | Push y PR completados tras sanitización y autorización explícita de la identidad Git; aprobación del PR pendiente | Director | M01 |
 | R-08 | Método para generar el Maven Wrapper sin Maven global (descarga temporal local) | Director | M02 |
 | DT-19, DT-21 | Precedencia de validaciones y formatos de placa/muelle | E1 + E2 | M04 |
 | DT-29 | Capacidad máxima | E1 + E2 | M04 |
@@ -61,3 +61,200 @@ R-01 bloqueo de E2 · R-03 retraso del backend · R-04 repositorio público · R
 ## 8. Veredicto M00
 
 **READY WITH CONDITIONS** — ver §5.
+
+## 9. Registro histórico de la ejecución local M01 y evidencias
+
+La orden del director autoriza M01, el arranque M00 en main, los cuatro commits,
+la etiqueta y la publicación condicionada a seguridad. El documento académico se
+consultó como fuente de requisitos, sin ampliar el alcance del milestone.
+Se leyeron los diez documentos de planificación antes de modificar archivos.
+
+### Estado inicial y remoto
+
+- Raíz Git y directorio de trabajo: directorio autorizado por el director.
+- main sin commits; únicamente .git y docs en la raíz; diez documentos no versionados.
+- origin coincide con el repositorio autorizado. `git ls-remote origin`: sin referencias, código de salida 0.
+- La primera consulta remota falló por resolución de red; la consulta con acceso ampliado funcionó.
+- Identidad Git existente y no vacía; no se modificó ni se utilizó `--author` o `Co-authored-by`.
+- `core.autocrlf=true` procede de la configuración de sistema, no de la global como indicaba ESTRATEGIA_GIT.md. No se cambió configuración; la importación usó `git -c core.autocrlf=false add`.
+
+### Inventario e integridad
+
+Importados: pom.xml y los cinco Java del paquete original bajo CentroDistribucionColaCircular/.
+Excluidos: todo target/ (seis archivos .class, dos listados .lst y directorios generados),
+el ZIP y el DOCX. El ZIP contiene 30 entradas, incluidas carpetas.
+La extracción se realizó fuera del repositorio; ningún artefacto generado se copió al proyecto.
+
+SHA-256 del ZIP antes y después: `8bfd2a7b5b631109413d176823e5bac08d46ddf50bebf9ddc5ca805c459a7971` (PASS).
+SHA-256 del DOCX: `cb1f659649846094992c68bee760d44c5aee47476856c5814057d67dc0c36967` (PASS frente a M00).
+
+Los nombres Java siguientes pertenecen a src/main/java/alejandro/centrodistribucioncolacircular/:
+
+| Archivo | SHA-256 verificado | Blob Git verificado |
+|---|---|---|
+| pom.xml | `16a395f26252288c39c52db5247931d9164652ae6467fd5460ad6ef90f674610` | `7b88976f71f41b9853439d52afa427e03bf9eafe` |
+| CentroDistribucionColaCircular.java | `cf60efccecefff8b233173af070d3fd65548486495a2f32c78bd7ccfd8e83b3d` | `e904a2f2f35035e894aa05bdd91bce2cc08f15bb` |
+| ColaCircularVehiculos.java | `822c3df5c55dcd496cc419322d24e0bcc0f5c26359b1e7873f74dc7814d498e2` | `d076c7e646f9f197cb25962787902c0168fa9023` |
+| GestorPatioLogistico.java | `6f2dc2434b8c30396818b99d777044de9f7c9b422662a72af29972e325063e2f` | `2851cf13a46b9a714e33745bcd000c8461608f51` |
+| PruebaConsola.java | `ee44e8e293052040b37b5bbf164948b22de2084b4e91e75682c54ebb46120e7e` | `0fd8565dd2aea14a4a5b0f780f1557587b295f82` |
+| Vehiculo.java | `4b7c2d786128771147faaf747108174b94e02a47c7650230d5c3b699f9b75276` | `ff5cb5d5e8e8dd0cebdb048e46514a6f349d91ac` |
+
+Las seis parejas coinciden con el brief. `git ls-files --eol` observa LF en pom.xml
+y CentroDistribucionColaCircular.java; CRLF en los cuatro Java restantes, tanto
+en índice como en disco. Esto precisa la descripción general del formato en M00;
+las huellas esperadas se cumplen y no se normalizó ningún original.
+
+### Commits y etiqueta
+
+| Orden | Commit | Mensaje |
+|---|---|---|
+| 1 | `a56bfc826d341856d3a8df8d6619196bcb0dced4` | docs(m00): consolida auditoría inicial y planificación del proyecto |
+| 2 | `019dd9b9be6d3981e13916ddc73161ae1f832ce9` | chore(m01): agrega .gitignore para artefactos de build e IDE |
+| 3 | `5e16c0a41a6338c36adf69f81f44aecc4e9ac2c4` | chore(m01): importa implementación original sin modificaciones |
+| 4 | Commit que contiene esta actualización, identificable con `git log -1` al entregar M01 | docs(m01): registra créditos del aporte original pendientes de confirmación |
+
+El cuarto commit incluye CREDITOS.md y esta actualización por instrucción expresa
+del director. Su hash completo se entrega en el reporte final; no se incluye su
+propio hash dentro del contenido que lo determina.
+
+Etiqueta anotada `original-import`: objeto `785c6f46b2bd1ddbb80c594a01852176dbb21391`,
+apunta al commit de importación `5e16c0a41a6338c36adf69f81f44aecc4e9ac2c4`.
+La autoría nominal y el consentimiento del compañero que proporcionó el original
+siguen pendientes en CREDITOS.md.
+
+### Validaciones y cierre
+
+| Criterio | Estado registrado antes del commit documental final | Evidencia |
+|---|---|---|
+| A1 | PASS | SHA-256 del ZIP idéntico antes y después |
+| A2 | PASS | Seis archivos importados, índice con exactamente seis entradas bajo el directorio original |
+| A3 | PASS | Seis SHA-256 y seis blobs de índice coincidentes con el brief |
+| A4 | PASS | Sin target/, .class ni .lst importados; búsqueda users/onedrive sin coincidencias en el código |
+| A5 | PASS | Tipo tag y destino igual al commit de importación |
+| A6 | NOT RUN | Verificación final de cuatro commits después de crear el cuarto; resultado en reporte final |
+| A7 | PASS | Configuración conservada e identidad existente; sin atribución suplantada |
+| A8 | NOT RUN | Contenidos extraídos literalmente del brief; comparación final en reporte final |
+| A9 | NOT RUN | Comprobación de árbol limpio después del commit final; resultado en reporte final |
+| A10 | PASS | Sin push ni operaciones remotas de escritura; remoto vacío verificado |
+| Publicación segura | BLOCKED | Rutas personales en ESTADO_PROYECTO.md y M01_IMPLEMENTATION_BRIEF.md, incluidas en el historial M00 |
+| Compilación y ejecución | NOT RUN | Excluidas de M01; pom original mantiene release 25; incompatibilidad conocida con Java 21 |
+
+No se detectaron credenciales en la inspección de los archivos previstos. Se
+detiene el push conforme a la orden del director: los documentos de planificación
+contienen rutas absolutas del perfil y del equipo innecesarias para el repositorio
+público. No se sanearon esos documentos ni se reescribió historia por cuenta propia.
+Eliminar rutas solamente en un nuevo commit no las eliminaría del historial a publicar.
+Se requiere una decisión del director sobre el saneamiento del historial local
+antes de publicar, preservando la importación y sin mover la etiqueta unilateralmente.
+
+PR: no creado. Publicación: bloqueada. Integración y aprobación: pendientes.
+M01 no está cerrado. M02 no se ha iniciado. No se instaló Maven, no se generó wrapper,
+no se modificó Java, paquetes, dependencias ni motor algorítmico.
+
+## 10. Registro histórico de M01-HF01 — Sanitización del historial local
+
+El director aceptó M01 y autorizó excepcionalmente reconstruir los cuatro
+commits locales no publicados y recrear la etiqueta. El apartado 9 conserva
+el registro histórico de M01; este apartado actualiza el bloqueo. M02 no iniciado.
+
+- Respaldo privado completo de main, rama M01 y original-import, fuera del
+  repositorio. Verificado mediante git bundle verify, recuperación en repositorio
+  bare independiente y git fsck --full. Se conserva sin publicar su ubicación.
+- SHA-256 del bundle: 39ec0a75fb84d59e857d85923223ebfa38d210d1d9c4dc18f928d54f88119ad1.
+- Rutas del equipo y del perfil sustituidas por <RAIZ_REPOSITORIO> y <ZIP_ORIGINAL>
+  en todas las versiones de ESTADO_PROYECTO.md y M01_IMPLEMENTATION_BRIEF.md.
+  Los otros ocho documentos no requieren sustituciones de rutas personales.
+- Método: índice temporal privado, reconstrucción de árboles y objetos commit,
+  conservando mensajes, autores, committers y fechas. Etiqueta anotada recreada
+  conservando mensaje y atribución, con nuevo destino. Cuatro responsabilidades
+  conservadas: planificación, gitignore, importación y créditos.
+- Integridad previa: seis SHA-256 y blobs, y SHA-256 del ZIP, coinciden con M01.
+  No se editan originales; LF en pom.xml y CentroDistribucionColaCircular.java,
+  CRLF en los cuatro Java restantes. Sin target, bytecode ni temporales versionados.
+- No se detectaron credenciales. La publicación de la identidad personal de autor,
+  committer y tagger requiere autorización explícita pendiente. No se cambió Git.
+- Los nuevos hashes de los tres primeros commits y de la etiqueta figuran en §9;
+  el cuarto se identifica por su mensaje para evitar autorreferencias imposibles.
+  Referencias verificables: main, backend/m01-preservacion-original, original-import.
+- Los objetos antiguos pueden permanecer en reflogs, referencias internas de la
+  aplicación y almacenamiento local. No se afirma su eliminación física.
+  Sólo se podrán publicar explícitamente las dos ramas y la etiqueta auditadas.
+- Publicación: NOT RUN. Remoto vacío antes de reconstruir; sin escrituras remotas.
+  A10 mantiene su significado previo a la publicación. PR no creado.
+- Autoría nominal del compañero y consentimiento formal pendientes. La integración
+  requiere merge commit y aprobación posterior del director.
+
+Veredicto al finalizar la sanitización local: BLOCKED por autorización pendiente de la identidad Git. Resuelto en §11.
+Las verificaciones finales A1–A10 y HF-01–HF-10 se reportan después de inspeccionar
+las referencias reconstruidas; no se declara una publicación todavía no ejecutada.
+
+## 11. M01-HF01 — Publicación segura y revisión
+
+El director aprobó los resultados técnicos y autorizó expresamente publicar su
+identidad Git existente como autor, committer y tagger. Se verificó que todos
+los metadatos corresponden exclusivamente a esa identidad. No se reproduce aquí
+el nombre ni el correo. No se autorizaron datos personales de terceros.
+
+### Evidencia de cierre
+
+- HF-01 PASS: respaldo privado conservado fuera del repositorio, con el SHA-256
+  de §10; recuperación independiente validada nuevamente con git fsck --full.
+- HF-02 PASS: las cuatro versiones completas, mensajes y metadatos fueron
+  auditados; identidad autorizada, sin rutas personales ni credenciales detectadas.
+- HF-03 PASS: los seis blobs originales coinciden en disco, índice, HEAD y etiqueta.
+- HF-04 PASS: los seis SHA-256 y el del ZIP coinciden con las referencias de §9.
+- HF-05 PASS: los cuatro commits conservan secuencia, responsabilidades y mensajes.
+- HF-06 PASS: etiqueta anotada original-import intacta, con destino de §9.
+- HF-07 PASS: ninguna de las tres referencias publicadas alcanza los cuatro
+  commits anteriores a la sanitización. No se afirma su eliminación física local.
+- HF-08 PASS: árbol limpio antes de publicar; el commit documental se verifica
+  nuevamente al finalizar para confirmar que no quedan cambios pendientes.
+- HF-09 PASS: documentación sin rutas personales y estado de publicación registrado.
+- HF-10 PASS: comparación de referencias remotas tras publicar; sólo se enviaron
+  main, backend/m01-preservacion-original y original-import. No se publicaron
+  referencias internas de Codex, ramas de respaldo, archivos bundle ni temporales.
+
+| Criterio M01 | Resultado final | Evidencia |
+|---|---|---|
+| A1 | PASS | SHA-256 del ZIP original intacto |
+| A2 | PASS | Exactamente seis archivos originales |
+| A3 | PASS | Seis blobs idénticos a las referencias |
+| A4 | PASS | Sin target, bytecode ni rutas personales en originales |
+| A5 | PASS | Etiqueta anotada apunta al commit de importación |
+| A6 | PASS | Los cuatro commits previstos conservan orden y mensajes; actualización documental adicional autorizada y separada |
+| A7 | PASS | Identidad legítima conservada; sin cambios de configuración Git |
+| A8 | PASS | .gitignore y CREDITOS.md coinciden exactamente con el brief |
+| A9 | PASS | Árbol limpio verificado antes de publicar; comprobación final tras el commit documental |
+| A10 | PASS | Remoto vacío y ausencia de escrituras comprobados antes de publicar; las escrituras posteriores están expresamente autorizadas |
+
+Se conservan los finales de línea originales: LF en pom.xml y la clase principal;
+CRLF en los otros cuatro Java. Compilación y ejecución: NOT RUN por alcance de M01.
+El pom continúa con release 25; no se cambió para adaptar el build a Java 21.
+
+### Referencias y publicación
+
+| Referencia / responsabilidad | Hash publicado |
+|---|---|
+| main / planificación | a56bfc826d341856d3a8df8d6619196bcb0dced4 |
+| gitignore | 019dd9b9be6d3981e13916ddc73161ae1f832ce9 |
+| importación original | 5e16c0a41a6338c36adf69f81f44aecc4e9ac2c4 |
+| créditos y registro de preservación | ee7b9483178b187e770cb6dbbe55f0f590884263 |
+| original-import (objeto tag) | 785c6f46b2bd1ddbb80c594a01852176dbb21391 |
+
+La rama backend/m01-preservacion-original incorpora después de estos cuatro
+commits una actualización exclusivamente documental: este registro de publicación.
+Se justifica porque el URL del PR y el resultado remoto sólo podían confirmarse
+tras publicar. No modifica ni reescribe el commit de importación ni la etiqueta.
+Su hash se obtiene con git log -1 de la rama al entregar el reporte final; se evita
+incluir el hash del propio commit dentro del archivo que lo determina.
+
+PR: [M01: preservación del código original](https://github.com/La-Gallada/DockFlow/pull/1).
+Base: main. Origen: backend/m01-preservacion-original. Estado: abierto, sin fusionar.
+La actualización documental se envía únicamente a esa misma rama mediante push
+normal; el reporte final verifica que el HEAD remoto coincide con el local.
+
+Veredicto: READY FOR REVIEW. Pendientes: aprobación del director e integración
+mediante merge commit (sin squash ni rebase), confirmación nominal y consentimiento
+del compañero autor original. El respaldo privado permanece conservado.
+No se inició M02 ni se implementó JavaFX; no se cambió configuración Git,
+visibilidad del repositorio ni los seis archivos originales.
