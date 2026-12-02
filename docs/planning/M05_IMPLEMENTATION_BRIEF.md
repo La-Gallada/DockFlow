@@ -1,8 +1,8 @@
-# M05 — Brief de consolidación algorítmica (preparación, NO iniciado)
+# M05 — Brief de consolidación algorítmica (ejecución autorizada)
 
-Estado: propuesta dependiente del candidato [contrato v1.0](../CONTRATO_INTEGRACION.md).
-No autoriza cambios. Requiere M04 cerrado, decisiones aprobadas, DTO/interfaces
-materializados y autorización expresa del director para iniciar M05.
+Estado: ejecutado según autorización definitiva del director y [contrato v1.0](../CONTRATO_INTEGRACION.md).
+Precondiciones satisfechas: M04 cerrado, decisiones aprobadas, DTO/interfaces
+materializados y autorización expresa del director para iniciar M05. Resultados en M05_EVIDENCIAS.md.
 
 ## Alcance y secuencia
 

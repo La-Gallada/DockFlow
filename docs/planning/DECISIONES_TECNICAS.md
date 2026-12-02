@@ -22,18 +22,18 @@ Estados: **Aprobada** (por el director en M00-C), **Propuesta** (requiere aproba
 | DT-16 | Visibilidad del repositorio (público) no se modifica; riesgo registrado | Aprobada | M00-C §5 |
 | DT-17 | Importación del original en M01 sin normalizar finales de línea (`core.autocrlf=false` sólo para ese `git add`); normalización a LF en un commit separado en M02 | Ejecutada y verificada M01/M02 | M00-C |
 | DT-18 | Ubicación de la importación: `CentroDistribucionColaCircular/` en la raíz, replicando la estructura del ZIP; reubicación con `git mv` en M03 | Ejecutada y verificada M01/M03 | M00-C |
-| DT-19 | Precedencia de validación en registro: `DATOS_INVALIDOS` → `PLACA_DUPLICADA` → `COLA_LLENA` (cambia el orden original, que evaluaba primero la cola llena) | Propuesta (M04) | M00-C §3.7 |
-| DT-20 | El historial de atendidos es un arreglo manual auxiliar, independiente de la cola principal | Propuesta (M04); ambigüedad académica registrada (R-12) | M00-C §3.9 |
-| DT-21 | Las validaciones de formato se implementan en la capa de servicio; `Vehiculo` se conserva inmutable y sin reescritura | Propuesta (M04) | M00-C §3.5 |
-| DT-22 | Condiciones de negocio no lanzan excepciones; se informan con `Resultado` y `CodigoResultado` | Propuesta (M04) | M00-A §17.2 |
-| DT-23 | DTO tipo `record` con arreglos aplican copias defensivas en constructor y accesor | Propuesta (M04) | M00-C §3.2 |
-| DT-24 | La confirmación de reinicio es responsabilidad de JavaFX; el servicio garantiza que un reinicio inválido no altera el estado | Propuesta (M04) | M00-C §3.10 |
-| DT-25 | El simulador es determinista y avanza por pasos; el temporizador (`Timeline`) pertenece a la interfaz | Propuesta (M04) | M00-A §17.2 |
-| DT-26 | El servicio no es thread-safe; un solo hilo llamador, el de aplicación cuando se usa JavaFX | Propuesta (M04) | M00-A §17.2 |
+| DT-19 | Precedencia de validación en registro: `DATOS_INVALIDOS` → `PLACA_DUPLICADA` → `COLA_LLENA` (cambia el orden original, que evaluaba primero la cola llena) | Aprobada por confirmación conjunta del director (M04) | M00-C §3.7 |
+| DT-20 | El historial de atendidos es un arreglo manual auxiliar, independiente de la cola principal | Aprobada por confirmación conjunta del director (M04); ambigüedad académica registrada (R-12) | M00-C §3.9 |
+| DT-21 | Las validaciones de formato se implementan en la capa de servicio; `Vehiculo` se conserva inmutable y sin reescritura | Aprobada por confirmación conjunta del director (M04) | M00-C §3.5 |
+| DT-22 | Condiciones de negocio no lanzan excepciones; se informan con `Resultado` y `CodigoResultado` | Aprobada por confirmación conjunta del director (M04) | M00-A §17.2 |
+| DT-23 | DTO tipo `record` con arreglos aplican copias defensivas en constructor y accesor | Aprobada por confirmación conjunta del director (M04) | M00-C §3.2 |
+| DT-24 | La confirmación de reinicio es responsabilidad de JavaFX; el servicio garantiza que un reinicio inválido no altera el estado | Aprobada por confirmación conjunta del director (M04) | M00-C §3.10 |
+| DT-25 | El simulador es determinista y avanza por pasos; el temporizador (`Timeline`) pertenece a la interfaz | Aprobada por confirmación conjunta del director (M04) | M00-A §17.2 |
+| DT-26 | El servicio no es thread-safe; un solo hilo llamador, el de aplicación cuando se usa JavaFX | Aprobada por confirmación conjunta del director (M04) | M00-A §17.2 |
 | DT-27 | Convención de commits: `tipo(mXX): descripción` en español | Aplicada en M02 y posteriores | ESTRATEGIA_GIT |
 | DT-28 | Merge del PR de M01 con *merge commit* (nunca squash ni rebase) para preservar `original-import` en `main` | Aprobada | M00-C §6 |
-| DT-29 | Capacidad de servicio 1..20; inicial recomendada 8 | Propuesta (M04) | M00-C |
-| DT-30 | Reingreso permitido tras atención; duplicados sólo en espera | Propuesta (M04) | M00-A |
+| DT-29 | Capacidad de servicio 1..20; inicial recomendada 8 | Aprobada por confirmación conjunta del director (M04) | M00-C |
+| DT-30 | Reingreso permitido tras atención; duplicados sólo en espera | Aprobada por confirmación conjunta del director (M04) | M00-A |
 | DT-31 | Interpretación de "modelo de nodos" para una estructura basada en arreglo | Pendiente (consulta docente / M13) | M00-A |
 | DT-32 | Estrategia de empaquetado final (jar ejecutable, `jlink` o `jpackage`) | Pendiente (M15) | M00-C |
 | DT-33 | `CODEOWNERS` y protección de `main` | Pendiente (usuarios de GitHub y permisos) | M00-C §6 |
@@ -58,12 +58,12 @@ DT-19..26, DT-29 y DT-30 quedan concretadas como propuestas en ese candidato.
 
 | ID | Propuesta | Estado |
 |---|---|---|
-| DT-35 | Dataset15 fijo válido; carga desde0, omite duplicados actuales, llena al inicio→COLA_LLENA, cero por duplicados→PLACA_DUPLICADA, k>0→OK/k | Propuesta E1/E2 |
-| DT-36 | Cursor consume todo candidato intentado; semilla reinicia PRNG/cursor; reset patio no toca simulador; nextBoolean true=llegada | Propuesta E1/E2 |
-| DT-37 | DTO con copias entrada/salida; Vehiculo final autorizado en HF01; igualdad por todos los campos; unicidad garantizada por servicio | Propuesta E1/E2 |
-| DT-38 | Formatos ASCII placa/muelle, Locale.ROOT; HH:mm estricto; límites texto2..40 UTF-16 y rechazo de controles/sustitutos aislados | Propuesta E1/E2 |
-| DT-39 | Adaptar Gestor existente a interfaz sin fábricas; retirar getter público de motor y sobrecarga legada de registro en M06 | Propuesta E1/E2 |
-| DT-40 | Dataset y carga completos en M06; simulador/consola/integrales en M07 | Resuelta y autorizada técnicamente por director en M04-HF01; aprobación integral E1/E2 pendiente |
+| DT-35 | Dataset15 fijo válido; carga desde0, omite duplicados actuales, llena al inicio→COLA_LLENA, cero por duplicados→PLACA_DUPLICADA, k>0→OK/k | Aprobada por confirmación conjunta del director |
+| DT-36 | Cursor consume todo candidato intentado; semilla reinicia PRNG/cursor; reset patio no toca simulador; nextBoolean true=llegada | Aprobada por confirmación conjunta del director |
+| DT-37 | DTO con copias entrada/salida; Vehiculo final autorizado en HF01; igualdad por todos los campos; unicidad garantizada por servicio | Aprobada por confirmación conjunta del director |
+| DT-38 | Formatos ASCII placa/muelle, Locale.ROOT; HH:mm estricto; límites texto2..40 UTF-16 y rechazo de controles/sustitutos aislados | Aprobada por confirmación conjunta del director |
+| DT-39 | Adaptar Gestor existente a interfaz sin fábricas; retirar getter público de motor y sobrecarga legada de registro en M06 | Aprobada por confirmación conjunta del director |
+| DT-40 | Dataset y carga completos en M06; simulador/consola/integrales en M07 | Resuelta y autorizada técnicamente por director en M04-HF01; aprobación integral confirmada por el director |
 | DT-41 | Entrega M04-HF01: materialización y pruebas contractuales autorizadas; sin servicio, simulador ni etiqueta | Alcance de esta entrega; no cierre de milestone |
 
 Los requisitos docentes no fijan capacidad20, formatos, semilla ni15 datos exactos:
@@ -76,3 +76,12 @@ Resultado sólo valida invariantes genéricas y fábricas tipadas guían su uso.
 EventoSimulacion incluye candidato. Se adopta rechazo crudo de controles ISO,
 FORMAT y sustitutos aislados antes de blank/trim; blancos Unicode según contrato.
 Estas correcciones técnicas no simulan firmas de aprobación de E1/E2 ni del docente.
+
+## Ratificación M04 y ejecución M05 — 2026-12-02
+
+La confirmación conjunta del director sobre HEAD60a31a4 aprueba el contrato completo,
+DT-19..26, DT-29/30 y DT-35..40. Los párrafos de propuesta anteriores son históricos.
+No implica aprobación docente del historial ni confirma créditos nominales.
+M04_APROBACION.md registra la fuente; contrato-v1.0 apunta al merge14b1990.
+M05 agrega consultas y verificador de paquete sin cambiar algoritmos originales.
+AUD-12 usa parser AST del JDK21, sin dependencias nuevas; control conservador más revisión.

@@ -8,7 +8,7 @@ accesos ni seguridad real.
 
 ## Estado actual
 
-M01 y M02 están integrados. M03 establece la arquitectura Maven multimódulo,
+M01–M04 están integrados. M03 establece la arquitectura Maven multimódulo,
 seis pruebas JUnit de caracterización y CI para Windows/Linux con JDK 21.
 El prototipo es de consola; `dockflow-ui` contiene únicamente infraestructura Maven
 y de recursos, sin aplicación gráfica. `original-import` conserva la entrega
@@ -148,3 +148,10 @@ se conservan junto con las nuevas pruebas; resultados actuales y trazabilidad en
 
 Contrato candidato: [CONTRATO_INTEGRACION](docs/CONTRATO_INTEGRACION.md).
 Revisión final E1/E2 pendiente; no hay etiqueta contrato-v1.0 ni cierre de M04.
+
+## Consolidación del motor M05
+
+Contrato v1.0 aprobado por confirmación conjunta del director y etiquetado.
+M05 agrega consultas del motor y pruebas de invariantes: 200 ejecuciones JUnit,
+180000 operaciones del oráculo por suite. Ver [evidencia](docs/planning/M05_EVIDENCIAS.md).
+Servicio definitivo, dataset, simulador e interfaz siguen pendientes de sus milestones.

@@ -5,7 +5,7 @@ import cr.ulatina.dockflow.modelo.Vehiculo;
 
 /**
  * Cola FIFO manual de capacidad fija positiva c y espacio O(c), sin desplazamientos.
- * Con n elementos: 0 <= n <= c; frente y fin pertenecen a [0,c), y
+ * Con n elementos: {@code 0 <= n <= c}; frente y fin pertenecen a [0,c), y
  * fin = (frente + n) mod c. FIN es la siguiente inserción, incluso si está ocupado
  * cuando la cola está llena. Frente y fin pueden coincidir tanto llena como vacía.
  * La posición FIFO k ocupa (frente+k) mod c; las demás celdas contienen null.
@@ -138,9 +138,9 @@ public class ColaCircularVehiculos {
     /**
      * Busca la primera placa exacta en orden FIFO, únicamente entre celdas ocupadas.
      * No normaliza ni valida formatos: recibe la placa ya normalizada.
+     * O(n) comparaciones, O(1) espacio; con longitud no acotada L, O(n*L).
      * @param placa clave exacta; null o vacía no encuentra coincidencia
      * @return índice físico de la primera coincidencia o -1
-     * @implNote O(n) comparaciones, O(1) espacio; con longitud no acotada L, O(n*L).
      */
     public int buscarPorPlaca(String placa) {
         if (placa == null || placa.isEmpty()) {

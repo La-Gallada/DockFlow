@@ -70,3 +70,14 @@ R-01/R-02 permanecen abiertos hasta contrato aprobado y backend integrado. R-12
 R-05/R-13 continúan pendientes. No se resuelven H-09/H-10 ni otros defectos por
 el solo hecho de proponer códigos. Interfaces, DTO/JavaDoc y tests de constructores se materializaron en HF01;
 revisión final y aprobaciones E1/E2 siguen pendientes antes del cierre.
+
+## 5. Actualización M05 — 2026-12-02 (prevalece sobre estados históricos)
+
+- R-16: contrato aprobado por confirmación conjunta del director y etiquetado; no se fabrican revisiones individuales. Servicio aún no implementado.
+- H-04/R-15: motor con pruebas versionadas, 180000 operaciones deterministas; faltan servicio e integración M06/M07.
+- H-07: búsqueda/posición del motor resueltas y probadas; servicio e interfaz pendientes.
+- AUD-12: control AST de todas las fuentes productivas, fixtures temporales negativos/positivos; complementado con revisión de código y dependencias. No es garantía absoluta.
+- R-01/R-02: contrato disponible reduce bloqueo/deriva; backend completo y traspaso siguen pendientes.
+- R-12/R-13, R-05, DT-33: aceptación académica, interpretación de nodos, créditos y configuración administrativa pendientes.
+- Incidente CI cierre M04: Linux falló descargando Maven; reintento sin cambios pasó. Requiere conectividad a Maven Central.
+- No se cierran defectos del servicio legado H-09/H-10 ni requisitos gráficos.
