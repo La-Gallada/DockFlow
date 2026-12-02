@@ -1,6 +1,12 @@
 # Artefactos de build de Maven
 target/
 *.class
+*.jar
+*.lst
+
+# Cachés y respaldos locales
+.m2/
+*.bundle
 
 # Configuración de IDE
 .idea/
