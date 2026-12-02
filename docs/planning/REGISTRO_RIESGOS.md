@@ -54,3 +54,19 @@ Estados: Abierto · En curso · Resuelto · Aceptado.
 - R-05: identidad nominal y consentimiento del autor original continúan pendientes. Se conservan las atribuciones; no se inventan identidades.
 - H-09/H-10/H-12/H-13: no se corrigen defectos funcionales en esta migración.
 - No se aprobó el contrato de M04 ni se configuraron CODEOWNERS/protección de rama.
+
+## 4. Revisión contractual M04 — 2026-12-02
+
+| ID | Riesgo | Estado y tratamiento |
+|---|---|---|
+| R-16 | Interpretar candidato como contrato aprobado o API disponible | Abierto: cabecera explícita; auditoría M04-AUD01 realizada; revisión final y aprobaciones E1/E2 pendientes; sin etiqueta |
+| R-17 | Confundir igualdad por placa con atomicidad completa | Mitigado en diseño: comparar todos los campos, estado físico/lógico e historial; falta implementación/pruebas M06 |
+| R-18 | Snapshot mutable mediante arrays o subclase de Vehiculo | Corrección HF01: copias constructor/accesor y Vehiculo final; ver pruebas contractuales |
+| R-19 | Incoherencia carga M06/dataset M07 | Resuelto técnicamente M04-HF01 por director: dataset/carga en M06, simulación en M07 |
+| R-20 | Atribuir costo O(1)/O(n) al servicio ignorando snapshot | Mitigado en diseño: O(c), O(L), historial amortizado y fórmula de carga explícitos; verificar implementación futura |
+
+R-01/R-02 permanecen abiertos hasta contrato aprobado y backend integrado. R-12
+(historial auxiliar) no se considera aprobado por el docente al redactarlo aquí.
+R-05/R-13 continúan pendientes. No se resuelven H-09/H-10 ni otros defectos por
+el solo hecho de proponer códigos. Interfaces, DTO/JavaDoc y tests de constructores se materializaron en HF01;
+revisión final y aprobaciones E1/E2 siguen pendientes antes del cierre.

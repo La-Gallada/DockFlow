@@ -82,9 +82,9 @@ M00 → M01 → M02 → M03 → M04 → M05 → M06 → M07 → M08 ══ BACKE
 - **Objetivo:** convertir el contrato preliminar en contrato v1 aprobado por ambos estudiantes y expresarlo en código compilable.
 - **Responsable:** E1 redacta; **E2 aprueba**.
 - **Dependencias:** M03.
-- **Alcance:** resolución de DT-19, DT-20, DT-21, DT-29, DT-30; interfaces `PatioLogisticoService` y `SimuladorPatio`, DTO, `CodigoResultado`, `CampoVehiculo`, con JavaDoc; implementaciones aún no requeridas (pueden lanzar `UnsupportedOperationException` sólo en esta fase); `docs/planning/CONTRATO_INTEGRACION.md` v1.
+- **Alcance:** resolución de DT-19, DT-20, DT-21, DT-29, DT-30; interfaces `PatioLogisticoService` y `SimuladorPatio`, DTO, `CodigoResultado`, `CampoVehiculo`, con JavaDoc; sin implementaciones ni stubs; `docs/CONTRATO_INTEGRACION.md` candidato v1.
 - **Exclusiones:** lógica de servicio; UI.
-- **Criterios de aceptación:** compila; pruebas de los DTO (copias defensivas, validación de constructores) en verde; aprobación explícita de E2 en el PR; etiqueta `contrato-v1.0`.
+- **Criterios de aceptación:** compila; pruebas de los DTO (copias defensivas, validación de constructores) en verde; aprobación escrita de E1 y E2 sobre HEAD final, integración y etiqueta `contrato-v1.0` autorizadas.
 - **Pruebas:** inmutabilidad defensiva de DTO; constructores de DTO rechazan estados imposibles.
 - **Entregables:** paquete `servicio` (interfaces) y `servicio.dto`; contrato v1.
 - **Commits sugeridos:** `feat(m04): define interfaces y DTO del contrato de integración` · `test(m04): verifica inmutabilidad de DTO` · `docs(m04): publica contrato de integración v1`
@@ -104,23 +104,23 @@ M00 → M01 → M02 → M03 → M04 → M05 → M06 → M07 → M08 ══ BACKE
 - **Objetivo:** implementar `PatioLogisticoService` según el contrato v1.
 - **Responsable:** E1.
 - **Dependencias:** M05.
-- **Alcance:** validador por campo con precedencia aprobada; registro, llamado, consulta, búsqueda, reinicio atómico, construcción de `EstadoPatio`; historial auxiliar documentado; reporte; todos los `CodigoResultado`.
-- **Exclusiones:** simulador, dataset, UI.
+- **Alcance:** validador por campo con precedencia aprobada; registro, llamado, consulta, búsqueda, reinicio atómico, construcción de `EstadoPatio`; historial auxiliar documentado; reporte; todos los `CodigoResultado`; cargarDatosDemostracion y dataset fijo de15 filas en DatosDemostracion con DatosDemostracionTest (DT-40 resuelta en M04-HF01).
+- **Exclusiones:** simulador, UI.
 - **Criterios de aceptación:** cada operación y cada código cubiertos por pruebas; `registrarVehiculo(null)` → `DATOS_INVALIDOS`; reinicio inválido no altera el estado (verificado por comparación de snapshots); el estado retornado coincide con `obtenerEstado()`.
-- **Pruebas:** `PatioLogisticoServiceTest`, `ValidadorVehiculoTest`, `HistorialAtencionesTest`.
+- **Pruebas:** `PatioLogisticoServiceTest`, `ValidadorVehiculoTest`, `HistorialAtencionesTest`, `DatosDemostracionTest`.
 - **Entregables:** servicio completo.
 - **Commits sugeridos:** `feat(m06): implementa validación de solicitudes` · `feat(m06): implementa servicio del patio logístico` · `test(m06): cubre códigos de resultado y precedencia`
 
-### M07 — Simulación, datos ficticios y pruebas integrales
-- **Objetivo:** completar el backend con simulación determinista, dataset y demostración de consola.
+### M07 — Simulación, consola y pruebas integrales
+- **Objetivo:** completar el backend con simulación determinista y demostración de consola, consumiendo el dataset único de M06.
 - **Responsable:** E1.
 - **Dependencias:** M06.
-- **Alcance:** `SimuladorPatio` con semilla; `DatosDemostracion` con ≥ 12 registros ficticios, únicos y con casos límite; `ConsolaDemo` (consola original adaptada, sin fallo por EOF); pruebas integrales de escenarios.
+- **Alcance:** `SimuladorPatio` con semilla; consumo de DatosDemostracion de M06 sin duplicarlo; `ConsolaDemo` (consola original adaptada, sin fallo por EOF); pruebas integrales de escenarios.
 - **Exclusiones:** UI.
 - **Criterios de aceptación:** simulación reproducible con la misma semilla; dataset validado por el propio validador; escenario de demostración completo ejecutable por consola; pruebas integrales en verde.
-- **Pruebas:** `SimuladorPatioTest`, `DatosDemostracionTest`, `EscenariosIntegralesTest`.
+- **Pruebas:** `SimuladorPatioTest`, `EscenariosIntegralesTest` (incluye carga previa seguida de llegadas duplicadas).
 - **Entregables:** backend funcionalmente completo.
-- **Commits sugeridos:** `feat(m07): agrega simulador determinista` · `feat(m07): agrega datos ficticios de demostración` · `test(m07): agrega pruebas integrales de escenarios`
+- **Commits sugeridos:** `feat(m07): agrega simulador determinista` · `test(m07): agrega pruebas integrales de escenarios`
 
 ### M08 — Auditoría y traspaso del backend (BACKEND READY)
 - **Objetivo:** auditar el backend y entregarlo formalmente a E2.
