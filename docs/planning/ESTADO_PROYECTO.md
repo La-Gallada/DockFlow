@@ -583,3 +583,11 @@ contrato y etiquetas intactos. El commit documental de evidencia se verifica en 
 antes de entregar; su referencia final se registra en PR/reporte.
 M06 listo para revisión técnica, sin fusionar; no se inicia M07. Historial auxiliar
 pendiente de aceptación docente; créditos nominales todavía pendientes.
+
+## 21. Cierre efectivo M06 e inicio autorizado M07
+
+PR #6 MERGED mediante 1f5fba085374755ece069510a31e4df0b2ff3346, tras verificar
+HEAD5215bc57491533717ea057f7e84eb318218b75c0, baseb912194, CI46970980701 PASS
+Windows/Linux, árbol limpio y ambas etiquetas intactas. main local/origin/main
+sincronizados y original-import alcanzable. M06 cerrado por autorización del director.
+Rama backend/m07-simulacion-pruebas-integrales creada desde ese merge.
