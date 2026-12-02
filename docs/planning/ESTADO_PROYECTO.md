@@ -600,3 +600,12 @@ Simulador por pasos y ConsolaDemo implementados; M06 cerrado. PASS local core/re
 separado y servicio manual. AST25 fuentes, self-test6 negativos/2 positivos PASS.
 No se modifica contrato ni etiquetas. Publicación y CI finales en M07_EVIDENCIAS.md.
 M08_AUDIT_BRIEF preparado únicamente; M08 no iniciado, no backend-v1.0, no GUI.
+
+## 23. Publicación M07
+
+PR #7 abierto: https://github.com/La-Gallada/DockFlow/pull/7.
+Clon4fb08554ea6cab6c264eb5f3289bcd977822ce88 PASS429/0/0/0 y AST/autoprueba.
+CI46974668132 PASS Windows43s/Linux42s,429/0/0/0 en core y reactor por SO.
+Ver M07_EVIDENCIAS.md. El HEAD documental final se comprueba también en CI y se
+registra en el PR/reporte. M07 listo para revisión, sin fusionar. M08 no iniciado;
+no se declara BACKEND READY ni se crea backend-v1.0. Pendientes humanos conservados.

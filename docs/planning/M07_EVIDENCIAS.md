@@ -103,3 +103,21 @@ Ambas intactas; no backend-v1.0. No cambios a contrato, motor, servicio, DTO ni
 pruebas anteriores. No se publican rutas locales, respaldos o artefactos.
 R-12 aceptación docente del historial, R-13, créditos y DT-33 siguen pendientes.
 M08 requiere autorización y aceptación real E2; este milestone no declara BACKEND READY.
+
+## Publicación y evidencia verificada
+
+PR [#7](https://github.com/La-Gallada/DockFlow/pull/7) abierto/fusionable hacia main,
+base1f5fba085374755ece069510a31e4df0b2ff3346. Se publicó exclusivamente la rama M07.
+Clon independiente `4fb08554ea6cab6c264eb5f3289bcd977822ce88` mediante
+--no-local --single-branch --no-tags: PASS reactor429/0/0/0 y AST/autoprueba; árbol
+limpio. Sin compartir objetos ni artefactos; caché Maven reutilizada (no caché vacía).
+CI [46974668132](https://github.com/La-Gallada/DockFlow/actions/runs/46974668132)
+sobre ese commit: PASS Windows43s y Linux42s. Logs verifican429/0/0/0 tanto en core
+como reactor de cada SO, AST25 y autoprueba6 negativos/2 positivos.
+
+Privacidad y exclusión de artefactos PASS; fuentes nuevas LF. Etiquetas históricas
+local/remoto idénticas a las referencias autorizadas, contrato congelado idéntico.
+Este commit sólo registra evidencia ya observada. Su CI final se verifica antes de
+entregar y queda enlazada en PR/reporte, sin hash autorreferencial en el documento.
+READY FOR REVIEW técnico del commit validado; confirmar CI del último commit
+documental. No fusionar M07 ni iniciar M08; no backend-v1.0.
