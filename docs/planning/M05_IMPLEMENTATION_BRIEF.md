@@ -53,13 +53,11 @@ Commits separados para documentación de invariantes, métodos de consulta y tes
 Actualizar estado/matriz/riesgos; auditar privacidad, publicar sólo rama autorizada,
 crear PR sin fusionarlo. Sin M06, servicio definitivo, simulador, GUI ni releases.
 
-## Límites pendientes del candidato
+## Estado de autorización
 
-Las firmas auxiliares de este brief también son propuestas sujetas a auditoría;
-no congelarlas antes de resolver M04. Si el director o ambos estudiantes cambian
-el contrato, registrar la decisión y ajustar el brief, nunca inferir una aprobación.
-
-## AUD-12 — control estático pendiente de M05
+Las firmas auxiliares se ejecutaron conforme a la aprobación definitiva del director
+tras cerrar M04. No se modifica el contrato congelado. M06 requiere autorización futura.
+## AUD-12 — control estático ejecutado en M05
 
 Ampliar CI a las fuentes productivas relevantes de dockflow-core/src/main. Detectar
 imports explícitos, comodines y referencias calificadas a colecciones prohibidas,
@@ -67,4 +65,4 @@ revisar usos reales y evitar falsos positivos en comentarios. Combinar análisis
 estático, CI y revisión manual; una expresión regular no demuestra ausencia absoluta.
 Prueba negativa local con fuente temporal de import explícito, comodín y uso
 calificado; el control debe detectar el uso prohibido sin incorporar esas fuentes.
-No ampliar el workflow durante M04-HF01. No cambiar algoritmos para este control.
+La restricción de no ampliar el workflow correspondía a M04-HF01; en M05 se ejecutó el control AST. No se cambiaron algoritmos para este control.

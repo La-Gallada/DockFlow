@@ -121,8 +121,7 @@ librerías externas. Java/Javac local21.0.12.1; Maven Wrapper3.10.2 conservado.
 PASS JavaDoc con JDK21 y doclint all,-missing. javadoc se invocó por el ejecutable
 del JDK existente porque el alias PATH no lo incluye; sin cambiar PATH/JAVA_HOME.
 
-CI M05 y clon independiente: pendientes de ejecución sobre commit publicable;
-se registran resultados reales antes del reporte final. Privacidad: no copiar logs
+Clon independiente del commit a28973e2d36f897dd89dbf96afabcf924027f7e1: PASS reactor 200/0/0/0, control AST y autoprueba. Clon con --no-local, sin artefactos previos; reutiliza caché Maven del entorno (no prueba de caché vacía). CI M05 pendiente al redactar esta sección; resultado en actualización siguiente. Privacidad: no copiar logs
 con rutas locales al repositorio. Publicación limitada a rama M05; PR no se fusiona.
 
 ## Historial de implementación
@@ -135,3 +134,40 @@ e8938a448e889b503afb7da603d99002f084a101 — casos límite y negativos.
 Documentación de cierre/evidencias en commits posteriores, identificables con git log.
 Se separó primero JavaDoc conforme al brief; el ajuste de sintaxis de JavaDoc se
 incluye con documentación final. No se mezcla lógica original con cambios documentales.
+
+## Publicación
+
+PR #5: https://github.com/La-Gallada/DockFlow/pull/5, rama exclusiva backend/m05-consolidacion-algoritmica hacia main. No se fusiona.
+Verificación automática de preservación: constructor y 14 métodos originales iguales
+ignorando sólo espacios; comparación del resto de producción y contrato sin diferencias.
+Privacidad revisada en todos los archivos del delta; ningún target, bytecode, caché o respaldo versionado.
+
+## Resultado de publicación
+
+PASS CI [46965558368](https://github.com/La-Gallada/DockFlow/actions/runs/46965558368)
+sobre a28973e2d36f897dd89dbf96afabcf924027f7e1: Linux34s y Windows54s.
+Ambos ejecutan control AST/autoprueba, núcleo y reactor. El commit documental final
+registra evidencia sin cambiar fuentes ni tests; su HEAD y CI se verifican y enlazan
+en el PR/reporte final. READY FOR REVIEW; no implica integración de M05.
+
+| Criterio M05 | Resultado |
+|---|---|
+| M04 cerrado, aprobación conjunta, merge y etiqueta | PASS |
+| CP-01..04 y 160 pruebas previas preservadas | PASS |
+| Capacidad1, inválidas, mayor20, vacío/lleno/null | PASS |
+| Rechazos y consultas sin mutación; snapshots defensivos | PASS |
+| Búsqueda FIFO, índices físicos/lógicos y reutilización | PASS |
+| Invariantes, múltiples vueltas y referencias liberadas | PASS |
+| Oráculo independiente reproducible | PASS, 180000 operaciones/suite |
+| AUD-12 y prueba negativa controlada | PASS, AST más revisión real |
+| Complejidad y JavaDoc | PASS |
+| Core/reactor/Enforcer/dependencias | PASS |
+| Clon independiente | PASS, caché Maven compartida |
+| Privacidad, artefactos excluidos, etiquetas intactas | PASS |
+| CI Windows/Linux | PASS; HEAD documental final se confirma en PR |
+| Servicio M06 y GUI | NOT RUN: fuera del alcance, no implementados |
+
+Limitaciones: no demostración exhaustiva para todas las secuencias/capacidades,
+no prueba formal de complejidad; análisis por inspección y pruebas deterministas.
+Dependencia de red para descargas iniciales. Aceptación docente R-12, créditos R-05
+y administración DT-33 pendientes. No se cambian etiquetas ni contrato congelado.

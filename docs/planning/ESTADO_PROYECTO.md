@@ -1,6 +1,6 @@
 # Estado del proyecto
 
-**Última actualización:** 2026-12-02 — M01–M04 cerrados; M05 implementado, validación local PASS, publicación/CI pendientes.
+**Última actualización:** 2026-12-02 — M01–M04 cerrados; M05 publicado en PR #5, validaciones PASS: READY FOR REVIEW.
 
 ## 1. Milestone actual
 
@@ -11,7 +11,7 @@
 | M02 — Repositorio y build reproducible | **Cerrado**, PR #2 integrado mediante merge commit y verificado |
 | M03 — Arquitectura multimódulo | **Cerrado**, PR #3 integrado mediante merge commit y verificado |
 | M04 — Contrato de integración | **Cerrado**, confirmación conjunta del director, PR #4 merged y contrato-v1.0 verificados |
-| M05 | Implementado y probado localmente; publicación/CI pendientes |
+| M05 | **READY FOR REVIEW**, PR #5 abierto; integración pendiente |
 | M06–M15 | No iniciados |
 
 ## 2. Estado real del repositorio local
@@ -548,3 +548,12 @@ y etiqueta anotada verificada. M05: 200 pruebas JUnit PASS (160 existentes+40 nu
 180000 operaciones del oráculo por ejecución, seis negativos AST y dos positivos PASS.
 Ver M05_EVIDENCIAS.md para semillas, comandos, límites, integridad y publicación.
 M06 no iniciado; no se implementaron servicio contractual, simulador, dataset ni UI.
+
+## 18. Publicación y CI M05
+
+PR #5 abierto: https://github.com/La-Gallada/DockFlow/pull/5.
+CI46965558368 sobre a28973e2d36f897dd89dbf96afabcf924027f7e1: PASS Linux34s/Windows54s.
+Clon independiente de ese commit: PASS reactor200/0/0/0 y control AST/autoprueba.
+El último commit sólo registra evidencia y corrige estados documentales; su CI se
+verifica antes de finalizar y queda enlazada en el PR/reporte, evitando autorreferencias.
+Veredicto: READY FOR REVIEW. No se fusiona M05 ni se inicia M06.
