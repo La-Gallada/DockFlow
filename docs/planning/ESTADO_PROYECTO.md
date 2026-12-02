@@ -1,6 +1,6 @@
 # Estado del proyecto
 
-**Última actualización:** 2026-12-02 — M01–M07 cerrados; M08-B documental en revisión, aceptación real E2 pendiente.
+**Última actualización:** 2026-12-02 — M01–M07 cerrados; M08-HF01 JavaDoc PASS, aceptación real E2 pendiente.
 
 ## 1. Milestone actual
 
@@ -626,3 +626,14 @@ No se inicia M09, no UI, no release ni backend-v1.0. Detalle en TRASPASO_BACKEND
 Validación M08-B: core/reactor PASS, 429/0/0/0; AST/autoprueba/Enforcer PASS;
 ejemplo de integración y ConsolaDemo PASS. Doclint completo genera 52 advertencias
 (exit 0; -Werror FAIL); criterio 7 parcial. CI final y PR se registran en el PR de la rama.
+
+## 25. M08-HF01 — criterio 7 satisfecho
+
+Base del hotfix: 8190212d069b23cc918e6530c87b278f8adaf0d2, misma rama y PR #8.
+JavaDoc completo -Xdoclint:all -Werror: de 52 advertencias a cero, salida 0.
+Core/reactor: 429/0/0/0; Enforcer, AST y autoprueba PASS.
+Dieciséis fuentes documentadas; excepción expresa del director para declarar
+dos constructores públicos vacíos de consola, equivalentes a los implícitos.
+Comparación léxica con sólo esa excepción y 26 clases idénticas con -g:none.
+Criterios 1–8 PASS; 9 revisión de notas pendiente, 10 aceptación real E2 pendiente.
+Evidencias y CI final en TRASPASO_BACKEND y PR #8. Sin cierre de M08 ni etiqueta.

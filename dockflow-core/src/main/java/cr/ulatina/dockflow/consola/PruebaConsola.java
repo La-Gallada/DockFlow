@@ -5,8 +5,19 @@ import cr.ulatina.dockflow.servicio.GestorPatioLogistico;
 
 import cr.ulatina.dockflow.servicio.dto.SolicitudRegistro;
 
+/**
+ * Demostración textual de CP-01 a CP-04 mediante el servicio contractual.
+ * El constructor no inicia una sesión; la ejecución usa main.
+ */
 public class PruebaConsola {
 
+    /** Crea una instancia sin iniciar la demostración ni reservar un patio. */
+    public PruebaConsola() { }
+
+    /**
+     * Ejecuta casos de capacidad tres y muestra el reporte de atendidos.
+     * @param args argumentos no utilizados
+     */
     public static void main(String[] args) {
         GestorPatioLogistico gestor = new GestorPatioLogistico(3);
 

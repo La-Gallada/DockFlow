@@ -10,7 +10,8 @@ import cr.ulatina.dockflow.modelo.Vehiculo;
  * @param candidato llegada intentada, incluso rechazada; null en salida o agotamiento
  */
 public record EventoSimulacion(TipoEvento tipo, Resultado<Vehiculo> resultado, SolicitudRegistro candidato) {
-    /** @throws IllegalArgumentException ante combinación de tipo, código o candidato inválida */
+    /** Valida la combinación de tipo, resultado y candidato en O(1).
+     * @throws IllegalArgumentException ante combinación de tipo, código o candidato inválida */
     public EventoSimulacion {
         ValidacionDto.exigir(tipo != null && resultado != null, "Tipo y resultado son obligatorios.");
         CodigoResultado codigo = resultado.codigo();

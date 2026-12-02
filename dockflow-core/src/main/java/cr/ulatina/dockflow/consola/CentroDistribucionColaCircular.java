@@ -8,8 +8,19 @@ import cr.ulatina.dockflow.servicio.GestorPatioLogistico;
 import cr.ulatina.dockflow.servicio.dto.SolicitudRegistro;
 import java.util.Scanner;
 
+/**
+ * Prototipo interactivo que delega operaciones y validaciones al servicio.
+ * El constructor no inicia el menú; la ejecución usa main.
+ */
 public class CentroDistribucionColaCircular {
 
+    /** Crea una instancia sin iniciar el menú ni reservar un patio. */
+    public CentroDistribucionColaCircular() { }
+
+    /**
+     * Ejecuta el menú secuencial hasta salir o alcanzar fin de entrada.
+     * @param args argumentos no utilizados
+     */
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
         GestorPatioLogistico gestor = new GestorPatioLogistico(3);

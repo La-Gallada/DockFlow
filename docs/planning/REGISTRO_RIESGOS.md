@@ -129,3 +129,8 @@ empaquetado. No se convierte una estimación de rúbrica en aprobación académi
 Verificación propia M08-B: doclint sobre todo core produce 52 advertencias de
 documentación incompleta (generación exitosa; -Werror FAIL). Criterio 7 parcial;
 requiere revisión posterior. No atribuir cero advertencias a esta ejecución.
+
+M08-HF01 resuelve el pendiente de 52 advertencias: JavaDoc completo con -Werror
+PASS, cero advertencias. Criterio 7 PASS; dos constructores equivalentes autorizados
+expresamente, sin cambios de comportamiento (26 clases idénticas con -g:none).
+Los riesgos docentes, administrativos y la aceptación propia de E2 siguen abiertos.

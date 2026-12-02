@@ -22,7 +22,8 @@ import cr.ulatina.dockflow.servicio.PatioLogisticoService;
 public record EstadoPatio(int capacidad, int cantidad, int libres, int frente, int fin,
                           int indiceUltimo, boolean llena, boolean vacia,
                           CeldaArreglo[] celdas, Vehiculo[] ordenFifo, int totalAtendidos) {
-    /** @throws IllegalArgumentException ante null, rango o invariante incoherente */
+    /** Valida las invariantes estructurales y copia ambos arreglos en O(c) con textos acotados.
+     * @throws IllegalArgumentException ante null, rango o invariante incoherente */
     public EstadoPatio {
         ValidacionDto.exigir(capacidad >= PatioLogisticoService.CAPACIDAD_MINIMA
                 && capacidad <= PatioLogisticoService.CAPACIDAD_MAXIMA, "Capacidad inválida.");
@@ -58,9 +59,11 @@ public record EstadoPatio(int capacidad, int cantidad, int libres, int frente, i
         }
     }
 
-    /** @return copia física nueva; tiempo y espacio O(c). Obtener una vez antes del bucle. */
+    /** Obtiene las celdas físicas mediante una copia defensiva.
+     * @return copia física nueva; tiempo y espacio O(c). Obtener una vez antes del bucle. */
     @Override public CeldaArreglo[] celdas() { return celdas.clone(); }
 
-    /** @return copia FIFO nueva; tiempo y espacio O(n). Obtener una vez antes del bucle. */
+    /** Obtiene el orden de atención mediante una copia defensiva.
+     * @return copia FIFO nueva; tiempo y espacio O(n). Obtener una vez antes del bucle. */
     @Override public Vehiculo[] ordenFifo() { return ordenFifo.clone(); }
 }

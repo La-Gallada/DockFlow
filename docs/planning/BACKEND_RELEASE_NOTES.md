@@ -74,6 +74,7 @@ no es una nota oficial ni aprobación docente.
 No se fusiona este candidato ni se crea backend-v1.0 sin aceptación real E2 y
 posterior autorización expresa del director. Etiquetas históricas inmutables.
 
-JavaDoc M08-B: generación completa con doclint exitosa, 52 advertencias de documentación
-incompleta; modo adicional -Werror falla. Criterio 7 parcial, sujeto a revisión, sin
-cambios funcionales. Detalle y alcance en TRASPASO_BACKEND.
+JavaDoc M08-HF01: las 52 advertencias iniciales se eliminaron. Generación completa
+con -Xdoclint:all -Werror PASS, cero advertencias; criterio 7 PASS. Se documentaron
+16 fuentes. Excepción aprobada: dos constructores públicos vacíos equivalentes
+en consolas; 26 clases idénticas al compilar con -g:none. Detalle en TRASPASO_BACKEND.

@@ -142,6 +142,6 @@ RF-06 pendientes E2. DAT-01 CUMPLE backend: quince filas válidas únicas, casos
 límite en tests separados. CP-01..04/X1..X4 PASS en suites versionadas,429 ejecuciones.
 Interfaz §5 todavía NO CUMPLE como producto; especificación verificable en
 [UI_REQUIREMENTS](../UI_REQUIREMENTS.md), RF-01..06 con milestones M09–M12.
-Criterios M08: 1–6 y 8 con evidencia técnica; 7 parcial por 52 advertencias de JavaDoc; 9 notas preparadas para
+Criterios M08: 1–6 y 8 con evidencia técnica; 7 PASS tras M08-HF01 con doclint completo y -Werror sin advertencias; 9 notas preparadas para
 revisión;10 aceptación E2 PENDIENTE. Ver TRASPASO_BACKEND.md para estados exactos.
 No confundir la sonda temporal externa con interfaz productiva ni aceptación gráfica.
