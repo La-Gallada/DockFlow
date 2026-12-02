@@ -2,7 +2,7 @@ package cr.ulatina.dockflow.demo;
 
 import cr.ulatina.dockflow.servicio.dto.SolicitudRegistro;
 
-/** Dataset ficticio único del contrato v1.0, compartido por carga y futuro simulador. */
+/** Dataset ficticio único del contrato v1.0, compartido por carga y simulador. */
 public final class DatosDemostracion {
     private DatosDemostracion() { }
 

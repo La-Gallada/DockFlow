@@ -4,7 +4,7 @@ package cr.ulatina.dockflow.servicio.dto;
  * Resultado genérico con snapshot posterior y errores copiados.
  * El constructor no infiere T ni operación; OK/null es válido en el constructor.
  * Use ok para éxitos con valor y okSinValor para Void. La coherencia valor/estado
- * de cada operación corresponde a M06. Un T arbitrario no es necesariamente inmutable.
+ * de cada operación la garantiza el servicio y sus pruebas. Un T arbitrario no es necesariamente inmutable.
  * @param <T> tipo del valor
  * @param exito equivale a codigo == OK
  * @param codigo código no nulo

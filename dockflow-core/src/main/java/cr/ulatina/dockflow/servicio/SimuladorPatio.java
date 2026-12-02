@@ -3,8 +3,8 @@ package cr.ulatina.dockflow.servicio;
 import cr.ulatina.dockflow.servicio.dto.EventoSimulacion;
 
 /**
- * Contrato candidato de simulación por pasos, sin bucles, hilos ni reloj.
- * La implementación determinista corresponde a M07, no a esta interfaz.
+ * Contrato v1.0 de simulación por pasos, sin bucles, hilos ni reloj.
+ * Implementado por SimuladorPatioDeterminista; esta interfaz define las operaciones.
  */
 public interface SimuladorPatio {
     /** @return intento de llegada; consume candidato incluso si es rechazado */

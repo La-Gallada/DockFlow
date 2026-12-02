@@ -4,8 +4,8 @@ import cr.ulatina.dockflow.modelo.Vehiculo;
 import cr.ulatina.dockflow.servicio.dto.*;
 
 /**
- * Contrato candidato de patio, independiente de la interfaz y de un solo hilo.
- * No tiene implementación contractual todavía. Todo rechazo preserva patio e historial;
+ * Contrato v1.0 de patio, independiente de la interfaz y de un solo hilo.
+ * Implementado por GestorPatioLogistico. Todo rechazo preserva patio e historial;
  * cada Resultado contiene el estado posterior. Las confirmaciones pertenecen al llamador.
  */
 public interface PatioLogisticoService {
