@@ -1,0 +1,70 @@
+# Matriz de trazabilidad
+
+Estados: **CUMPLE** · **CUMPLE PARCIALMENTE** · **NO CUMPLE** · **NO VERIFICADO**.
+"Estado actual" refleja la auditoría M00 sobre el código original (2026-12-02). Se actualiza al cierre de cada milestone.
+
+## 1. Requisitos funcionales
+
+| ID | Requisito oficial | Evidencia actual | Estado actual | Brecha | Milestone | Contrato | Prueba prevista |
+|---|---|---|---|---|---|---|---|
+| RF-01 | Registrar placa ficticia, transportista, mercancía, hora de llegada y muelle | `Vehiculo.java:18-25` | CUMPLE PARCIALMENTE | sin validación de formato; sin formulario gráfico | M06, M09 | `registrarVehiculo`, `ErrorCampo` | `ValidadorVehiculoTest`, checklist M09 |
+| RF-02 | Encolar en arreglo circular de capacidad N; rechazar si está lleno | `ColaCircularVehiculos.java:56-67`; CP-01 PASS (arnés) | CUMPLE | sin pruebas en repositorio | M03, M05 | `COLA_LLENA` | `ColaCircularVehiculosTest` |
+| RF-03 | Llamar siguiente y liberar espacio; FIFO | `:73-82`; CP-03 PASS (arnés) | CUMPLE | sin pruebas en repositorio | M03, M05 | `llamarSiguiente` | `ColaCircularVehiculosTest` |
+| RF-04 | Mostrar visualmente frente, fin, ocupación y libres | consola `CentroDistribucionColaCircular.java:103` | NO CUMPLE | no hay interfaz | M10 | `EstadoPatio`, `CeldaArreglo` | checklist M10 |
+| RF-05 | Simular llegadas y salidas (reutilización circular) | opción 6 de consola, fija | CUMPLE PARCIALMENTE | no interactiva ni visual | M07, M11 | `SimuladorPatio` | `SimuladorPatioTest`, checklist M11 |
+| RF-06 | Reiniciar con confirmación; reporte de atendidos | `:117`; `GestorPatioLogistico.java:64` | CUMPLE PARCIALMENTE | sin confirmación | M06, M11 | `reiniciar`, `generarReporte` | `PatioLogisticoServiceTest`, checklist M11 |
+
+## 2. Requisitos algorítmicos
+
+| ID | Requisito oficial | Evidencia actual | Estado actual | Brecha | Milestone | Prueba prevista |
+|---|---|---|---|---|---|---|
+| ALG-01 | Arreglo fijo de objetos `Vehiculo` | `:7`, `:18` | CUMPLE | — | M05 | invariante I5 |
+| ALG-02 | Índices `frente`, `fin` y contador `cantidad` | `:9-11` | CUMPLE | invariantes no documentadas | M05 | invariantes I1–I3 |
+| ALG-03 | Operaciones `encolar`, `desencolar`, `consultarFrente`, `estaLlena`, `estaVacia` | presentes | CUMPLE | — | M05 | pruebas por operación |
+| ALG-04 | Actualización modular; sin desplazamiento | `:64`, `:79` | CUMPLE | — | M05 | múltiples vueltas |
+| ALG-05 | Sin colecciones prohibidas como motor | sólo `Scanner`, `Objects`, `java.time` | CUMPLE | historial auxiliar en zona gris (R-12) | M05, M06 | verificación estática en CI |
+| ALG-06 | Justificar invariantes, operaciones y complejidad | comentarios O() en 5 métodos | CUMPLE PARCIALMENTE | sin documento | M05, M13 | revisión documental |
+
+## 3. Requisitos de interfaz (§5 del documento)
+
+| ID | Requisito | Estado actual | Milestone |
+|---|---|---|---|
+| UI-01 | Panel ejecutivo con encabezado | NO CUMPLE | M09 |
+| UI-02 | Indicadores operativos | NO CUMPLE | M09 |
+| UI-03 | Formulario validado | NO CUMPLE | M09 |
+| UI-04 | Tabla o vista de elementos | NO CUMPLE | M09 |
+| UI-05 | Búsqueda | NO CUMPLE | M10 |
+| UI-06 | Controles de operaciones | NO CUMPLE | M09 |
+| UI-07 | Panel de visualización de la estructura | NO CUMPLE | M10 |
+| UI-08 | Estados diferenciados con etiquetas | NO CUMPLE | M10 |
+| UI-09 | Mensajes claros | NO CUMPLE | M09–M12 |
+| UI-10 | Confirmación antes de acciones destructivas | NO CUMPLE | M11 |
+| UI-11 | Reflejar inmediatamente cada cambio | NO CUMPLE | M09–M12 |
+
+## 4. Datos y pruebas
+
+| ID | Requisito | Evidencia actual | Estado actual | Milestone |
+|---|---|---|---|---|
+| DAT-01 | ≥ 12 registros ficticios, códigos únicos, estados diversos, casos límite | 2 registros | NO CUMPLE | M07 |
+| DAT-02 | Sin datos personales reales | registros ficticios | CUMPLE | M07 |
+| CP-01 | Capacidad 3: A, B, C; cuarto rechazado | arnés PASS | CUMPLE PARCIALMENTE (sin prueba en repo) | M03, M05 |
+| CP-02 | Sale A; entra D en espacio reutilizado | arnés PASS | CUMPLE PARCIALMENTE (sin prueba en repo) | M03, M05 |
+| CP-03 | Salen B, C, D en orden | arnés PASS | CUMPLE PARCIALMENTE (sin prueba en repo) | M03, M05 |
+| CP-04 | Vaciar y volver a llenar sin desbordamiento | motor PASS; demo original incompleta | CUMPLE PARCIALMENTE | M03, M05 |
+| CP-X1 | Estructura vacía | arnés PASS | CUMPLE PARCIALMENTE | M05 |
+| CP-X2 | Elemento inexistente | arnés PASS | CUMPLE PARCIALMENTE | M05, M06 |
+| CP-X3 | Claves duplicadas | arnés PASS | CUMPLE PARCIALMENTE | M06 |
+| CP-X4 | Coherencia de contadores y referencias tras operaciones consecutivas | arnés PASS | CUMPLE PARCIALMENTE | M05 |
+
+## 5. Entregables y demostración
+
+| ID | Requisito | Estado actual | Milestone |
+|---|---|---|---|
+| ENT-01 | Proyecto Java ejecutable organizado por modelo, estructura, servicio e interfaz | NO CUMPLE | M03, M09 |
+| ENT-02 | Documento técnico 3–5 páginas | NO CUMPLE | M13 |
+| ENT-03 | Capturas, evidencias y matriz esperado/obtenido | NO CUMPLE | M13 |
+| ENT-04 | Video o demostración en vivo con reflexión | NO VERIFICADO | M15 |
+| DEM-01 | Demostración de 5–8 minutos centrada en la estructura | NO VERIFICADO | M15 |
+| PRO-01 | No afirmar control de equipos, accesos o seguridad real | CUMPLE (sin afirmaciones) | M09 (aviso visible) |
+| TEC-01 | Java 17+ | NO CUMPLE (pom release 25) | M03 |
+| TEC-02 | JavaFX o Swing; interfaz obligatoria | NO CUMPLE | M09 |

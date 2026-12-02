@@ -1,0 +1,43 @@
+# Registro de riesgos y hallazgos
+
+Severidades: **P0** bloqueante · **P1** crítico para el cumplimiento académico · **P2** mejora importante · **P3** mejora opcional.
+Estados: Abierto · En curso · Resuelto · Aceptado.
+
+## 1. Hallazgos técnicos (auditoría M00)
+
+| ID | Sev. | Descripción | Evidencia | Impacto | Acción | Dependencias | Milestone | Criterio de resolución | Estado |
+|---|---|---|---|---|---|---|---|---|---|
+| H-01 | P0 | No existe interfaz gráfica (obligatoria) | ZIP sin código de UI | Pierde 15 pts y la evidencia de RF-04/RF-05 | Implementar JavaFX (E2) | M08 | M09–M12 | Panel funcional que cumple RF-04, RF-05, RF-06 y §5 | Abierto |
+| H-02 | P0 | `pom.xml:10` release 25 incompatible con JDK 21; Maven ausente | `javac --release 25` falla | No compila con Maven en el entorno | Release 21 + Maven Wrapper | M01 | M02–M03 | `mvnw verify` en verde desde clon limpio | Abierto |
+| H-03 | P1 | Un único paquete; el documento exige capas | árbol del ZIP | Entregable 1 incumplido | Multimódulo y subpaquetes | M02 | M03 | Paquetes `modelo`, `estructura`, `servicio`, `ui` | Abierto |
+| H-04 | P1 | Sin pruebas automatizadas | ZIP sin `src/test` | 15 pts de pruebas en riesgo | JUnit 5 progresivo | M03 | M03–M07 | CP-01..04 y casos límite en verde | Abierto |
+| H-05 | P1 | 2 de 12 registros de demostración | `CentroDistribucionColaCircular.java:60-61` | Requisito §6 incumplido | Dataset ficticio | M06 | M07 | ≥ 12 registros válidos, únicos y ficticios | Abierto |
+| H-06 | P1 | Reinicio sin confirmación | `CentroDistribucionColaCircular.java:117` | RF-06 parcial | Diálogo en JavaFX; garantía de estado en servicio | M08 | M06, M11 | Confirmación obligatoria; reinicio inválido sin efectos | Abierto |
+| H-07 | P1 | Sin búsqueda que retorne vehículo y posición | sólo `contienePlaca` | §5 búsqueda incompleta | `buscarPorPlaca` | M04 | M05–M06 | Prueba y uso en la interfaz | Abierto |
+| H-08 | P1 | Sin documento técnico ni evidencias | — | Entregables 2 y 3 incumplidos | Redacción y matriz | M12 | M13 | 3–5 páginas, matriz y capturas | Abierto |
+| H-09 | P2 | `registrarVehiculo(null)` lanza NPE | `GestorPatioLogistico.java:23`; arnés FAIL | Fallo no controlado | `DATOS_INVALIDOS` | M04 | M06 | Prueba en verde | Abierto |
+| H-10 | P2 | Excepciones inconsistentes; sin validación de formato | `Vehiculo.java:23`; arnés INFO | Errores de UI imprecisos | Validador en servicio | M04 | M06 | Pruebas de validación por campo | Abierto |
+| H-11 | P2 | `target/` incluido en el ZIP, con rutas personales | `inputFiles.lst` | Fuga de datos personales | `.gitignore`; importación selectiva | — | M01 | Ningún archivo de `target/` en Git | Abierto |
+| H-12 | P2 | Historial con arreglo dinámico (zona gris académica) | `GestorPatioLogistico.java:47-56` | Posible objeción docente | Documentar como estructura auxiliar | M04 | M06, M13 | Decisión documentada | Abierto |
+| H-13 | P3 | Consola falla con EOF; dos `main` | `CentroDistribucionColaCircular.java:22` | Menor | Manejar EOF; un solo demo de consola | M03 | M07 | Consola termina limpiamente | Abierto |
+| H-14 | P3 | `[FIN]` sobre celda libre puede confundir | `CentroDistribucionColaCircular.java:111` | Defensa menos clara | Rotular "FIN (siguiente inserción)" | M08 | M10 | Etiqueta explícita en UI | Abierto |
+
+## 2. Riesgos de proyecto
+
+| ID | Sev. | Riesgo | Impacto | Mitigación | Responsable | Estado |
+|---|---|---|---|---|---|---|
+| R-01 | P1 | E2 bloqueado esperando el backend | Retraso de la interfaz | Contrato aprobado en M04; prototipado visual opcional en paralelo sin integrar | E1 | Abierto |
+| R-02 | P1 | Deriva entre contrato y código | Integración rota | Criterio de traspaso M08; cambios de contrato sólo por PR aprobado por ambos | E1/E2 | Abierto |
+| R-03 | P1 | Retraso del backend comprime el tiempo de la UI | 15 pts + RF-04/05 | Milestones pequeños; M08 con fecha límite acordada | E1 | Abierto |
+| R-04 | P1 | Repositorio público durante el curso | Copia por terceros; posible cuestionamiento de originalidad | No se modifica visibilidad (decisión del director); no publicar datos personales; evaluar visibilidad privada con el docente | Director | Aceptado |
+| R-05 | P1 | Autoría del original no confirmada | Atribución incompleta | Créditos marcados como pendientes; sin `--author` sin consentimiento | Director | Abierto |
+| R-06 | P2 | Remoto vacío: no existe `main` remota | El primer PR no tiene base | Excepción de arranque documentada en `ESTRATEGIA_GIT.md` | E1 | Abierto |
+| R-07 | P2 | Finales de línea mixtos (CRLF/LF) y `core.autocrlf=true` | Importación no byte-idéntica o diffs ruidosos | DT-17: importar sin normalizar; normalizar en commit separado de M02 | E1 | Abierto |
+| R-08 | P2 | Generar Maven Wrapper sin Maven instalado | M02 bloqueado | Usar una distribución de Maven temporal local, no global, o los scripts oficiales del wrapper; requiere red | E1 | Abierto |
+| R-09 | P2 | `javafx:run` con `-am` intenta ejecutar el plugin en `dockflow-core` | Comando de arranque falla | Instalar core localmente (`mvnw -pl dockflow-core -am install`) antes de `mvnw -pl dockflow-ui javafx:run`; verificar en M03 | E1 | Abierto |
+| R-10 | P2 | Dependencias JavaFX específicas por sistema operativo | UI no arranca en otro SO | Resolver clasificador por plataforma mediante el plugin/perfiles; probar en el SO de E2 | E1 (infra) / E2 | Abierto |
+| R-11 | P2 | Agentes de IA exceden su alcance (p. ej. backend implementa UI) | Conflictos y pérdida de autoría de E2 | `DIVISION_RESPONSABILIDADES.md`; briefs por milestone con exclusiones | Director | Abierto |
+| R-12 | P2 | Ambigüedad académica del historial con arreglo manual | Posible descuento | Documentar como estructura auxiliar; consultar al docente si es posible | E1 | Abierto |
+| R-13 | P2 | "Modelo de nodos" exigido para una estructura basada en arreglo | Documento técnico incompleto | Interpretar como modelo de celdas/posiciones; consultar al docente | E1 | Abierto |
+| R-14 | P3 | CODEOWNERS y protección de rama sin configurar | Cambios fuera de área | Revisión manual hasta configurar | Director | Abierto |
+| R-15 | P3 | Evidencias de auditoría M00 obtenidas fuera del repositorio | No reproducibles | Reconstruir como pruebas JUnit en M03–M07 | E1 | Abierto |
