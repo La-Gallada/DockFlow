@@ -42,22 +42,20 @@
 2. Orden explícita de ejecución de M01, indicando si se autoriza push y PR (paso 9 del brief).
 3. Confirmar que el remoto sigue vacío al momento de ejecutar (lo verifica el paso 0).
 
-## 6. Decisiones que requieren confirmación humana
+## 6. Decisiones humanas pendientes (actualizado HF01)
 
-| ID | Decisión | Quién | Antes de |
-|---|---|---|---|
-| DT-34 / R-05 | Identidad y consentimiento del autor original para créditos formales | Director + autor original | M01 (se registra como pendiente si no hay respuesta) |
-| — | Nombres de E1 y E2 para créditos | Director | M02 (README) |
-| DT-33 | Usuarios de GitHub de E1 y E2, y quién administra el repositorio (CODEOWNERS, protección de `main`) | Director | M02 |
-| — | M01 y M02 aprobados e integrados; M03 requiere aprobación posterior | Director | M01 |
-| R-08 | Método para generar el Maven Wrapper sin Maven global (descarga temporal local) | Director | M02 |
-| DT-19, DT-21 | Precedencia de validaciones y formatos de placa/muelle | E1 + E2 | M04 |
-| DT-29 | Capacidad máxima | E1 + E2 | M04 |
-| DT-30 | Reingreso de placas ya atendidas | Director | M04 |
-| DT-31 | Interpretación de "modelo de nodos" | Director / docente | M13 |
-| DT-32 | Estrategia de empaquetado | Director | M15 |
-| R-04 | Visibilidad pública del repositorio durante el curso | Director (riesgo aceptado; no se modifica) | — |
+| Tema | Quién | Condición |
+|---|---|---|
+| Contrato final M04 y cambios HF01 | E1 y E2 | Aprobación escrita sobre HEAD final antes de cierre |
+| Integración y etiqueta contrato-v1.0 | Director | Autorización posterior; no realizadas |
+| Historial auxiliar R-12 / modelo de nodos R-13 | Docente/director | Consulta pendiente M06/M13 |
+| Créditos nominales R-05 y nombres E1/E2 | Director y autor original | Consentimiento pendiente |
+| CODEOWNERS/protección DT-33 | Director | Identidades y permisos pendientes |
+| Empaquetado DT-32 | Director | M15 |
 
+M01–M03 cerrados; generación del wrapper resuelta en M02. DT-40 y final de
+Vehiculo autorizados técnicamente en HF01, sin equivaler a aprobación E1/E2.
+Visibilidad pública: riesgo aceptado, sin cambios. Secciones9–14 son evidencia histórica.
 ## 7. Riesgos principales abiertos
 
 R-01 bloqueo de E2 · R-03 retraso del backend · R-04 repositorio público · R-05 autoría sin confirmar · R-09 arranque gráfico pendiente · R-12 historial auxiliar. R-06/R-07/R-08 resueltos. Detalle en `REGISTRO_RIESGOS.md`.
@@ -496,3 +494,4 @@ aprobación E1/E2, DT-40 y aceptación del historial auxiliar; materialización 
 interfaces/DTO y pruebas dentro de M04 antes de su cierre. No se creó contrato-v1.0
 ni se inició M05/M06. El visto bueno técnico de CI no representa aprobación humana
 ni prueba del comportamiento contractual todavía inexistente.
+

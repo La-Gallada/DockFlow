@@ -1,10 +1,10 @@
 # Contrato de integración — candidato a v1.0
 
 **Estado: PROPUESTA PARA AUDITORÍA, no aprobado ni congelado.** Fecha: 2026-12-02.
-Requiere auditoría independiente de Claude Opus y aprobación explícita de E1 y E2;
+Auditoría independiente M04-AUD01: APPROVED WITH CONDITIONS; requiere revisión final y aprobación explícita de E1 y E2;
 la autorización del director para redactar/publicar no sustituye esas aprobaciones.
 No existe etiqueta `contrato-v1.0`. Ninguna firma o ejemplo de este documento
-declara funcionalidad implementada. El código ejecutable conserva M03.
+declara servicio o simulador implementado. M04-HF01 materializa interfaces, enums y DTO; Vehiculo sólo incorpora final.
 
 ## 1. Autoridad, alcance y decisiones
 
@@ -17,24 +17,23 @@ ejecutar operaciones. Secuencia: [ROADMAP v2.0](planning/ROADMAP.md).
 | Obligatorio docente | RF-01..06; arreglo fijo manual, FIFO, índices modulares, contador, sin colecciones prohibidas como motor; GUI obligatoria; ≥12 datos ficticios y CP-01..04/casos límite; Java 17+ |
 | Previamente aprobado | Java 21, JavaFX 21, JUnit 5, módulos core/UI, independencia del núcleo, raíz cr.ulatina.dockflow, preservación original (DT-01..16 pertinentes) |
 | Propuesto en este candidato | Capacidad 1..20, recomendada 8; formatos, precedencia, reingreso, historial auxiliar, dataset 15, simulación, DTO y mensajes de este documento |
-| Pendiente humano | E1/E2 y auditoría independiente; aceptación académica del historial auxiliar R-12; interpretación de modelo de nodos R-13; créditos nominales |
+| Pendiente humano | E1/E2 y revisión final del hotfix; aceptación académica del historial auxiliar R-12; interpretación de modelo de nodos R-13; créditos nominales |
 
 Las palabras «debe» y las tablas normativas siguientes describen el contrato
 **propuesto**, no una aprobación humana. El docente no impone el máximo 20,
 el valor inicial 8, expresiones regulares ni estas firmas Java.
 
-Esta entrega presenta el candidato para revisión solicitado; no agota M04. El roadmap M04
-completo incluye interfaces/DTO compilables, pruebas de sus constructores,
-aprobación y etiqueta. Esos criterios de cierre no se declaran satisfechos aquí:
-quedan pendientes dentro de M04, antes de autorizar M05/M06. Se usa la ruta
-`docs/CONTRATO_INTEGRACION.md` pedida por el director, en vez de la ruta inicialmente
-prevista bajo planning. No se crean stubs que simulen servicio o simulador.
-
+M04-HF01 materializa las interfaces y DTO, validaciones y pruebas; no implementa
+servicio, simulador ni dataset. La autorización técnica del director para final
+(AUD-04) y redistribuir DT-40 no sustituye aprobación E1/E2. No se crea etiqueta.
+La ubicación vigente es docs/CONTRATO_INTEGRACION.md. El roadmap M04 sólo se cierra
+con revisión final, aprobación escrita de ambos estudiantes sobre HEAD final,
+integración y etiqueta autorizadas por el director.
 ## 2. Superficie pública y ciclo de vida
 
-Interfaces futuras en `cr.ulatina.dockflow.servicio`; todos los tipos de §3 salvo
+Interfaces declaradas en `cr.ulatina.dockflow.servicio`; todos los tipos de §3 salvo
 Vehiculo en `cr.ulatina.dockflow.servicio.dto`. Vehiculo permanece en
-`cr.ulatina.dockflow.modelo`, sin modificar su código.
+`cr.ulatina.dockflow.modelo`, con el único cambio autorizado de declarar la clase final.
 
 ```java
 package cr.ulatina.dockflow.servicio;
@@ -43,6 +42,9 @@ import cr.ulatina.dockflow.modelo.Vehiculo;
 import cr.ulatina.dockflow.servicio.dto.*;
 
 public interface PatioLogisticoService {
+    int CAPACIDAD_MINIMA = 1;
+    int CAPACIDAD_MAXIMA = 20;
+    int CAPACIDAD_RECOMENDADA = 8;
     Resultado<Vehiculo> registrarVehiculo(SolicitudRegistro solicitud);
     Resultado<Vehiculo> llamarSiguiente();
     Resultado<Vehiculo> consultarFrente();
@@ -70,7 +72,7 @@ public interface SimuladorPatio {
 Instanciación **futura**, no utilizable en el código actual:
 
 ```java
-PatioLogisticoService patio = new GestorPatioLogistico(8);
+PatioLogisticoService patio = new GestorPatioLogistico(PatioLogisticoService.CAPACIDAD_RECOMENDADA);
 SimuladorPatio simulador = new SimuladorPatioDeterminista(patio, 42L);
 ```
 
@@ -101,7 +103,7 @@ sus consumidores en el mismo cambio. No modificar esas firmas ni consumidores en
 
 ## 3. Tipos Java exactos, nulabilidad e invariantes
 
-Se proponen records públicos, salvo los tres enums y Vehiculo. Cada tipo tiene
+Se materializan records públicos, salvo los tres enums y Vehiculo. Cada tipo tiene
 archivo propio. Los componentes listados determinan exactamente el constructor
 canónico y los accesores con esos nombres. Todos los contadores/índices son int;
 las horas del modelo son java.time.LocalTime. No Optional ni colecciones como DTO.
@@ -118,7 +120,7 @@ las horas del modelo son java.time.LocalTime. No Optional ni colecciones como DT
 | ResultadoBusqueda | `Vehiculo vehiculo, int indiceFisico, int posicionLogica` |
 | RegistroAtencion | `int orden, Vehiculo vehiculo, int indiceFisicoLiberado` |
 | ReporteAtendidos | `int total, RegistroAtencion[] registros, String textoPlano` |
-| EventoSimulacion | `TipoEvento tipo, Resultado<Vehiculo> resultado` |
+| EventoSimulacion | `TipoEvento tipo, Resultado<Vehiculo> resultado, SolicitudRegistro candidato` |
 | TipoEvento (enum) | `LLEGADA, SALIDA` |
 
 ### 3.1 Reglas por tipo y ejemplos
@@ -144,9 +146,7 @@ Las validaciones locales corresponden al propio constructor; EstadoPatio valida
 coherencia global, orden físico/lógico, banderas,
 contenido completo de vehículos e invariantes estructurales. La unicidad de placas
 es invariante garantizada por el servicio y probada en M06; no se hace un barrido
-cuadrático adicional en el constructor del snapshot. Resultado valida coherencia entre
-valor y estado cuando corresponda a una búsqueda/consulta; la semántica específica
-de cada operación también se prueba en M06. RegistroAtencion aislado no conoce
+cuadrático adicional en el constructor del snapshot. Resultado valida sólo invariantes genéricas; la coherencia valor/estado depende de la operación y se prueba en M06. RegistroAtencion aislado no conoce
 la capacidad histórica: el servicio garantiza indiceFisicoLiberado<c vigente
 en esa atención; el reporte no puede inferirla sólo a partir del DTO.
 
@@ -163,16 +163,13 @@ copia registros. Copias obligatorias en constructor **y en cada accesor**. No
 exponer jamás el arreglo de la cola. Un record no hace inmutabilidad profunda.
 Los elementos de estos arreglos deben ser inmutables y los DTO validados.
 
-Vehiculo conserva campos finales y carece de setters, pero la clase original
-**no es final**. Para que una subclase mutable no invalide los snapshots, los DTO
-de salida sólo aceptarán instancias exactas `vehiculo.getClass()==Vehiculo.class`;
-subclases: IllegalArgumentException de programación. El servicio construirá
-instancias exactas a partir de SolicitudRegistro validada. Con esa restricción,
-la copia superficial del arreglo es suficiente; no hace falta reescribir Vehiculo.
-Las instancias emitidas por servicio contienen placa/muelle canónicos ASCII,
-texto validado y LocalTime sin segundos/nanos. La identidad de objetos no es parte
-del contrato; comparar contenido, no exigir assertSame entre snapshots.
-
+Vehiculo es final por autorización expresa AUD-04, con campos finales y sin setters.
+No se modifican constructor, métodos, equals/hashCode ni atribuciones. No hay
+comprobaciones getClass() redundantes. Strings y LocalTime son inmutables; los
+arreglos se copian y sus elementos de salida son inmutables. Resultado<T> no puede
+prometer inmutabilidad profunda de un T arbitrario: las operaciones usan únicamente
+los tipos inmutables declarados. Los formatos canónicos de Vehiculo se garantizan
+en M06, no se reimplementa aquí el validador de solicitudes.
 No usar equals de arrays, ni equals de records que contienen arrays, para validar
 atomicidad. Arrays.equals tampoco basta si sus elementos Vehiculo comparan sólo
 por placa. Comparar cada campo: placa, transportista, mercancia, horaLlegada,
@@ -230,27 +227,40 @@ rechazan en entrada. El reporte usa datos estructurados, no Vehiculo.toString().
 
 ### 4.1 Validación y normalización
 
-Normalizar null no es posible: marcar error, sin lanzar. Para cada campo, evaluar
-obligatoriedad, después longitud, luego formato; máximo un error por campo.
-Recoger **todos** los campos inválidos en orden PLACA, TRANSPORTISTA, MERCANCIA,
-HORA_LLEGADA, MUELLE. Trim significa String.trim() (U+0000..U+0020), no strip();
-no transformar espacios internos. Mayúsculas con Locale.ROOT. Validación ASCII
-en placa/muelle también sobre el texto recortado **antes** de upper-case para
-evitar aceptar caracteres Unicode que se expandan a ASCII (por ejemplo ß).
+Política por campo (los cinco campos, incluyendo placa, hora y muelle), primera
+condición gana; máximo un error por campo y recopilación conjunta en orden de enum:
 
-| Campo | Regla después de trim | Mensajes en orden de prioridad |
-|---|---|---|
-| Placa | Crudo recortado ASCII [A-Za-z0-9-]; upper(Locale.ROOT); `^[A-Z0-9]{1,4}-[A-Z0-9]{1,6}$`; 3..11 unidades UTF-16 | «La placa es obligatoria.» / «La placa debe tener entre 3 y 11 caracteres.» / «Formato de placa inválido.» |
-| Transportista | 2..40 unidades UTF-16; no caracteres de control ISO ni sustitutos Unicode sin pareja; conservar mayúsculas/minúsculas y acentos | «El transportista es obligatorio.» / «El transportista debe tener entre 2 y 40 caracteres.» / «El transportista contiene caracteres inválidos.» |
-| Mercancía | Igual a transportista, 2..40 | «La mercancía es obligatoria.» / «La mercancía debe tener entre 2 y 40 caracteres.» / «La mercancía contiene caracteres inválidos.» |
-| Hora | Exactamente 5 caracteres ASCII, `^[0-9]{2}:[0-9]{2}$`, hora 00..23 y minuto 00..59; LocalTime.of(h,m), segundos/nanos 0 | «La hora de llegada es obligatoria.» / «Use una hora válida en formato HH:mm.» (longitud y formato) |
-| Muelle | Crudo ASCII [Mm]-[0-9]{2}; upper(Locale.ROOT); `^M-[0-9]{2}$`; longitud 4; M-00..M-99 permitidos | «El muelle es obligatorio.» / «Use un muelle con formato M-00.» (longitud y formato) |
+1. null → mensaje obligatorio del campo.
+2. Inspeccionar la cadena **cruda**, antes de trim/isBlank: cualquier punto de
+   código Character.isISOControl, categoría Character.FORMAT o sustituto UTF-16
+   sin pareja → mensaje de caracteres inválidos. La regla incluye bordes C0/C1,
+   tabulador, CR/LF, DEL, bidi y ancho cero (AUD-01/AUD-17).
+3. `valor.isBlank()` → obligatorio, compatible con el modelo. Incluye vacío,
+   ASCII U+0020, U+2003, U+3000, U+2028 y U+1680, sin controles por paso2.
+4. Política adicional explícita: si todos los puntos son Character.isWhitespace
+   o Character.isSpaceChar → obligatorio. Incluye NBSP U+00A0, U+2007 y U+202F,
+   que isBlank no cubre. No afirmar que cubre todo carácter visualmente invisible.
+5. String.trim() (no strip), sin modificar espacios internos; validar longitud
+   UTF-16; validar formato. Para placa/muelle comprobar ASCII antes de mayúsculas
+   Locale.ROOT, evitando expansiones Unicode como ß→SS. Transportista/mercancía
+   conservan acentos y caja; espacios Unicode junto con texto visible se conservan.
 
-Obligatorio significa null o cadena vacía/blank después de trim. No truncar,
-corregir horas, eliminar espacios internos ni usar parseo tolerante. Ejemplos:
-23:59 válido; 24:00, 12:60, 8:05 y 08:05:00 inválidos. El límite UTF-16 es una
-decisión propuesta de ingeniería, no requisito textual del docente.
+| Campo | Obligatorio | Caracteres inválidos (prioridad2) | Longitud/formato después de trim |
+|---|---|---|---|
+| PLACA | La placa es obligatoria. | La placa contiene caracteres inválidos. | 3..11: «La placa debe tener entre 3 y 11 caracteres.»; luego ASCII y `^[A-Z0-9]{1,4}-[A-Z0-9]{1,6}$`: «Formato de placa inválido.» |
+| TRANSPORTISTA | El transportista es obligatorio. | El transportista contiene caracteres inválidos. | 2..40: «El transportista debe tener entre 2 y 40 caracteres.» |
+| MERCANCIA | La mercancía es obligatoria. | La mercancía contiene caracteres inválidos. | 2..40: «La mercancía debe tener entre 2 y 40 caracteres.» |
+| HORA_LLEGADA | La hora de llegada es obligatoria. | La hora de llegada contiene caracteres inválidos. | Exactamente5 ASCII `[0-9]{2}:[0-9]{2}`, 00..23/00..59: «Use una hora válida en formato HH:mm.»; LocalTime sin segundos/nanos |
+| MUELLE | El muelle es obligatorio. | El muelle contiene caracteres inválidos. | ASCII `[Mm]-[0-9]{2}` antes de normalizar, `^M-[0-9]{2}$` después; M-00..M-99: «Use un muelle con formato M-00.» |
 
+Casos de aceptación M06 (no validador productivo en M04): para **cada campo**, null,
+"", "  ", U+2003×2/U+3000/U+2028/U+1680/NBSP×2 → obligatorio. Tab solo, control
+con espacios, `\u0007Carga`, `Carga\t`, DEL/C1 y U+202E → caracteres inválidos,
+aunque además esté vacío, exceda longitud o falle formato. Un sustituto aislado
+rechaza; un par válido no se rechaza por esa causa. Texto demasiado largo y formato
+inválido sin controles → longitud antes de formato. Placa `ß-1` → formato inválido.
+` i-01 ` bajo locale turco → I-01. Hora23:59 válida;24:00/12:60/8:05/08:05:00 inválidas.
+Solicitud null produce DATOS_INVALIDOS sin errores, antes de evaluar campos.
 Precedencia global: null/campos inválidos → duplicado → lleno → OK. Ejemplos:
 cola llena + placa existente válida → PLACA_DUPLICADA; llena + hora 24:00 →
 DATOS_INVALIDOS; solicitud null → DATOS_INVALIDOS sin ErrorCampo; placa válida
@@ -261,14 +271,25 @@ estos rechazos, snapshot y reporte conservan íntegro su contenido.
 
 Sea c=capacidad y n=cantidad. Invariantes propuestas:
 
-1. 1≤c≤20 en servicio y 0≤n≤c. El motor no impone límite visual 20 (sólo c>0).
-2. 0≤frente,fin<c; `fin=(frente+n)%c`.
-3. Celda i ocupada si y sólo si `(i-frente+c)%c<n`; ocupada tiene Vehiculo,
-   libre contiene null, sin referencias residuales.
-4. `ordenFifo[k]` equivale por todos sus campos al vehículo en `(frente+k)%c`.
-5. `indiceUltimo=-1` si n=0; en otro caso `(fin-1+c)%c`.
-6. libres=c−n; llena⇔n=c; vacia⇔n=0; celdas[i].indice=i.
+| ID | Regla | Responsable de validación |
+|---|---|---|
+| I1 | c>0, 0≤n≤c | Motor; EstadoPatio añade límites públicos1..20 del servicio |
+| I2 | 0≤frente,fin<c; fin=(frente+n)%c | Motor y EstadoPatio |
+| I3 | Ocupación física iff (i-frente+c)%c<n; libres null | Motor; EstadoPatio con CeldaArreglo |
+| I4 | FIFO k corresponde a posición física (frente+k)%c | Motor; EstadoPatio compara contenido por I11 |
+| I5 | último=-1 si n=0; si no (fin-1+c)%c | EstadoPatio; cálculo motor en M05 |
+| I6 | libres=c-n, llena iff n=c, vacia iff n=0; celdas.length=c, fifo.length=n, celdas[i].indice=i; totalAtendidos≥0 | EstadoPatio |
+| I7 | esFrente iff i==frente; esFin iff i==fin | EstadoPatio |
+| I8 | esUltimo iff n>0 e i==indiceUltimo | EstadoPatio; celda libre prohíbe esUltimo |
+| I9 | posicionLogica=(i-frente+c)%c si ocupada, -1 si libre | EstadoPatio; CeldaArreglo valida rango local |
+| I10 | ocupada iff vehiculo!=null | CeldaArreglo |
+| I11 | ordenFifo[k] coincide por placa, transportista, mercancia, hora y muelle con celdas[(frente+k)%c].vehiculo | EstadoPatio, sin usar equals basado sólo en placa |
 
+No null en celdas ni ordenFifo; cada índice y posición ocupada local es0..MAX-1.
+Las banderas simultáneas son válidas cuando corresponden. CeldaArreglo no conoce
+capacidad/frente/fin globales; esas comprobaciones pertenecen a EstadoPatio.
+Unicidad de placas y formatos de negocio son restricciones del servicio M06,
+no búsquedas adicionales en DTO. No se impone límite20 al motor original.
 FIN es **siguiente posición de inserción**, no sinónimo de libre: si está llena,
 no se puede insertar y FIN apunta a una celda ocupada, la misma que FRENTE.
 Índice físico base cero: posición del arreglo. Posición lógica base cero: lugar
@@ -322,8 +343,8 @@ Dataset propuesto fijo, orden de filas 0..14, sólo datos ficticios válidos:
 Definición futura compartida: `cr.ulatina.dockflow.demo.DatosDemostracion`, método
 `public static SolicitudRegistro[] crearSolicitudes()`, devuelve arreglo nuevo
 con estas filas. Sin dependencia del servicio hacia el simulador. No se implementa
-el dataset en este candidato; M07 lo materializa y prueba. M06 prepara/valida el
-contrato de carga con fixtures temporales de pruebas, sin duplicar dataset productivo.
+el dataset en este hotfix; M06 lo materializa con DatosDemostracionTest y carga real.
+M07 consume esa única definición y prueba simulación e interacción; DT-40 resuelta por el director.
 
 cargarDatosDemostracion comienza **desde la fila 0 en cada invocación**, sin cursor
 persistente y sin afectar el cursor del simulador. Si llena inicialmente, retorna
@@ -345,12 +366,12 @@ Dataset normal no contiene fixtures inválidos: éstos pertenecen a pruebas de M
 
 Estado propio: referencia al servicio, dataset fijo §6, cursor int q en 0..d,
 `java.util.Random` inicializado con semilla long. Random no es una colección ni
-motor FIFO. Un evento siempre representa **un intento** y nunca contiene null.
+motor FIFO. Un evento siempre representa **un intento**; resultado nunca es null, candidato sí según tabla de §3.3.
 
 | Operación | Semántica exacta |
 |---|---|
-| pasoLlegada con q<d | Captura candidato q, incrementa q exactamente una vez y delega registrarVehiculo. Se consume también si devuelve COLA_LLENA o PLACA_DUPLICADA. Retorna LLEGADA con ese Resultado. No toca PRNG. |
-| pasoLlegada con q==d | LLEGADA/NO_ENCONTRADO, valor null, errores vacíos, mensaje «Dataset de simulación agotado.», snapshot actual; q y patio intactos. No toca PRNG. |
+| pasoLlegada con q<d | Captura candidato q, incrementa q exactamente una vez y delega registrarVehiculo. Se consume también si devuelve COLA_LLENA o PLACA_DUPLICADA. Retorna LLEGADA con ese Resultado y el candidato intentado. No toca PRNG. |
+| pasoLlegada con q==d | LLEGADA/NO_ENCONTRADO, candidato null, valor null, errores vacíos, mensaje «Dataset de simulación agotado.», snapshot actual; q y patio intactos. No toca PRNG. |
 | pasoSalida | SALIDA con resultado de llamarSiguiente; vacía→COLA_VACIA. q y PRNG intactos. |
 | pasoAleatorio | Consume exactamente un Random.nextBoolean(): true→pasoLlegada, false→pasoSalida. No reintenta ni altera elección por lleno/vacío/agotamiento. |
 | reiniciarSemilla(s) | Equivalente a nuevo Random(s) y q=0; no cambia patio, historial ni dataset. Retorna void, no Resultado. |
@@ -378,7 +399,8 @@ Agotamiento no impide llamar pasoSalida manualmente para vaciar lo pendiente.
 ## 8. Complejidad y memoria
 
 c=capacidad; n=vehículos en espera (n≤c); h=atendidos; d=tamaño del dataset;
-L=suma de longitudes de entrada sin validar. Los análisis no tratan c≤20/d=15
+n₀=ocupación inicial de la carga; ℓ=longitud total de cada fila (o máxima para la cota);
+k≤min(d,c−n₀) incorporados. L=suma de longitudes de entrada sin validar. Los análisis no tratan c≤20/d=15
 como constantes para ocultar el algoritmo. Longitudes válidas quedan acotadas.
 
 | Operación | Tiempo previsto y alcance |
@@ -395,13 +417,13 @@ como constantes para ocultar el algoritmo. Longitudes válidas quedan acotadas.
 | Reporte | O(h) con campos acotados; en general O(h+longitud del texto emitido); memoria O(h) más texto |
 | Reiniciar válido | O(c_nueva) por asignar e inicializar cola y snapshot; descartar referencias a cola/historial O(1). Recolección de memoria vieja O(c_anterior+h) eventualmente por JVM, fuera del costo síncrono garantizado |
 | Reiniciar inválido | O(c_actual) por snapshot, sin descartar nada |
-| Carga masiva prevista | Dos fases: recorrer candidatos y buscar duplicados contra cola O(d·n), copiar seleccionados O(d), encolar k≤c O(k), snapshot final O(c). Total O(d·n+d+c); registros válidos únicos del dataset evitan búsqueda entre seleccionados. Memoria O(d+c) |
+| Carga masiva prevista | Validar/normalizar filas O(d·ℓ); seleccionar contra cola inicial sin mutarla O(d·n₀) con placas acotadas; selección O(d), encolar O(k), snapshot O(c). Total O(d·ℓ+d·n₀+d+k+c), simplificable a O(d·ℓ+d·n₀+d+c). Memoria O(d+c). |
 | Llegada simulada | O(c) para dataset válido, más O(1) cursor; agotada O(c) por snapshot |
 | Salida simulada / aleatorio | O(c) amortizado; peor expansión O(h+c); PRNG/elección O(1) |
 | Reiniciar semilla | O(1), sin reconstruir patio/dataset |
 
 La carga masiva prevista no llama registrarVehiculo repetidamente construyendo k
-snapshots. Si M07 opta por esa alternativa, deberá declarar O(d·n+k·c+d+c) y
+snapshots. Si se cambia a buscar e insertar intercaladamente, n aumenta hasta n₀+k y la cota pasa a O(d·ℓ+d·(n₀+k)+k·c+d+c); se deberá
 revisar esta decisión; no ocultar el cambio. Copias defensivas adicionales siguen
 siendo lineales en el tamaño copiado. Validar la coherencia física/lógica de un
 EstadoPatio puede hacerse O(c); comprobar unicidad por doble bucle sería O(n²),
@@ -448,21 +470,69 @@ por todos los campos en O(c); **unicidad de placas es obligación del servicio**
 y sus tests, no un barrido cuadrático adicional del constructor. Esta precisión
 aplica a la regla de EstadoPatio en §3 y será revisada expresamente por E1/E2.
 
-Validaciones ejecutadas y resultados reales se registran en ESTADO_PROYECTO.
-Las seis pruebas existentes caracterizan el original: no prueban este contrato.
-Ejemplos de firmas y DTO son diseños Java 21; no APIs disponibles para E2 todavía.
-No se aprobaron DTO compilables ni tests de sus constructores. Antes del cierre
-de M04: auditoría independiente, decisiones E1/E2, materialización coherente de
-interfaces/DTO con JavaDoc y pruebas de copias/invariantes, CI, aprobación del PR
-y autorización explícita de etiqueta. No iniciar M05/M06 por tener sus briefs.
+Validaciones reales: ESTADO_PROYECTO §15 y trazabilidad M04_HF01. Interfaces/DTO
+materializados no equivalen a servicio/simulador implementado. Auditoría original
+M04-AUD01: APPROVED WITH CONDITIONS; sus100000 operaciones pertenecen a un arnés
+externo, no a pruebas versionadas. Revisión final del hotfix, aprobación escrita
+E1/E2 sobre HEAD final, merge y etiqueta autorizados siguen pendientes.
 
 | Revisión | Estado |
 |---|---|
-| Auditoría independiente Claude Opus | PENDIENTE |
-| Aprobación E1 | PENDIENTE |
-| Aprobación E2 | PENDIENTE |
-| Autorización de cierre/etiqueta por director | PENDIENTE; etiqueta prohibida en esta entrega |
-
+| Auditoría independiente M04-AUD01 | Realizada, APPROVED WITH CONDITIONS |
+| Revisión final M04-HF01 | PENDIENTE |
+| Aprobación E1 y E2 | PENDIENTE ambas |
+| Integración/contrato-v1.0 | No autorizadas en esta entrega |
 No se presupone compatibilidad de cambios futuros: modificar firmas/campos o
 semántica tras aprobación requiere PR revisado por ambos; después de M08 sólo
 cambios aditivos compatibles. Cambios incompatibles requieren versión mayor.
+
+### 3.3 Precisiones HF01: fábricas, eventos y costo de acceso
+
+Firmas estáticas de Resultado (E=ErrorCampo[], S=EstadoPatio sólo en esta explicación):
+
+```java
+public static <T> Resultado<T> ok(T valor, String mensaje, EstadoPatio estado);
+public static Resultado<Void> okSinValor(String mensaje, EstadoPatio estado);
+public static <T> Resultado<T> rechazo(CodigoResultado codigo, String mensaje, EstadoPatio estado);
+public static <T> Resultado<T> datosInvalidos(ErrorCampo[] errores, String mensaje, EstadoPatio estado);
+```
+
+ok exige valor no null; okSinValor construye OK/null; rechazo rechaza OK y construye
+fallo/null/errores vacíos (DATOS_INVALIDOS permitido sin errores para solicitud null).
+datosInvalidos fija código DATOS_INVALIDOS y copia errores, admitiendo arreglo vacío.
+Constructor público sólo comprueba invariantes genéricas: referencias obligatorias,
+mensaje no blank, exito iff OK, fallo implica valor null, errores sin nulls/duplicados
+ordenados por ordinal, sólo DATOS_INVALIDOS permite errores. Constructor OK/null
+es legal incluso para T distinto de Void; no puede inferir T ni operación. M06
+usa fábricas y prueba correspondencia valor/estado por operación.
+
+| TipoEvento | candidato | Códigos permitidos | Reglas verificables del DTO |
+|---|---|---|---|
+| LLEGADA | no null | OK, COLA_LLENA, PLACA_DUPLICADA, DATOS_INVALIDOS | OK exige Vehiculo no null; no valida campos crudos ni equivalencia candidato/valor |
+| LLEGADA | null | NO_ENCONTRADO únicamente | Agotamiento; Resultado fallido ya obliga valor null |
+| SALIDA | null | OK, COLA_VACIA | OK exige Vehiculo no null |
+| SALIDA | no null | Ninguno | IllegalArgumentException |
+
+Tipo/resultado no null. No se admite NO_ENCONTRADO con candidato. M07 verifica
+que el dataset válido no genere DATOS_INVALIDOS, que el candidato sea exactamente
+la fila intentada y que el cursor/PRNG avancen según contrato. La política de
+consumir rechazos representa llegadas logísticas rechazadas, no pérdida accidental.
+Con c=8, cargar previamente8 filas provoca PLACA_DUPLICADA en los primeros8 intentos
+de llegada, con candidato visible; cursor avanza. Prueba integral obligatoria M07
+y advertencia de UI, sin cambiar precedencia ni inventar reintentos.
+
+Cada acceso copia: errores() O(e), celdas() O(c), ordenFifo() O(n), registros() O(h).
+Obtener una sola copia antes de iterar; llamar al accesor en cada iteración produce
+costo cuadrático. Ejemplo (consumo de DTO disponible, no aplicación gráfica):
+
+```java
+CeldaArreglo[] celdas = estado.celdas();
+for (CeldaArreglo celda : celdas) { /* presentar celda */ }
+Vehiculo[] fifo = estado.ordenFifo();
+RegistroAtencion[] registros = reporte.registros();
+```
+
+AUD-15: en M10 incluir leyenda «FRENTE indica próxima atención; con cola vacía
+apunta a una celda libre». AUD-16: M06 adapta consola por SolicitudRegistro y prueba
+Locale turco; no modificar Vehiculo.toUpperCase en HF01. AUD-13: historial manual
+auxiliar justificado por RF-06; aprobación académica sigue pendiente, sin lista enlazada.

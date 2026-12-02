@@ -45,7 +45,7 @@ Estado ejecutable M03; cobertura contractual candidata M04 (2026-12-02). Las ref
 
 | ID | Requisito | Evidencia actual | Estado actual | Milestone |
 |---|---|---|---|---|
-| DAT-01 | ≥ 12 registros ficticios, códigos únicos, estados diversos, casos límite | 2 registros | NO CUMPLE | M07 |
+| DAT-01 | ≥ 12 registros ficticios, códigos únicos, estados diversos, casos límite | 15 filas diseñadas; dataset todavía no implementado | NO CUMPLE | M06 dataset; M07 integración |
 | DAT-02 | Sin datos personales reales | registros ficticios | CUMPLE | M07 |
 | CP-01 | Capacidad 3: A, B, C; cuarto rechazado | JUnit M03 PASS | CUMPLE | M03, M05 |
 | CP-02 | Sale A; entra D en espacio reutilizado | JUnit M03 PASS | CUMPLE | M03, M05 |
@@ -94,3 +94,6 @@ el estado funcional de las tablas anteriores por esta propuesta. Dataset propues
 15 registros válidos/únicos supera12; no se implementó ni demuestra por sí solo
 estados diversos o cobertura de casos límite. Java21 y cero dependencia JavaFX en
 core preservados. Pruebas DTO/servicio contractual: NOT RUN, aún no materializados.
+
+DT-40 resuelta en HF01: dataset productivo15 y DatosDemostracionTest en M06; M07 consume esa única definición. AUD-15: checklist M10 exige leyenda FRENTE libre en vacío. AUD-07: M07 prueba carga previa8 seguida de8 llegadas duplicadas con candidato visible.
+

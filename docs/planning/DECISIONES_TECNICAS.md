@@ -20,8 +20,8 @@ Estados: **Aprobada** (por el director en M00-C), **Propuesta** (requiere aproba
 | DT-14 | El ZIP original se conserva fuera del repositorio, sin modificaciones | Aprobada | M00-C §5 |
 | DT-15 | Sin licencia hasta autorización explícita | Aprobada | M00-C §5 |
 | DT-16 | Visibilidad del repositorio (público) no se modifica; riesgo registrado | Aprobada | M00-C §5 |
-| DT-17 | Importación del original en M01 sin normalizar finales de línea (`core.autocrlf=false` sólo para ese `git add`); normalización a LF en un commit separado en M02 | Propuesta (M01/M02) | M00-C |
-| DT-18 | Ubicación de la importación: `CentroDistribucionColaCircular/` en la raíz, replicando la estructura del ZIP; reubicación con `git mv` en M03 | Propuesta (M01) | M00-C |
+| DT-17 | Importación del original en M01 sin normalizar finales de línea (`core.autocrlf=false` sólo para ese `git add`); normalización a LF en un commit separado en M02 | Ejecutada y verificada M01/M02 | M00-C |
+| DT-18 | Ubicación de la importación: `CentroDistribucionColaCircular/` en la raíz, replicando la estructura del ZIP; reubicación con `git mv` en M03 | Ejecutada y verificada M01/M03 | M00-C |
 | DT-19 | Precedencia de validación en registro: `DATOS_INVALIDOS` → `PLACA_DUPLICADA` → `COLA_LLENA` (cambia el orden original, que evaluaba primero la cola llena) | Propuesta (M04) | M00-C §3.7 |
 | DT-20 | El historial de atendidos es un arreglo manual auxiliar, independiente de la cola principal | Propuesta (M04); ambigüedad académica registrada (R-12) | M00-C §3.9 |
 | DT-21 | Las validaciones de formato se implementan en la capa de servicio; `Vehiculo` se conserva inmutable y sin reescritura | Propuesta (M04) | M00-C §3.5 |
@@ -30,7 +30,7 @@ Estados: **Aprobada** (por el director en M00-C), **Propuesta** (requiere aproba
 | DT-24 | La confirmación de reinicio es responsabilidad de JavaFX; el servicio garantiza que un reinicio inválido no altera el estado | Propuesta (M04) | M00-C §3.10 |
 | DT-25 | El simulador es determinista y avanza por pasos; el temporizador (`Timeline`) pertenece a la interfaz | Propuesta (M04) | M00-A §17.2 |
 | DT-26 | El servicio no es thread-safe; un solo hilo llamador, el de aplicación cuando se usa JavaFX | Propuesta (M04) | M00-A §17.2 |
-| DT-27 | Convención de commits: `tipo(mXX): descripción` en español | Propuesta (M02) | ESTRATEGIA_GIT |
+| DT-27 | Convención de commits: `tipo(mXX): descripción` en español | Aplicada en M02 y posteriores | ESTRATEGIA_GIT |
 | DT-28 | Merge del PR de M01 con *merge commit* (nunca squash ni rebase) para preservar `original-import` en `main` | Aprobada | M00-C §6 |
 | DT-29 | Capacidad de servicio 1..20; inicial recomendada 8 | Propuesta (M04) | M00-C |
 | DT-30 | Reingreso permitido tras atención; duplicados sólo en espera | Propuesta (M04) | M00-A |
@@ -53,20 +53,26 @@ Estados: **Aprobada** (por el director en M00-C), **Propuesta** (requiere aproba
 
 Fuente vigente para revisión: [docs/CONTRATO_INTEGRACION.md](../CONTRATO_INTEGRACION.md).
 El preliminar se conserva como antecedente. Ninguna propuesta cambia automáticamente
-su estado a Aprobada por aparecer aquí. Auditoría Claude Opus, E1 y E2 pendientes.
+su estado a Aprobada por aparecer aquí. Auditoría M04-AUD01 realizada: APPROVED WITH CONDITIONS; E1/E2 y revisión final pendientes.
 DT-19..26, DT-29 y DT-30 quedan concretadas como propuestas en ese candidato.
 
 | ID | Propuesta | Estado |
 |---|---|---|
 | DT-35 | Dataset15 fijo válido; carga desde0, omite duplicados actuales, llena al inicio→COLA_LLENA, cero por duplicados→PLACA_DUPLICADA, k>0→OK/k | Propuesta E1/E2 |
 | DT-36 | Cursor consume todo candidato intentado; semilla reinicia PRNG/cursor; reset patio no toca simulador; nextBoolean true=llegada | Propuesta E1/E2 |
-| DT-37 | DTO con copias entrada/salida; Vehiculo exacto sin subclases; igualdad por todos los campos; unicidad garantizada por servicio | Propuesta E1/E2 |
+| DT-37 | DTO con copias entrada/salida; Vehiculo final autorizado en HF01; igualdad por todos los campos; unicidad garantizada por servicio | Propuesta E1/E2 |
 | DT-38 | Formatos ASCII placa/muelle, Locale.ROOT; HH:mm estricto; límites texto2..40 UTF-16 y rechazo de controles/sustitutos aislados | Propuesta E1/E2 |
 | DT-39 | Adaptar Gestor existente a interfaz sin fábricas; retirar getter público de motor y sobrecarga legada de registro en M06 | Propuesta E1/E2 |
-| DT-40 | Secuencia carga/dataset entre M06/M07: elegir preparación de algoritmo y conexión M07, o autorizar dataset fijo M06 | Pendiente director; resolver antes de cerrar M04 |
-| DT-41 | Entrega actual M04 documental: candidato para auditoría; interfaces/DTO compilables y pruebas quedan como criterios pendientes dentro de M04, sin etiqueta | Alcance de esta entrega; no cierre de milestone |
+| DT-40 | Dataset y carga completos en M06; simulador/consola/integrales en M07 | Resuelta y autorizada técnicamente por director en M04-HF01; aprobación integral E1/E2 pendiente |
+| DT-41 | Entrega M04-HF01: materialización y pruebas contractuales autorizadas; sin servicio, simulador ni etiqueta | Alcance de esta entrega; no cierre de milestone |
 
 Los requisitos docentes no fijan capacidad20, formatos, semilla ni15 datos exactos:
 son decisiones propuestas sobre el mínimo académico12. Los mensajes son españoles;
 confirmación UI, snapshots no null, contrato sin JavaFX. Complejidad del servicio
 incluye O(c) por estado y O(L) por entrada cruda, corrigiendo el preliminar.
+
+HF01: final de Vehiculo autorizado en commit aislado; constructor genérico de
+Resultado sólo valida invariantes genéricas y fábricas tipadas guían su uso.
+EventoSimulacion incluye candidato. Se adopta rechazo crudo de controles ISO,
+FORMAT y sustitutos aislados antes de blank/trim; blancos Unicode según contrato.
+Estas correcciones técnicas no simulan firmas de aprobación de E1/E2 ni del docente.

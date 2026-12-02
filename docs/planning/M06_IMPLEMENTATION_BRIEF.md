@@ -11,7 +11,7 @@ No implementar este brief durante M04.
 - Retirar sobrecarga pública registrarVehiculo(Vehiculo) para evitar ambigüedad
   de null; adaptar consola a SolicitudRegistro y resultados. Retirar acceso público
   al motor desde la API; UI sólo consume la interfaz. Preservar autoría/comentarios.
-- Mantener Vehiculo original byte-idéntico respecto a M03. Validar y normalizar
+- Mantener Vehiculo original sin cambios adicionales respecto al final autorizado en M04-HF01. Validar y normalizar
   antes de construirlo, Locale.ROOT y ASCII de placa/muelle; reglas §4.1 completas.
 - Implementar un validador interno por campos, sin dependencia JavaFX. Solicitud
   null retorna DATOS_INVALIDOS/errores vacíos. Recoger errores de todos los campos,
@@ -19,7 +19,7 @@ No implementar este brief durante M04.
 - Registro atómico: ninguna condición de negocio no OK modifica patio/historial.
   Permitir reingreso después de atención. No confundir igualdad por placa con
   equivalencia completa de datos.
-- Atender retira frente y registra orden base1 e índice liberado. Historial manual
+- Atender retira frente y registra orden base1 e índice liberado. Historial RegistroAtencion[] manual
   independiente, capacidad inicial16, duplicación al crecer; sin colecciones
   prohibidas. Aceptación académica R-12 sigue siendo condición humana pendiente.
 - Consultar y buscar no mutan. Búsqueda sólo espera; error de formato PLACA,
@@ -29,24 +29,14 @@ No implementar este brief durante M04.
 - Estado completo O(c), copias defensivas y sin historial completo en snapshot.
   Reporte O(h), formato exacto §4 y comparación de todos los campos.
 
-## Dependencia de carga masiva con M07
+## DT-40 resuelta por autorización M04-HF01
 
-El roadmap sitúa DatosDemostracion y su dataset productivo en M07, pero el contrato
-incluye cargarDatosDemostracion en la interfaz del servicio. Esto no autoriza un
-stub ni devolver 0/null para simular éxito en M06. Se propone preparar y probar
-el algoritmo de selección/carga en M06 con fixtures de prueba y completar la
-conexión al dataset fijo en M07. **Esta división de entrega requiere aprobación
-expresa al cerrar M04**, porque el criterio general M06 pide todas las operaciones.
-Alternativa que debe decidir el director: autorizar únicamente la materialización
-del dataset fijo en M06, dejando simulación y pruebas integrales en M07.
-No adelantar esa decisión ni declarar M06 completo mientras quede sin resolver.
-
-En cualquiera de las secuencias aprobadas, el comportamiento final es único:
-dataset de 15 filas §6, recorrido desde0 en cada llamada, omitir duplicados actuales,
-llenar libres; llena inicialmente→COLA_LLENA; cero candidatos por duplicados→
-PLACA_DUPLICADA; k>0→OK/Integer k. Preparar selección antes de encolar, snapshot
-único al terminar. Costo O(d·n+d+c), sin modificar cursor/semilla del simulador.
-
+M06 implementa las ocho operaciones completas, validaciones, historial, reporte,
+carga y el dataset productivo único de quince filas: DatosDemostracion y
+DatosDemostracionTest. M07 sólo lo consume para simulador/consola/pruebas integrales.
+No datasets duplicados, fixtures sustitutivos ni stubs. No se implementan en HF01.
+Carga: seleccionar contra ocupación inicial n₀ sin mutar; después insertar k.
+Costo O(d·ℓ+d·n₀+d+k+c), con k≤min(d,c−n₀). Validar dataset con el validador real.
 ## Pruebas obligatorias futuras
 
 | Grupo | Casos exigidos |
@@ -58,9 +48,9 @@ PLACA_DUPLICADA; k>0→OK/Integer k. Preparar selección antes de encolar, snaps
 | Atomicidad | Capturar estado y reporte antes/después de cada no OK; comparar campos completos de Vehiculo, índices/banderas/arreglos/historial/texto |
 | Duplicados/reingreso | Rechazar en espera; aceptar tras atención, historial conserva ambas atenciones |
 | Reset | 0/21 inválidos conservan todo; 1/20 válidos, misma capacidad también vacía historial |
-| Copias | Mutar arreglos de entrada/salida no altera DTO ni servicio; rechazar subclases mutables de Vehiculo según contrato |
+| Copias | Mutar arreglos de entrada/salida no altera DTO ni servicio; Vehiculo final; snapshots por campos completos |
 | Historial | >16 atenciones con ciclos para provocar crecimiento; orden y campos preservados |
-| Carga | Fixtures: llena, parcialmente llena, todos duplicados con espacio, carga repetida, reingreso, número incorporado y ausencia de cambios al fallar |
+| Carga | Dataset productivo: llena, parcialmente llena, todos duplicados con espacio, carga repetida, reingreso, número incorporado y ausencia de cambios al fallar |
 | Snapshot | Resultado.estado coincide por contenido con obtenerEstado; no usar equals de records/arrays como oráculo |
 
 Pruebas de DTO del cierre M04 deben existir antes de comenzar M06. Añadir
@@ -74,5 +64,20 @@ Core independiente y reactor con wrapper clean verify; dependency:tree sin JavaF
 en core; CI Windows/Linux; demo adaptada; clon limpio cuando sea posible; privacidad
 y original-import intacta. Separar commits de validación, servicio, pruebas y docs.
 Actualizar matriz/estado/riesgos, publicar sólo la rama autorizada y abrir PR.
-No fusionar sin autorización. No implementar simulador/Timeline/dataset productivo
-sin resolver la decisión anterior; no GUI, releases ni inicio de M07 automático.
+No fusionar sin autorización. No implementar simulador/Timeline; no GUI, releases ni inicio de M07 automático.
+
+## Aceptación adicional de auditoría
+
+- AUD-01/02/17: aplicar literalmente precedencia cruda del contrato §4.1 a cinco
+  campos. Casos null/vacío/espacios ASCII, em-space, NBSP, tab, C0/C1/DEL, FORMAT
+  U+202E y sustitutos aislados. Controles tienen prioridad sobre blank/longitud/formato.
+- AUD-11: retirar o hacer privada toda API pública heredada fuera del contrato:
+  registrarVehiculo(Vehiculo), getColaEspera, llamarSiguienteVehiculo,
+  verProximoVehiculo, reiniciarSimulacion, generarReporteAtendidos,
+  getTotalAtendidos y ResultadoOperacion. Adaptar ambas consolas. Prueba de reflexión
+  de métodos públicos propios (excluir Object): sólo las ocho operaciones contractuales.
+- Historial RegistroAtencion[], guardando índice liberado y orden antes de avanzar.
+- AUD-16: consola usa SolicitudRegistro y normalización Locale.ROOT en servicio;
+  probar en locale turco con restauración de locale tras test.
+- AUD-13: conservar arreglo auxiliar manual; consultar docente, sin asumir aprobación.
+- Añadir DatosDemostracionTest y pruebas reales de carga; fixtures inválidos separados.
