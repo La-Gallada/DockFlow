@@ -1,15 +1,15 @@
 # Matriz de trazabilidad
 
 Estados: **CUMPLE** · **CUMPLE PARCIALMENTE** · **NO CUMPLE** · **NO VERIFICADO**.
-"Estado actual" refleja la auditoría M00 sobre el código original (2026-12-02). Se actualiza al cierre de cada milestone.
+Estado actualizado a M03 (2026-12-02). Las referencias de línea heredadas de M00 describen el original; la ubicación actual está en docs/ARCHITECTURE.md. El contrato sigue preliminar hasta M04.
 
 ## 1. Requisitos funcionales
 
 | ID | Requisito oficial | Evidencia actual | Estado actual | Brecha | Milestone | Contrato | Prueba prevista |
 |---|---|---|---|---|---|---|---|
 | RF-01 | Registrar placa ficticia, transportista, mercancía, hora de llegada y muelle | `Vehiculo.java:18-25` | CUMPLE PARCIALMENTE | sin validación de formato; sin formulario gráfico | M06, M09 | `registrarVehiculo`, `ErrorCampo` | `ValidadorVehiculoTest`, checklist M09 |
-| RF-02 | Encolar en arreglo circular de capacidad N; rechazar si está lleno | `ColaCircularVehiculos.java:56-67`; CP-01 PASS (arnés) | CUMPLE | sin pruebas en repositorio | M03, M05 | `COLA_LLENA` | `ColaCircularVehiculosTest` |
-| RF-03 | Llamar siguiente y liberar espacio; FIFO | `:73-82`; CP-03 PASS (arnés) | CUMPLE | sin pruebas en repositorio | M03, M05 | `llamarSiguiente` | `ColaCircularVehiculosTest` |
+| RF-02 | Encolar en arreglo circular de capacidad N; rechazar si está lleno | `ColaCircularVehiculos.java:56-67`; CP-01 PASS (JUnit M03) | CUMPLE | casos límite pendientes de M05 | M03, M05 | `COLA_LLENA` | `ColaCircularVehiculosTest` |
+| RF-03 | Llamar siguiente y liberar espacio; FIFO | `:73-82`; CP-03 PASS (JUnit M03) | CUMPLE | casos límite pendientes de M05 | M03, M05 | `llamarSiguiente` | `ColaCircularVehiculosTest` |
 | RF-04 | Mostrar visualmente frente, fin, ocupación y libres | consola `CentroDistribucionColaCircular.java:103` | NO CUMPLE | no hay interfaz | M10 | `EstadoPatio`, `CeldaArreglo` | checklist M10 |
 | RF-05 | Simular llegadas y salidas (reutilización circular) | opción 6 de consola, fija | CUMPLE PARCIALMENTE | no interactiva ni visual | M07, M11 | `SimuladorPatio` | `SimuladorPatioTest`, checklist M11 |
 | RF-06 | Reiniciar con confirmación; reporte de atendidos | `:117`; `GestorPatioLogistico.java:64` | CUMPLE PARCIALMENTE | sin confirmación | M06, M11 | `reiniciar`, `generarReporte` | `PatioLogisticoServiceTest`, checklist M11 |
@@ -47,10 +47,10 @@ Estados: **CUMPLE** · **CUMPLE PARCIALMENTE** · **NO CUMPLE** · **NO VERIFICA
 |---|---|---|---|---|
 | DAT-01 | ≥ 12 registros ficticios, códigos únicos, estados diversos, casos límite | 2 registros | NO CUMPLE | M07 |
 | DAT-02 | Sin datos personales reales | registros ficticios | CUMPLE | M07 |
-| CP-01 | Capacidad 3: A, B, C; cuarto rechazado | arnés PASS | CUMPLE PARCIALMENTE (sin prueba en repo) | M03, M05 |
-| CP-02 | Sale A; entra D en espacio reutilizado | arnés PASS | CUMPLE PARCIALMENTE (sin prueba en repo) | M03, M05 |
-| CP-03 | Salen B, C, D en orden | arnés PASS | CUMPLE PARCIALMENTE (sin prueba en repo) | M03, M05 |
-| CP-04 | Vaciar y volver a llenar sin desbordamiento | motor PASS; demo original incompleta | CUMPLE PARCIALMENTE | M03, M05 |
+| CP-01 | Capacidad 3: A, B, C; cuarto rechazado | JUnit M03 PASS | CUMPLE | M03, M05 |
+| CP-02 | Sale A; entra D en espacio reutilizado | JUnit M03 PASS | CUMPLE | M03, M05 |
+| CP-03 | Salen B, C, D en orden | JUnit M03 PASS | CUMPLE | M03, M05 |
+| CP-04 | Vaciar y volver a llenar sin desbordamiento | JUnit M03 PASS; demo original incompleta preservada | CUMPLE (motor) | M03, M05 |
 | CP-X1 | Estructura vacía | arnés PASS | CUMPLE PARCIALMENTE | M05 |
 | CP-X2 | Elemento inexistente | arnés PASS | CUMPLE PARCIALMENTE | M05, M06 |
 | CP-X3 | Claves duplicadas | arnés PASS | CUMPLE PARCIALMENTE | M06 |
@@ -60,11 +60,17 @@ Estados: **CUMPLE** · **CUMPLE PARCIALMENTE** · **NO CUMPLE** · **NO VERIFICA
 
 | ID | Requisito | Estado actual | Milestone |
 |---|---|---|---|
-| ENT-01 | Proyecto Java ejecutable organizado por modelo, estructura, servicio e interfaz | NO CUMPLE | M03, M09 |
+| ENT-01 | Proyecto Java ejecutable organizado por modelo, estructura, servicio e interfaz | CUMPLE PARCIALMENTE (core organizado; UI sólo infraestructura) | M03, M09 |
 | ENT-02 | Documento técnico 3–5 páginas | NO CUMPLE | M13 |
 | ENT-03 | Capturas, evidencias y matriz esperado/obtenido | NO CUMPLE | M13 |
 | ENT-04 | Video o demostración en vivo con reflexión | NO VERIFICADO | M15 |
 | DEM-01 | Demostración de 5–8 minutos centrada en la estructura | NO VERIFICADO | M15 |
 | PRO-01 | No afirmar control de equipos, accesos o seguridad real | CUMPLE (sin afirmaciones) | M09 (aviso visible) |
-| TEC-01 | Java 17+ | NO CUMPLE (pom release 25) | M03 |
+| TEC-01 | Java 17+ | CUMPLE (release 21 y Wrapper verificados) | M02, M03 |
 | TEC-02 | JavaFX o Swing; interfaz obligatoria | NO CUMPLE | M09 |
+
+## 6. Evidencia M03
+
+Seis pruebas JUnit en dockflow-core: instanciación, encolar/desencolar y CP-01..04.
+PASS antes y después de migrar; 0 fallos/errores/omitidas. Reactor y núcleo independiente
+aprobados desde clon limpio. Core sin JavaFX; UI no implementada. Ver docs/BUILD.md.

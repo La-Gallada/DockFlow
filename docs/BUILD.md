@@ -1,30 +1,119 @@
-# Compilación reproducible — M02
+# Compilación reproducible — M03
 
-Validación realizada el 2026-12-02. No constituye una release ni evidencia de una
-suite JUnit: actualmente no existe src/test y Surefire informa `No tests to run`.
+Validación local: 2026-12-02. M02 está integrado mediante PR #2, merge
+`9c3468a8bbbba0fcf573fc28cde751bb3f53eac3`. La versión M02 de este documento
+permanece en ese commit. M03 conserva el wrapper y la política de finales de línea.
 
-## Entorno y versiones fijadas
+## Versiones
 
-| Componente | Versión |
+| Componente | Versión exacta |
 |---|---|
-| Java / Javac | Oracle JDK 21.0.12.1, runtime 21.0.12.1+1-LTS-4 |
-| Maven | 3.10.2 |
-| Maven Wrapper Plugin / scripts | 3.3.4, only-script |
-| maven-clean-plugin | 3.4.1 |
-| maven-resources-plugin | 3.3.1 |
-| maven-compiler-plugin | 3.14.1, release 21 |
-| maven-surefire-plugin | 3.5.4 |
-| maven-jar-plugin | 3.4.2 |
+| Java / Javac local | Oracle 21.0.12.1 (21.0.12.1+1-LTS-4) |
+| Java CI | Temurin 21 (parche resuelto por setup-java) |
+| Maven / Wrapper only-script | 3.10.2 / 3.3.4 |
+| JUnit Jupiter / Platform | 5.13.4 / 1.13.4 |
+| JavaFX controls, graphics, base | 21.0.13 |
+| javafx-maven-plugin | 0.0.8 |
+| clean / resources / compiler | 3.4.1 / 3.3.1 / 3.14.1 |
+| surefire / jar | 3.5.4 / 3.4.2 |
+| enforcer / dependency / install | 3.6.2 / 3.8.1 / 3.1.4 |
 
-Se seleccionó Maven 3.10.2 porque Apache lo publica como versión estable
-recomendada, compatible con JDK 21. Se generaron los scripts mediante el plugin
-oficial 3.3.4 usando una distribución temporal verificada. No se instaló Maven
-globalmente ni se modificaron PATH, JAVA_HOME o la configuración Git.
+JUnit 5.13.4 corresponde a la línea JUnit 5 requerida y es compatible con Java 21.
+JavaFX 21.0.13 pertenece a la línea 21 requerida; su existencia y artefactos se
+contrastaron con Maven Central. Las versiones están centralizadas en el padre.
+JUnit sólo se declara en core con scope test; JavaFX únicamente en UI. El padre
+mantiene release 21, UTF-8 y outputTimestamp `2026-12-02T00:00:00Z`.
 
-El pom mantiene groupId, artifactId, versión y paquetes originales. La orden de
-M02 autorizó expresamente adelantar el ajuste del pom a Java 21; no adelanta la
-arquitectura multimódulo ni las pruebas de M03. Se fijaron los cinco plugins que
-intervienen en clean verify, UTF-8 y outputTimestamp `2026-12-02T00:00:00Z`.
+## Comandos desde la raíz
+
+```powershell
+java -version
+javac -version
+.\mvnw.cmd -v
+.\mvnw.cmd -B -ntp clean verify
+.\mvnw.cmd -B -ntp -pl dockflow-core clean verify
+.\mvnw.cmd -B -ntp -pl dockflow-core -am install
+.\mvnw.cmd -B -ntp -pl dockflow-ui compile
+.\mvnw.cmd -B -ntp -pl dockflow-core dependency:tree
+.\mvnw.cmd -B -ntp -pl dockflow-ui dependency:tree
+'6','0' | java '-Dstdout.encoding=UTF-8' '-Dstderr.encoding=UTF-8' -cp dockflow-core/target/classes cr.ulatina.dockflow.consola.CentroDistribucionColaCircular
+java '-Dstdout.encoding=UTF-8' '-Dstderr.encoding=UTF-8' -cp dockflow-core/target/classes cr.ulatina.dockflow.consola.PruebaConsola
+```
+
+En Unix: `./mvnw -B -ntp clean verify` y
+`./mvnw -B -ntp -pl dockflow-core clean verify`. `verify` incluye las pruebas;
+para sólo ejecutarlas: `./mvnw -B -ntp -pl dockflow-core test`.
+
+Instalar core y el padre antes de compilar UI aisladamente permite resolver su
+SNAPSHOT. El reactor completo resuelve la dependencia sin una instalación previa.
+La secuencia futura de `javafx:run` está en el README; no debe ejecutarse con `-am`.
+No existe aún la clase gráfica configurada y no se afirma que el arranque funcione.
+
+## Resultados locales
+
+| Validación | Resultado | Evidencia |
+|---|---|---|
+| Versiones Java/Javac/Wrapper | PASS | Versiones de la tabla |
+| Reactor Windows | PASS | Padre, core y UI: BUILD SUCCESS |
+| Núcleo independiente | PASS | clean verify sin construir UI; Enforcer aprobado |
+| Instalación core + compilación UI | PASS | Resolución intermodular; UI: No sources to compile |
+| Reactor con script Unix en Git Bash | PASS | BUILD SUCCESS, seis pruebas |
+| Pruebas JUnit migradas | PASS | 6 ejecutadas, 0 fallos, 0 errores, 0 omitidas |
+| Mismas pruebas contra fuentes de M02 | PASS | 6/6 mediante Console Launcher temporal |
+| Menú original (6, 0) | PASS | Salida idéntica antes/después: 1809 caracteres |
+| PruebaConsola | PASS | Salida idéntica antes/después: 1574 caracteres |
+| Clon limpio, cachés nuevas | PASS | Primero core, después reactor; 6/6 en ambos |
+| JavaFX en core | PASS | Sin imports; árbol sólo JUnit test; Enforcer transitivo |
+| Dependencias UI | PASS | core + controls → graphics → base, versión 21.0.13 |
+| Colecciones prohibidas como motor | PASS | Arreglo manual preservado; inspección y CI |
+| Duplicados y artefactos | PASS | Cinco clases originales únicas; target y bytecode excluidos |
+| Comparación de fuentes | PASS | Iguales salvo package e imports propios; comentarios intactos |
+| Seguimiento Git de cinco fuentes | PASS | git log --follow alcanza original-import |
+| Integridad histórica | PASS | Objeto/destino, seis blobs y SHA-256 originales idénticos |
+| Ejecución gráfica / javafx:run | NOT RUN | No existe aplicación gráfica; alcance autorizado |
+| CI Windows/Linux | NOT RUN | Pendiente de publicar PR; resultado actualizado en ESTADO_PROYECTO |
+
+Se creó un clon con `git clone --no-local --single-branch --no-tags`, en el commit
+`fdc014e73d0eb420b34d52296930b9b8460463d3`, sin compartir objetos. MAVEN_USER_HOME
+y `-Dmaven.repo.local` apuntaron a directorios temporales nuevos, sólo para esa
+validación. Los cambios posteriores previstos son documentales.
+
+La comparación anterior a la migración se ejecutó fuera del repositorio, con
+las fuentes de main de M02 y las mismas seis pruebas, adaptando únicamente su
+package/imports. Console Launcher 1.13.4 se verificó contra SHA-256 oficial:
+`3fdfc37e29744a9a67dd5365e81467e26fbde0b7aa204e6f8bbe79eeaa7ae892`.
+No se versionó el launcher ni la copia de fuentes. Pruebas: instanciación vacía,
+encolar/consultar/desencolar, rechazo de cola llena (CP-01), reutilización (CP-02),
+FIFO tras reutilización (CP-03), vaciar y llenar de nuevo (CP-04).
+
+Las demostraciones originales imprimen resultados; no son pruebas automatizadas.
+Su CP-04 sigue reinsertando dos vehículos de capacidad tres. La prueba JUnit
+independiente verifica dos ciclos completos sin modificar esa demostración.
+
+## CI y preservación
+
+GitHub Actions ejecuta core y luego reactor con JDK 21 en Windows y Linux para
+PR hacia main y push a main. Permisos: contents: read; sin secretos ni credenciales
+persistidas. checkout 7.0.1 y setup-java 6.3.0 están fijados por SHA completo.
+No se configura CODEOWNERS ni protección de ramas. La CI comprueba ausencia de
+referencias JavaFX y colecciones prohibidas en el motor; Enforcer verifica también
+las dependencias transitivas de core.
+
+La política M02 sigue intacta: LF para fuentes y scripts Unix, checkout CRLF para
+cmd/bat, mvnw ejecutable 100755. La etiqueta `original-import` mantiene objeto
+`785c6f46b2bd1ddbb80c594a01852176dbb21391` y destino
+`5e16c0a41a6338c36adf69f81f44aecc4e9ac2c4`. Se verificaron blobs crudos con
+`git cat-file`, sin filtros. Las seis referencias completas están en
+[M01_IMPLEMENTATION_BRIEF](planning/M01_IMPLEMENTATION_BRIEF.md).
+ZIP original SHA-256: `8bfd2a7b5b631109413d176823e5bac08d46ddf50bebf9ddc5ca805c459a7971`.
+
+## Límites
+
+Continúan los defectos de M00: EOF de consola, validaciones incompletas e historial
+auxiliar pendiente de decisión. No hay GUI ni pruebas exhaustivas del servicio.
+Se necesita red la primera vez y un JDK 21 instalado. No se fija el parche del
+JDK de CI: no se afirma equivalencia binaria entre todos los SO o parches Java.
+No se cambió configuración global ni se instaló Maven globalmente.
 
 ## Integridad de herramientas
 
@@ -50,79 +139,10 @@ La comprobación del wrapper ocurre al descargar; una distribución ya extraída
 caché se reutiliza. La caché local debe ser de confianza. Se comprobaron checksums
 publicados sobre HTTPS, no firmas OpenPGP. No se versionaron distribuciones ni cachés.
 
-## Comandos y resultados
-
-Desde la raíz, en PowerShell:
-
-```powershell
-java -version
-javac -version
-.\mvnw.cmd -v
-.\mvnw.cmd -B -ntp -f CentroDistribucionColaCircular/pom.xml clean verify
-'6','0' | java '-Dstdout.encoding=UTF-8' '-Dstderr.encoding=UTF-8' -cp CentroDistribucionColaCircular/target/classes alejandro.centrodistribucioncolacircular.CentroDistribucionColaCircular
-java '-Dstdout.encoding=UTF-8' '-Dstderr.encoding=UTF-8' -cp CentroDistribucionColaCircular/target/classes alejandro.centrodistribucioncolacircular.PruebaConsola
-```
-
-En shell POSIX: `./mvnw -v` y
-`./mvnw -B -ntp -f CentroDistribucionColaCircular/pom.xml clean verify`.
-
-| Validación ejecutada | Resultado | Evidencia |
-|---|---|---|
-| Java y Javac | PASS | Ambos 21.0.12.1 |
-| mvnw.cmd -v | PASS | Maven 3.10.2, Java 21 |
-| mvnw -v mediante Git Bash | PASS | Maven 3.10.2, Java 21 |
-| clean verify local | PASS | Cinco fuentes compiladas con release 21; JAR generado; salida 0 |
-| Menú original, entradas 6 y 0 | PASS | CP-01..04 impresos y salida normal |
-| PruebaConsola | PASS (demostración) | Rechazo por lleno, reutilización, FIFO, reporte de cuatro atendidos; salida 0 |
-| Pruebas JUnit | NOT RUN | No existen; No tests to run |
-| Clon independiente y cachés nuevas | PASS | clean verify con repositorio Maven vacío y descarga nueva del wrapper |
-| Reproducibilidad del JAR | PASS | Mismo SHA-256 en workspace y clon independiente |
-| Rechazo de checksum incorrecto | PASS | Windows y Git Bash; no se ejecutó la distribución alterada |
-| Linux/macOS nativos | NOT RUN | Se validó el script POSIX bajo Git Bash en Windows |
-| Exclusión de artefactos | PASS | target/, .class y .jar ignorados; ninguno versionado |
-| Normalización sin cambios lógicos | PASS | Diff Java contra original-import vacío ignorando CR al final de línea |
-| Integridad histórica | PASS | Seis blobs y SHA-256 de la etiqueta coinciden con M01; ZIP intacto |
-
-El clon se creó con `git clone --no-local --single-branch --no-tags` desde el
-commit de build `24bd61d96cdc9e09b230bff842413cb0cf07c673`; usa almacenamiento de
-objetos independiente. MAVEN_USER_HOME y `-Dmaven.repo.local` apuntaron a directorios
-temporales nuevos sólo durante esa validación. Ambos scripts reportaron las
-versiones fijadas también desde el clon. Los cambios posteriores son documentales.
-
-SHA-256 del JAR en ambos builds:
-`a90c8e1478b2fc987dbe591c7bea589a8ca663ccf0f7bdee515263fc67c1cc3c`.
-Esto demuestra reproducción en el mismo SO y JDK, no equivalencia entre todos los
-sistemas operativos o actualizaciones de Java.
-
-La primera captura de consola usó la página de códigos de Windows y mostró
-acentos incorrectos; la ejecución con stdout/stderr UTF-8 documentada arriba
-produjo texto correcto. No se modificó el código Java para ello.
-
-## Finales de línea y preservación
-
-`.gitattributes` aplica LF a texto, Java, XML, Markdown, properties y mvnw;
-CRLF al checkout de scripts cmd/bat. mvnw tiene modo ejecutable 100755 en Git.
-El índice almacena texto normalizado a LF, incluido mvnw.cmd, cuyo checkout es CRLF.
-
-El commit `b2d387985070944285cf16a900f67be504c17a5f` sólo añade esta política y
-normaliza cuatro fuentes. La comparación de archivos preexistentes con
-`git diff --ignore-all-space --ignore-cr-at-eol` está vacía. El resto del contenido
-Java es idéntico al original; el pom de trabajo sí cambia por autorización expresa.
-
-Etiqueta original-import: objeto `785c6f46b2bd1ddbb80c594a01852176dbb21391`,
-destino `5e16c0a41a6338c36adf69f81f44aecc4e9ac2c4`.
-La integridad se comprobó sobre los blobs crudos con git cat-file, sin filtros
-de checkout. El ZIP original conserva SHA-256
-`8bfd2a7b5b631109413d176823e5bac08d46ddf50bebf9ddc5ca805c459a7971`.
-
-Limitaciones originales: CP-04 reinserta sólo dos de tres elementos, consola
-vulnerable a EOF, validaciones incompletas y ausencia de GUI/JUnit. No se corrigieron
-en M02. La primera ejecución requiere red; las versiones de plugins están fijadas,
-pero el JDK 21 debe instalarlo el usuario y no se distribuye con el wrapper.
-
 ## Fuentes oficiales
 
-- [Descargas y requisitos Maven](https://maven.apache.org/download.cgi).
-- [Maven Wrapper y validación de distribución](https://maven.apache.org/tools/wrapper/).
-- [Parámetros del generador 3.3.4](https://maven.apache.org/tools/wrapper/maven-wrapper-plugin/wrapper-mojo.html).
-- [Configuración de builds reproducibles](https://maven.apache.org/guides/mini/guide-reproducible-builds.html).
+- [Maven Wrapper](https://maven.apache.org/tools/wrapper/).
+- [Builds reproducibles](https://maven.apache.org/guides/mini/guide-reproducible-builds.html).
+- [JUnit 5.13.4](https://docs.junit.org/5.13.4/user-guide/).
+- [JavaFX con Maven](https://openjfx.io/openjfx-docs/maven).
+- [JavaFX 21.0.13 en Central](https://repo.maven.apache.org/maven2/org/openjfx/javafx-controls/21.0.13/).

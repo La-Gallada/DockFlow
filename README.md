@@ -8,10 +8,11 @@ accesos ni seguridad real.
 
 ## Estado actual
 
-M01 está integrado: la etiqueta anotada `original-import` conserva la entrega
-original sin modificaciones. M02 prepara el build con Java 21 y Maven Wrapper.
-El prototipo actual es de consola; todavía no existe interfaz gráfica, arquitectura
-multimódulo ni suite JUnit. Las próximas fases están en [ROADMAP v2.0](docs/planning/ROADMAP.md).
+M01 y M02 están integrados. M03 establece la arquitectura Maven multimódulo,
+seis pruebas JUnit de caracterización y CI para Windows/Linux con JDK 21.
+El prototipo es de consola; `dockflow-ui` contiene únicamente infraestructura Maven
+y de recursos, sin aplicación gráfica. `original-import` conserva la entrega
+original intacta. Las próximas fases están en [ROADMAP v2.0](docs/planning/ROADMAP.md).
 
 ## Requisitos
 
@@ -33,34 +34,36 @@ Windows PowerShell:
 java -version
 javac -version
 .\mvnw.cmd -v
-.\mvnw.cmd -B -ntp -f CentroDistribucionColaCircular/pom.xml clean verify
+.\mvnw.cmd -B -ntp clean verify
+.\mvnw.cmd -B -ntp -pl dockflow-core clean verify
 ```
 
 Linux/macOS o shell compatible:
 
 ```sh
 ./mvnw -v
-./mvnw -B -ntp -f CentroDistribucionColaCircular/pom.xml clean verify
+./mvnw -B -ntp clean verify
+./mvnw -B -ntp -pl dockflow-core clean verify
 ```
 
-El pom todavía reside en `CentroDistribucionColaCircular/`; por eso se indica `-f`.
-El JAR de build queda en `CentroDistribucionColaCircular/target/` y no se versiona.
-`BUILD SUCCESS` no significa que existan pruebas automatizadas: actualmente
-Surefire informa `No tests to run`.
+El POM padre reside en la raíz. El segundo comando construye y prueba sólo el
+núcleo, sin construir la interfaz ni resolver JavaFX para él. Los artefactos quedan
+en el `target/` de cada módulo y no se versionan. Surefire ejecuta seis pruebas en
+core; UI informa `No tests to run` porque aún no tiene clases.
 
 ## Ejecución del prototipo
 
 Después de compilar, desde la raíz, en una terminal UTF-8:
 
 ```sh
-java -Dstdout.encoding=UTF-8 -Dstderr.encoding=UTF-8 -cp CentroDistribucionColaCircular/target/classes alejandro.centrodistribucioncolacircular.CentroDistribucionColaCircular
+java -Dstdout.encoding=UTF-8 -Dstderr.encoding=UTF-8 -cp dockflow-core/target/classes cr.ulatina.dockflow.consola.CentroDistribucionColaCircular
 ```
 
 La opción `6` imprime los escenarios de demostración y `0` cierra el programa.
 La segunda clase de demostración se ejecuta así:
 
 ```sh
-java -Dstdout.encoding=UTF-8 -Dstderr.encoding=UTF-8 -cp CentroDistribucionColaCircular/target/classes alejandro.centrodistribucioncolacircular.PruebaConsola
+java -Dstdout.encoding=UTF-8 -Dstderr.encoding=UTF-8 -cp dockflow-core/target/classes cr.ulatina.dockflow.consola.PruebaConsola
 ```
 
 En PowerShell, escribir los argumentos `"-Dstdout.encoding=UTF-8"` y
@@ -72,11 +75,23 @@ Estas demostraciones imprimen resultados; no contienen aserciones JUnit.
 ```text
 .mvn/                         Configuración y versión del wrapper
 mvnw / mvnw.cmd               Scripts oficiales de arranque
-CentroDistribucionColaCircular/
-  pom.xml                     Java 21 y plugins fijados
-  src/main/java/alejandro/centrodistribucioncolacircular/
+pom.xml                      Padre: Java 21, UTF-8, versiones y reproducibilidad
+dockflow-core/
+  pom.xml                    JUnit 5; prohíbe dependencias JavaFX
+  src/main/java/cr/ulatina/dockflow/
+    modelo/Vehiculo.java
+    estructura/ColaCircularVehiculos.java
+    servicio/GestorPatioLogistico.java
+    consola/CentroDistribucionColaCircular.java
+    consola/PruebaConsola.java
+  src/test/java/cr/ulatina/dockflow/estructura/ColaCircularVehiculosTest.java
+dockflow-ui/
+  pom.xml                    Depende de core y JavaFX 21
+  src/main/resources/.gitkeep
+.github/workflows/verify.yml  CI Windows/Linux
 docs/planning/                Planificación y estado del proyecto
 docs/BUILD.md                 Integridad y validación del build
+docs/ARCHITECTURE.md          Dependencias y responsabilidades E1/E2
 CREDITOS.md                   Créditos y confirmaciones pendientes
 ```
 
@@ -84,17 +99,40 @@ CREDITOS.md                   Créditos y confirmaciones pendientes
 
 La implementación original fue proporcionada por un compañero del equipo; la
 identidad nominal y el consentimiento de atribución formal siguen pendientes.
-Se conservan el paquete y groupId originales. Véase [CREDITOS.md](CREDITOS.md).
+Los comentarios y atribuciones originales se conservan; sus paquetes históricos
+siguen en la etiqueta. Véase [CREDITOS.md](CREDITOS.md).
 
 - La consola original puede fallar ante EOF; finalizar con la opción `0`.
 - El escenario CP-04 sólo vuelve a insertar dos vehículos de capacidad tres.
 - Persisten las limitaciones de validación y confirmación registradas en M00.
-- No hay interfaz gráfica, pruebas automatizadas, CI ni paquete de entrega.
-- M03 corresponde a módulos, reorganización y pruebas de caracterización;
-  las funcionalidades posteriores requieren autorización separada.
+- Las seis pruebas caracterizan el motor; no cubren aún todos los casos límite,
+  invariantes ni reglas del servicio.
+- No hay interfaz gráfica ni paquete de entrega. E2 desarrollará la interfaz.
+- M04 definirá el contrato de integración; sigue siendo preliminar. No se inició M04.
 
 La normalización a LF y el ajuste del pom de trabajo no modifican la etiqueta
 histórica. No se ha incorporado una licencia propia al proyecto.
+
+## Infraestructura y futuro arranque gráfico
+
+Secuencia verificada para resolver core y compilar la infraestructura de UI:
+
+```powershell
+.\mvnw.cmd -B -ntp -pl dockflow-core -am install
+.\mvnw.cmd -B -ntp -pl dockflow-ui compile
+```
+
+Cuando E2 implemente `cr.ulatina.dockflow.ui.DockFlowApplication` (o configure
+`javafx.mainClass` con su clase), después del primer comando podrá ejecutar:
+
+```powershell
+.\mvnw.cmd -pl dockflow-ui javafx:run
+```
+
+En Unix se sustituye `.\mvnw.cmd` por `./mvnw`. No usar `-am` en `javafx:run`:
+intentaría arrancar también módulos sin aplicación. El arranque gráfico es
+**NOT RUN** en M03; la clase no existe y la compilación de infraestructura no
+demuestra funcionamiento gráfico. Esta alternativa respeta el alcance autorizado.
 
 Detalles y resultados: [compilación reproducible](docs/BUILD.md) y
 [estado del proyecto](docs/planning/ESTADO_PROYECTO.md).

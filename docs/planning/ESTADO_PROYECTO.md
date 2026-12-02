@@ -1,6 +1,6 @@
 # Estado del proyecto
 
-**Última actualización:** 2026-12-02 — M01 cerrado; M02 publicado en PR #2, READY FOR REVIEW.
+**Última actualización:** 2026-12-02 — M01 y M02 cerrados; M03 validado localmente, pendiente de publicación y CI.
 
 ## 1. Milestone actual
 
@@ -8,18 +8,18 @@
 |---|---|
 | M00 — Auditoría y planificación | Completado; arranque autorizado por la orden de M01 |
 | M01 — Preservación del código original | **Cerrado**, PR #1 integrado mediante merge commit y verificado |
-| M02 — Repositorio y build reproducible | **READY FOR REVIEW**, PR #2 abierto; integración no autorizada todavía |
-| M03–M15 | No iniciados |
+| M02 — Repositorio y build reproducible | **Cerrado**, PR #2 integrado mediante merge commit y verificado |
+| M03 — Arquitectura multimódulo | Validación local PASS; publicación/CI pendientes |
+| M04–M15 | No iniciados |
 
 ## 2. Estado real del repositorio local
 
-- main y origin/main sincronizados en 144672aa2fc0246ad7762ac2a421a6d890b01650.
-- PR #1 merged, con padres de main y de la rama M01 esperados.
-- Rama actual: backend/m02-build-reproducible, creada desde ese main limpio.
-- original-import conserva objeto y destino; la importación es alcanzable desde main.
-- M02: política de finales de línea, Maven Wrapper 3.3.4/Maven 3.10.2, pom Java 21,
-  README, plantilla de PR y documentación de build. Sin módulos nuevos ni JavaFX.
-- Validaciones y publicación de M02: ver §12 y docs/BUILD.md.
+- main y origin/main coinciden en `9c3468a8bbbba0fcf573fc28cde751bb3f53eac3`.
+- PR #2 merged mediante merge commit, sin squash/rebase, con HEAD/base esperados.
+- Rama M03: `backend/m03-arquitectura-multimodulo`, creada desde main limpio.
+- Importación original alcanzable desde main; etiqueta intacta.
+- M03: padre + core + UI (sólo infraestructura), seis pruebas JUnit y workflow CI.
+- Validación y publicación M03: §13. Las secciones M01/M02 conservan evidencia histórica.
 
 ## 3. Estado del código original
 
@@ -48,7 +48,7 @@
 | DT-34 / R-05 | Identidad y consentimiento del autor original para créditos formales | Director + autor original | M01 (se registra como pendiente si no hay respuesta) |
 | — | Nombres de E1 y E2 para créditos | Director | M02 (README) |
 | DT-33 | Usuarios de GitHub de E1 y E2, y quién administra el repositorio (CODEOWNERS, protección de `main`) | Director | M02 |
-| — | Push y PR completados tras sanitización y autorización explícita de la identidad Git; aprobación del PR pendiente | Director | M01 |
+| — | M01 y M02 aprobados e integrados; M03 requiere aprobación posterior | Director | M01 |
 | R-08 | Método para generar el Maven Wrapper sin Maven global (descarga temporal local) | Director | M02 |
 | DT-19, DT-21 | Precedencia de validaciones y formatos de placa/muelle | E1 + E2 | M04 |
 | DT-29 | Capacidad máxima | E1 + E2 | M04 |
@@ -59,7 +59,7 @@
 
 ## 7. Riesgos principales abiertos
 
-R-01 bloqueo de E2 · R-03 retraso del backend · R-04 repositorio público · R-05 autoría sin confirmar · R-06 remoto vacío · R-07 finales de línea · R-08 wrapper sin Maven · R-09 arranque de JavaFX en multimódulo · R-12 historial auxiliar. Detalle en `REGISTRO_RIESGOS.md`.
+R-01 bloqueo de E2 · R-03 retraso del backend · R-04 repositorio público · R-05 autoría sin confirmar · R-09 arranque gráfico pendiente · R-12 historial auxiliar. R-06/R-07/R-08 resueltos. Detalle en `REGISTRO_RIESGOS.md`.
 
 ## 8. Veredicto M00
 
@@ -346,3 +346,51 @@ permanece en el objeto 785c6f46b2bd1ddbb80c594a01852176dbb21391 y apunta a
 
 Veredicto M02: READY FOR REVIEW. La aprobación e integración quedan pendientes.
 No se inició M03. No se eliminó el respaldo privado de M01.
+
+## 13. Cierre de M02 y ejecución M03 — 2026-12-02
+
+### Integración y estado inicial
+
+PR #2 abierto hacia main, rama backend/m02-build-reproducible, HEAD
+`f9679b745b498361884f977dc71761b28df64299`, base
+`144672aa2fc0246ad7762ac2a421a6d890b01650`: PASS. Árbol limpio y criterios M02
+revisados. Merge autorizado: `9c3468a8bbbba0fcf573fc28cde751bb3f53eac3`.
+PR #2 merged, main local igual a origin/main, original alcanzable y tag intacto:
+PASS. **M02 cerrado** tras estas comprobaciones.
+
+### Implementación y commits
+
+| Commit | Responsabilidad |
+|---|---|
+| `296ac46ddda09c15ce10cf26d188098fbe09fd8f` | Seis movimientos puros, similitud 100%; estado intermedio puede no compilar |
+| `70f820ce4bca0a0bd69f7fa03057fa657049e8cc` | Sólo declaraciones package e imports propios |
+| `054ab3d5a1d24e83a5abc3a4e46ab6b52928098d` | Padre y dos módulos; JavaFX/JUnit y versiones centralizadas |
+| `541fc917ce54b3f51483a58f024181a9e6498d0e` | Seis pruebas JUnit de caracterización |
+| `fdc014e73d0eb420b34d52296930b9b8460463d3` | CI JDK 21 Windows/Linux |
+
+El commit documental posterior se identifica con `git log`; no se incluye su
+propio hash dentro del archivo que contiene. CI tiene commit propio por su
+responsabilidad diferenciada, conforme al roadmap.
+
+### Criterios M03 y evidencias
+
+| Criterio | Resultado | Evidencia |
+|---|---|---|
+| Reactor desde clon limpio | PASS | clean verify con wrapper y repositorio Maven nuevos |
+| Core independiente sin JavaFX | PASS | clean verify sólo core; imports y árbol de dependencias; Enforcer transitivo |
+| Seguimiento de movimientos | PASS | git log --follow de las cinco clases alcanza original-import |
+| Infraestructura UI y secuencia | PASS | install core -am, luego compile UI; alternativa autorizada documentada |
+| Arranque gráfico | NOT RUN | No hay clase ejecutable; prohibido declararlo aprobado artificialmente |
+| Caracterización CP-01..04 | PASS | 6 pruebas, 0 fallos/errores/omitidas; mismas aserciones antes/después |
+| Conservación funcional | PASS | Igualdad de cinco fuentes salvo package/imports y de ambas salidas de consola |
+| Integridad histórica | PASS | Seis blobs y SHA-256, objeto/destino del tag y ZIP coinciden |
+| Wrapper y finales de línea | PASS | Sin cambios frente a main de M02 |
+| Ausencia de duplicados y artefactos | PASS | Cinco clases originales únicas; target/bytecode ignorados |
+| CI Windows/Linux | NOT RUN | Workflow preparado; ejecución pendiente de publicar PR |
+| Publicación M03 | NOT RUN | Pendiente de revisión de privacidad y push explícito de rama |
+
+Detalle de versiones, comandos, tests, clon y límites: docs/BUILD.md.
+Arquitectura, árbol y responsabilidades: README.md y docs/ARCHITECTURE.md.
+La matriz y los riesgos se actualizan sin declarar resueltos los defectos de M00.
+No se implementó GUI, no se cambió la lógica del motor/servicio ni se inició M04.
+La atribución nominal original y el consentimiento siguen pendientes.
