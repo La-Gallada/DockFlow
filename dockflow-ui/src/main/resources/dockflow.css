@@ -134,3 +134,12 @@
 .circle-center { -fx-font-size: 13px; -fx-text-fill: #254b43; -fx-background-color: #f4f4f0e8; -fx-background-radius: 12px; -fx-padding: 8px; }
 .circle-legend { -fx-font-size: 14px; -fx-line-spacing: 4px; -fx-text-fill: #254b43; }
 .circle-cell.circle-compact { -fx-effect: none; -fx-padding: 3px; }
+
+/* M11: misma familia visual, con jerarquía propia para operación y atención. */
+.next-plate { -fx-font-size: 27px; -fx-font-weight: bold; -fx-text-fill: #254b43; }
+#automatico-global { -fx-padding: 6px 10px; -fx-background-color: #e0f0e4; -fx-background-radius: 10px; }
+#sim-intervalo { -fx-background-color: #fbfbf8; -fx-border-color: #9bb9a4; -fx-border-radius: 8px; -fx-background-radius: 8px; -fx-padding: 4px; }
+#sim-intervalo:focused { -fx-border-color: #254b43; -fx-border-width: 2px; }
+#sim-semilla-entrada:focused { -fx-border-color: #254b43; -fx-border-width: 2px; }
+#sim-eventos .table-cell, #historial-tabla .table-cell, #turnos-recientes .table-cell { -fx-padding: 9px 7px; }
+#sim-estado, #historial-total { -fx-padding: 9px 12px; -fx-background-color: #e0f0e4; -fx-background-radius: 8px; }

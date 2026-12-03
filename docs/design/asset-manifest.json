@@ -1295,10 +1295,10 @@
       "original_bytes": 1457065,
       "dimensions": [
         64,
-        43
+        50
       ],
-      "bytes": 4375,
-      "sha256": "1753bb208c453110f12b6b37de5c4707cacde9b084c56d5aec721cb039669950",
+      "bytes": 6820,
+      "sha256": "88176e2d552980acabac5ec3e118815b2604635ef90c28bf5f0a77b0335b1f29",
       "proposed_destination": "dockflow-ui/src/main/resources/icons/actions/random-step.png",
       "display_box": [
         32,
@@ -1306,7 +1306,14 @@
       ],
       "phase": "M11",
       "use": "Control real con texto; velocímetro sólo decorativo",
-      "status": "staged-external"
+      "status": "production-M11",
+      "crop_box": [
+        216,
+        88,
+        1339,
+        972
+      ],
+      "alpha_threshold": 8
     },
     {
       "original": "assets/simulation/icons/simulation-pause.png",
@@ -1317,11 +1324,11 @@
       ],
       "original_bytes": 1255173,
       "dimensions": [
-        64,
-        63
+        62,
+        64
       ],
-      "bytes": 6239,
-      "sha256": "c765e7dab3e5814e332dcc8e863e4ce45c30458cb9719e11ffb27df567810014",
+      "bytes": 7537,
+      "sha256": "7ff5885d14bd3557a8ecdf2bc0165a4ff14c745e95e45a4182305368b66ebd56",
       "proposed_destination": "dockflow-ui/src/main/resources/icons/actions/simulation-pause.png",
       "display_box": [
         32,
@@ -1329,7 +1336,14 @@
       ],
       "phase": "M11",
       "use": "Control real con texto; velocímetro sólo decorativo",
-      "status": "staged-external"
+      "status": "production-M11",
+      "crop_box": [
+        84,
+        90,
+        1145,
+        1179
+      ],
+      "alpha_threshold": 8
     },
     {
       "original": "assets/simulation/icons/simulation-play.png",
@@ -1340,11 +1354,11 @@
       ],
       "original_bytes": 1285956,
       "dimensions": [
-        64,
-        58
+        60,
+        64
       ],
-      "bytes": 7091,
-      "sha256": "3acd512ca6e0226e0010b75448895cdccef61522def860b0c70469bb6f4779a1",
+      "bytes": 8403,
+      "sha256": "9c7a076c2feb3a5598300ca8df6ea8767ead8e9faace52b5530f08031c87386a",
       "proposed_destination": "dockflow-ui/src/main/resources/icons/actions/simulation-play.png",
       "display_box": [
         32,
@@ -1352,7 +1366,14 @@
       ],
       "phase": "M11",
       "use": "Control real con texto; velocímetro sólo decorativo",
-      "status": "staged-external"
+      "status": "production-M11",
+      "crop_box": [
+        58,
+        1,
+        1166,
+        1174
+      ],
+      "alpha_threshold": 8
     },
     {
       "original": "assets/simulation/icons/simulation-speed.png",
@@ -1386,19 +1407,26 @@
       ],
       "original_bytes": 1344612,
       "dimensions": [
-        480,
-        160
+        420,
+        148
       ],
-      "bytes": 71100,
-      "sha256": "b79675eac10b1c51db96469e9bdbb072204e3271eaa917d829eae084d9852131",
+      "bytes": 62076,
+      "sha256": "26be7f1e63949dc93da9becb2eb621fcc047c6346a39d36d5ef37a3a506e6a5f",
       "proposed_destination": "dockflow-ui/src/main/resources/illustrations/simulation/vehicle-arrival.png",
       "display_box": [
-        240,
-        180
+        210,
+        115
       ],
       "phase": "M11",
       "use": "Llegada o salida; resultado real separado",
-      "status": "staged-external"
+      "status": "production-M11",
+      "crop_box": [
+        78,
+        0,
+        2130,
+        724
+      ],
+      "alpha_threshold": 8
     },
     {
       "original": "assets/simulation/illustrations/vehicle-departure.png",
@@ -1409,21 +1437,28 @@
       ],
       "original_bytes": 1160232,
       "dimensions": [
-        480,
-        213
+        420,
+        193
       ],
-      "bytes": 83299,
-      "sha256": "69c45b39dff5acb2dd7abbcff2c797cb6f081448511b59cc871ac50fee8d7341",
+      "bytes": 70957,
+      "sha256": "61c4f6ff2677b6d402f3f7997e8e0f8c4e0cde8dd8e58b2d16d8bbdf60c705bf",
       "proposed_destination": "dockflow-ui/src/main/resources/illustrations/simulation/vehicle-departure.png",
       "display_box": [
-        240,
-        180
+        210,
+        115
       ],
       "phase": "M11",
       "use": "Llegada o salida; resultado real separado",
-      "status": "staged-external"
+      "status": "production-M11",
+      "crop_box": [
+        21,
+        0,
+        1844,
+        836
+      ],
+      "alpha_threshold": 8
     }
   ],
   "staged_bytes": 945476,
-  "production_bytes": 1343290
+  "production_bytes": 1499083
 }
