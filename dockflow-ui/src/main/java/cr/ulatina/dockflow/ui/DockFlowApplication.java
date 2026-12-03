@@ -356,6 +356,7 @@ public final class DockFlowApplication extends Application {
         mensaje.getStyleClass().removeAll("message-success", "message-error");
         mensaje.getStyleClass().add(resultado.exito() ? "message-success" : "message-error");
         if (resultado.exito()) {
+            invalidarBusqueda();
             campos.values().forEach(TextField::clear);
             campos.get(CampoVehiculo.PLACA).requestFocus();
         }
@@ -363,6 +364,8 @@ public final class DockFlowApplication extends Application {
     }
 
     private void procesarResultado(cr.ulatina.dockflow.servicio.dto.Resultado<?> resultado) {
+        // Este método recibe únicamente operaciones que modifican el patio.
+        if (resultado.exito()) invalidarBusqueda();
         mensaje.setText((resultado.exito() ? "✓  " : "!  ") + resultado.codigo() + "  ·  " + resultado.mensaje());
         mensaje.getStyleClass().removeAll("message-success", "message-error");
         mensaje.getStyleClass().add(resultado.exito() ? "message-success" : "message-error");
@@ -386,6 +389,11 @@ public final class DockFlowApplication extends Application {
                 + " · turno " + (resultado.valor().posicionLogica() + 1)
                 : resultado.codigo() + " · " + resultado.mensaje());
         refrescarVistas(resultado.estado());
+    }
+
+    private void invalidarBusqueda() {
+        indiceResaltado = -1;
+        resultadoBusqueda.setText("");
     }
 
     private void confirmarReinicio() {
