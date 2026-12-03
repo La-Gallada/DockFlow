@@ -114,3 +114,11 @@ Clases: `circle-cell`, `circle-occupied`, `circle-free`, `circle-front`,
 `circle-found`, `circle-compact`, `circle-index`, `circle-plate`, `circle-flags`,
 `circle-center`, `circle-legend`; pseudoclase `selected` para selección de posición.
 La selección conserva sólo un índice visual, nunca un estado de negocio paralelo.
+
+## Continuación M11
+
+ControladorSimulacion conserva un único Timeline de sesión. VistaSimulacion,
+VistaTurnosAtencion y VistaHistorialReporte se integran en AppShell sin recrear el
+servicio. TablaAtendidos muestra copias del reporte, sin lógica de negocio.
+ComponentesOperacion reúne tarjetas, columnas y composición adaptable.
+Detalles, controles y evidencias: [aceptación M11](../planning/ACEPTACION_GRAFICA_M11.md).

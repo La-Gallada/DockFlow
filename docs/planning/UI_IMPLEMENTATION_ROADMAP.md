@@ -71,3 +71,11 @@ Durante la intervención se observó su fusión externa a main mediante `eb5e6f5
 El PR de M10 puede dirigirse a main mostrando únicamente su propia continuación.
 La aprobación visual de supervisión de M09 no declara aceptación humana de M08.
 No se autoriza M11 por esta decisión.
+
+## Registro M11 — 2026-12-03
+
+El director autorizó iniciar M11 expresamente. PR #12 ya fusionado externamente;
+base `fa8d1e9`, rama `ui/astra-m11-operacion-simulacion`. Implementadas Simulación,
+Turnos e Historial/reportes. Ver [matriz M11](ACEPTACION_GRAFICA_M11.md).
+Pendientes revisión humana y merge autorizado. M12 no iniciado; M08 conserva su
+condición de aceptación humana pendiente. Este registro no cierra milestones.

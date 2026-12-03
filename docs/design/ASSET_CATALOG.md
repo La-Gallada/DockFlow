@@ -116,3 +116,11 @@ Se verifican hashes originales y finales; preserveRatio y caché de RecursosUI s
 conservan. Direction-sign no aporta información adicional a la leyenda y no se
 incorpora. Logistics-circuit no se usa porque contiene vehículos fijos. Ninguna
 captura/mockup forma parte de los recursos ejecutables. Originales intactos.
+
+## Incorporación M11
+
+Se incorporan cinco derivados V07: random-step, simulation-play, simulation-pause,
+vehicle-arrival y vehicle-departure. Suman 155793 bytes; total 24 PNG y 1499083 bytes.
+No se utiliza simulation-speed. Recorte alfa, dimensiones y SHA-256 están en el
+manifiesto; reproducción mediante `tools/ui/preparar_simulacion.py`. Originales y
+mockups permanecen privados. Véase [detalle M11](../planning/ACEPTACION_GRAFICA_M11.md).

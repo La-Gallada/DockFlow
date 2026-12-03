@@ -122,3 +122,12 @@ Las compactas usan42×54 px sin sombra para evitar invasión entre marcadores.
 El índice tiene15 px, placa13 px y banderas11 px; su texto completo permanece en
 detalle físico, tooltip y nombre accesible. Las banderas de capacidad1 se comprueban
 también en el texto realmente renderizado, no sólo en los datos del control.
+
+## M11 — operación
+
+Las referencias 03/04/05 de V07 se reconstruyen con controles reales y la familia
+visual M09/M10. Se conservan sidebar, encabezado, KPI y mensajes globales.
+Simulación usa cinco derivados seleccionados; Turnos reutiliza el camión lateral;
+Historial prioriza tabla y texto contractual. No se incorporan métricas ni etapas
+ficticias de los mockups. La configuración definitiva permanece en M12.
+Véase [comparación y límites M11](../planning/ACEPTACION_GRAFICA_M11.md).

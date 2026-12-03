@@ -17,6 +17,137 @@ import java.util.concurrent.*;
  * Ejecutar fuera de JUnit con JavaFX disponible y un directorio externo para evidencias. */
 public final class VerificarInterfaz {
     private static Stage stage;
+
+    private static void click(String id) throws Exception { fx(() -> { ((Button)node(id)).fire(); return null; }); }
+    private static TableView<?> table(String id) { return (TableView<?>)node(id); }
+    private static String report() { return ((TextArea)node("reporte-texto")).getText(); }
+    private static void seed(String value) throws Exception { fx(() -> { field("sim-semilla-entrada").setText(value); ((Button)node("sim-reiniciar-semilla")).fire(); return null; }); }
+    @SuppressWarnings("unchecked") private static void speed(double seconds) throws Exception {
+        fx(() -> { ((ComboBox<Double>)node("sim-intervalo")).setValue(seconds); return null; });
+    }
+    private static void waitFx(double seconds) throws Exception {
+        CompletableFuture<Void> done=new CompletableFuture<>();
+        fx(() -> { var timer=new javafx.animation.PauseTransition(javafx.util.Duration.seconds(seconds)); timer.setOnFinished(e -> done.complete(null)); timer.play(); return null; });
+        done.get(6,TimeUnit.SECONDS);
+    }
+    private static void nextTick(boolean pause) throws Exception {
+        CompletableFuture<Void> event=new CompletableFuture<>();
+        fx(() -> {
+            var list=table("sim-eventos").getItems();
+            javafx.collections.ListChangeListener<Object> listener=new javafx.collections.ListChangeListener<>() {
+                public void onChanged(Change<?> c) {
+                    if(pause) ((Button)node("automatico-global-pausa")).fire();
+                    Platform.runLater(() -> { list.removeListener(this); event.complete(null); });
+                }
+            };
+            list.addListener(listener); ((Button)node("sim-iniciar")).fire(); return null;
+        });
+        event.get(8,TimeUnit.SECONDS);
+    }
+    private static void exportDestination(java.io.File file) throws Exception {
+        fx(() -> {
+            Object view=node("vista-historial"); var selector=view.getClass().getDeclaredField("seleccionarArchivo"); selector.setAccessible(true);
+            selector.set(view,(java.util.function.Function<Window,java.io.File>)w -> file); return null;
+        });
+    }
+    private static void m11() throws Exception {
+        reset(true); tab(2);
+        fx(() -> { stage.setWidth(1366); stage.setHeight(768); return null; });
+        capture("m11-01-simulacion-inicial");
+        check("M11 Turnos habilitada y Configuración pendiente",fx(() -> !node("nav-turnos").isDisabled() && node("nav-configuracion").isDisabled()));
+        click("sim-llegada");
+        check("M11 llegada única, candidato real y KPI",fx(() -> table("sim-eventos").getItems().size()==1 && label("kpi-cantidad").getText().equals("1") && message().getText().contains("DF-001")));
+        capture("m11-02-llegada"); click("sim-salida");
+        check("M11 salida e historial actualizados",fx(() -> table("historial-tabla").getItems().size()==1 && label("kpi-atendidos").getText().equals("1")));
+        capture("m11-03-salida"); click("sim-aleatorio");
+        check("M11 aleatorio produce un evento observado",fx(() -> table("sim-eventos").getItems().size()==3));
+        capture("m11-04-aleatorio");
+        String before=fx(VerificarInterfaz::snapshot); seed("-9223372036854775808");
+        check("M11 semilla long negativa conserva patio e historial",fx(() -> snapshot().equals(before) && label("sim-semilla-aplicada").getText().contains("-9223372036854775808")));
+        capture("m11-05-semilla"); seed("9223372036854775808");
+        check("M11 conversión local fuera de rango sin código inventado",fx(() -> message().getText().startsWith("Entrada no interpretable") && snapshot().equals(before)));
+        reset(true); tab(2); click("sim-aleatorio");
+        String first=fx(() -> label("sim-resultado").getText()); reset(true); tab(2); click("sim-aleatorio");
+        check("M11 misma semilla, estado y secuencia reproducen evento",fx(() -> label("sim-resultado").getText().equals(first)));
+        reset(true); tab(2); click("sim-demostracion"); click("sim-llegada");
+        check("M11 candidato duplicado es rechazo y consume candidato",fx(() -> table("sim-eventos").getColumns().get(3).getCellData(0).equals("PLACA_DUPLICADA") && label("kpi-cantidad").getText().equals("8")));
+        click("sim-llegada"); check("M11 candidato siguiente tras rechazo",fx(() -> message().getText().contains("DF-002")));
+        reset(true); capacity("20",true); tab(2);
+        for(int i=0;i<16;i++) click("sim-llegada");
+        check("M11 quince candidatos y agotamiento contractual",fx(() -> table("sim-eventos").getItems().size()==16 && label("kpi-cantidad").getText().equals("15") && message().getText().contains("NO_ENCONTRADO")));
+        capture("m11-06-dataset-agotado"); click("sim-salida");
+        check("M11 salidas disponibles tras agotamiento",fx(() -> label("kpi-cantidad").getText().equals("14") && message().getText().contains("Completada")));
+        speed(.25); nextTick(false);
+        check("M11 pausa automática por dataset agotado",fx(() -> label("sim-estado").getText().contains("dataset agotado") && !node("automatico-global").isVisible()));
+        reset(true); capacity("1",true); register("QA-777"); tab(2); nextTick(false);
+        check("M11 pausa automática COLA_LLENA",fx(() -> label("sim-estado").getText().contains("COLA_LLENA") && label("kpi-cantidad").getText().equals("1")));
+        reset(true); seed("4096"); tab(2); nextTick(false);
+        check("M11 pausa automática COLA_VACIA",fx(() -> label("sim-estado").getText().contains("COLA_VACIA")));
+        reset(true); tab(2); speed(5); click("sim-iniciar");
+        check("M11 inicio sin paso inmediato y control global",fx(() -> table("sim-eventos").getItems().isEmpty() && node("automatico-global").isVisible() && node("sim-iniciar").isDisabled()));
+        capture("m11-07-automatico-activo"); tab(4);
+        check("M11 navegación mantiene ejecución sin pasos extra",fx(() -> node("automatico-global").isVisible() && table("sim-eventos").getItems().isEmpty()));
+        speed(2); check("M11 cambio intervalo conserva estado sin evento",fx(() -> label("sim-estado").getText().contains("2.0") && table("sim-eventos").getItems().isEmpty()));
+        click("automatico-global-pausa"); tab(2); capture("m11-08-pausa-velocidad");
+        speed(.25); nextTick(true);
+        check("M11 un evento por tick y reanudación explícita",fx(() -> table("sim-eventos").getItems().size()==1 && label("kpi-cantidad").getText().equals("1")));
+        waitFx(.7);
+        check("M11 ausencia de eventos mientras pausado",fx(() -> table("sim-eventos").getItems().size()==1));
+        speed(5); click("sim-iniciar"); click("sim-iniciar"); click("sim-llegada");
+        check("M11 inicio repetido no duplica reloj y manual pausa",fx(() -> !node("automatico-global").isVisible() && table("sim-eventos").getItems().size()==2));
+        search("DF-001"); String saved=fx(VerificarInterfaz::snapshot); click("sim-iniciar"); reset(false);
+        check("M11 diálogo pausa y cancelar preserva snapshot, semilla y búsqueda",fx(() -> !node("automatico-global").isVisible() && snapshot().equals(saved) && highlights()==1 && label("sim-semilla-aplicada").getText().contains("42")));
+        tab(2); click("sim-llegada"); check("M11 cancelar conserva cursor",fx(() -> message().getText().contains("DF-003")));
+        click("sim-iniciar"); capacity("3",false);
+        check("M11 cambio capacidad cancelado pausa automático",fx(() -> !node("automatico-global").isVisible() && label("kpi-capacidad").getText().equals("8")));
+        capacity("3",true); tab(2); click("sim-llegada");
+        check("M11 reinicio patio conserva cursor y bitácora",fx(() -> message().getText().contains("DF-004") && table("sim-eventos").getItems().size()==4));
+        reset(true); register("QA-701"); register("QA-702"); tab(4);
+        String queue=fx(VerificarInterfaz::snapshot); click("turnos-consultar");
+        check("M11 consulta Turnos sin mutación y datos completos",fx(() -> snapshot().equals(queue) && label("turnos-placa").getText().equals("QA-701") && label("turnos-datos").getText().contains("08:15")));
+        capture("m11-09-turnos-frente"); click("turnos-atender");
+        check("M11 atención FIFO libera índice cero y actualiza recientes",fx(() -> label("turnos-placa").getText().equals("QA-702") && table("turnos-recientes").getItems().size()==1 && table("historial-tabla").getColumns().get(6).getCellData(0).equals("0")));
+        click("turnos-atender"); register("QA-701"); tab(4); click("turnos-atender");
+        check("M11 reingreso y dos atenciones legítimas misma placa",fx(() -> table("historial-tabla").getItems().size()==3 && table("historial-tabla").getColumns().get(1).getCellData(0).equals("QA-701") && table("historial-tabla").getColumns().get(1).getCellData(2).equals("QA-701")));
+        click("turnos-atender"); check("M11 atender vacío resultado contractual",fx(() -> message().getText().contains("COLA_VACIA") && label("turnos-placa").getText().equals("Patio vacío")));
+        capture("m11-10-turnos-vacio"); click("turnos-historial");
+        check("M11 acceso real al historial completo",fx(() -> node("vista-historial").isVisible()));
+        check("M11 historial siete columnas cronológicas sin ordenación",fx(() -> table("historial-tabla").getColumns().size()==7 && table("historial-tabla").getColumns().stream().allMatch(c -> !c.isSortable() && !c.isReorderable())));
+        capture("m11-11-historial"); click("reporte-copiar");
+        check("M11 copia exacta al portapapeles real",fx(() -> javafx.scene.input.Clipboard.getSystemClipboard().getString().equals(report()) && !((TextArea)node("reporte-texto")).isEditable()));
+        String exact=fx(VerificarInterfaz::report);
+        Path target=output.resolve("reporte-exportado.txt"); Files.deleteIfExists(target); exportDestination(target.toFile()); click("reporte-exportar");
+        check("M11 exportación UTF-8 exacta sin cabeceras añadidas",Arrays.equals(Files.readAllBytes(target),exact.getBytes(java.nio.charset.StandardCharsets.UTF_8)));
+        capture("m11-12-exportacion"); exportDestination(null); click("reporte-exportar");
+        check("M11 cancelar selector conserva reporte y archivo",fx(() -> report().equals(exact) && message().getText().contains("cancelada")) && Files.readString(target).equals(exact));
+        exportDestination(output.resolve("directorio-inexistente/reporte.txt").toFile()); click("reporte-exportar");
+        check("M11 error de escritura visible sin mutación",fx(() -> report().equals(exact) && message().getText().startsWith("Error de presentación")));
+        exportDestination(target.toFile());
+        fx(() -> { Platform.runLater(() -> { for(Window w:new ArrayList<>(Window.getWindows())) if(w.getScene()!=null && w.getScene().getRoot() instanceof DialogPane d) ((Button)d.lookupButton(ButtonType.CANCEL)).fire(); }); ((Button)node("reporte-exportar")).fire(); return null; });
+        check("M11 sobrescritura requiere confirmación y cancelar conserva archivo",Files.readString(target).equals(exact));
+        for(int[] size:new int[][]{{900,620},{1120,720},{1366,768},{1920,1080}}) {
+            fx(() -> { stage.setWidth(size[0]);stage.setHeight(size[1]);return null; });
+            for(int view:new int[]{2,4,3}) {
+                tab(view); capture("m11-size-"+size[0]+"-vista-"+view);
+                check("M11 estado global y ancho accesibles "+size[0]+" vista "+view,fx(() -> {
+                    ScrollPane scroll=(ScrollPane)node("contenido-scroll"); return globalVisible() && scroll.getContent().getBoundsInLocal().getWidth()<=scroll.getViewportBounds().getWidth()+1;
+                }));
+                fx(() -> { ((ScrollPane)node("contenido-scroll")).setVvalue(1); return null; });
+                capture("m11-size-"+size[0]+"-vista-"+view+"-detalle");
+                check("M11 desplazamiento conserva acciones y estado "+size[0]+" vista "+view,fx(() -> globalVisible() && ((ScrollPane)node("contenido-scroll")).getVvalue()==1));
+            }
+        }
+        tab(2); click("sim-pausar");
+        fx(() -> { ((Button)node("sim-iniciar")).requestFocus(); return null; });
+        capture("m11-foco");
+        check("M11 foco visible en control automático",fx(() -> node("sim-iniciar").isFocused() && ((Button)node("sim-iniciar")).getBorder()!=null));
+        reset(true); tab(3); capture("m11-13-historial-vacio");
+        check("M11 reinicio completo limpia historial, bitácora y restaura semilla",fx(() -> table("historial-tabla").getItems().isEmpty() && table("sim-eventos").getItems().isEmpty() && label("sim-semilla-aplicada").getText().contains("42")));
+        tab(2); fx(() -> { for(int i=0;i<201;i++) ((Button)node("sim-salida")).fire(); return null; });
+        check("M11 bitácora acotada con intentos explícitos",fx(() -> table("sim-eventos").getItems().size()==200 && label("sim-intentos").getText().startsWith("201") && table("sim-eventos").getColumns().get(0).getCellData(0).equals("2")));
+        speed(5); click("sim-iniciar");
+        check("M11 cierre detiene Timeline activo",fx(() -> { Label state=label("sim-estado"); stage.close(); return state.getText().contains("aplicación cerrada"); }));
+    }
     private static Path output;
     private static int passed, failed;
     private static final List<String> results = new ArrayList<>();
@@ -58,7 +189,7 @@ public final class VerificarInterfaz {
     }
 
     private static void tab(int index) throws Exception {
-        String[] rutas = {"registro", "arreglo", "simulacion", "historial"};
+        String[] rutas = {"registro", "arreglo", "simulacion", "historial", "turnos"};
         fx(() -> {
             ((ToggleButton)nodes().stream().filter(n -> ("nav-" + rutas[index]).equals(n.getId())).findFirst().orElseThrow()).fire();
             return null;
@@ -410,8 +541,8 @@ public final class VerificarInterfaz {
                     && button("Registrar vehículo").getBorder()!=null && !button("Registrar vehículo").getBorder().getStrokes().isEmpty()));
             // M09 añade cobertura sin retirar ninguna de las 35 condiciones de HF01.
             check("M09 navegación única sin pestañas", fx(() -> nodes().stream().noneMatch(TabPane.class::isInstance)));
-            check("M09 rutas futuras deshabilitadas explícitamente", fx(() -> nodes().stream()
-                    .filter(n -> "nav-turnos".equals(n.getId()) || "nav-configuracion".equals(n.getId()))
+            check("M09 rutas aún futuras deshabilitadas explícitamente; Turnos habilitada en M11", fx(() -> nodes().stream()
+                    .filter(n -> "nav-configuracion".equals(n.getId()))
                     .allMatch(n -> n.isDisabled() && ((ToggleButton)n).getText().contains("Disponible en"))));
             String persisted = fx(VerificarInterfaz::snapshot);
             fx(() -> { field("PLACA").setText("BORRADOR"); field("TRANSPORTISTA").setText("  Transportista sin enviar  "); return null; });
@@ -485,7 +616,7 @@ public final class VerificarInterfaz {
                 fx(() -> { stage.setWidth(size[0]); stage.setHeight(size[1]); return null; });
                 tab(0); capture("m09-ventana-"+size[0]);
                 check("M09 fases pendientes legibles " + size[0], fx(() -> nodes().stream()
-                    .filter(n -> "nav-turnos".equals(n.getId()) || "nav-configuracion".equals(n.getId()))
+                    .filter(n -> "nav-configuracion".equals(n.getId()))
                     .allMatch(n -> n.lookup(".text") instanceof javafx.scene.text.Text t && t.getText().contains("Disponible en"))));
                 check("M09 sin desbordamiento horizontal " + size[0], fx(() -> {
                     ScrollPane scroll=(ScrollPane)nodes().stream().filter(n -> "contenido-scroll".equals(n.getId())).findFirst().orElseThrow();
@@ -509,6 +640,7 @@ public final class VerificarInterfaz {
                 return b.getMaxY()<=stage.getScene().getHeight() && globalVisible();
             }));
             m10();
+            m11();
         } finally {
             if (stage != null) fx(() -> { stage.close(); return null; });
             Platform.exit();
