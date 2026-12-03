@@ -83,3 +83,4 @@
 .cell-flags { -fx-text-fill: #0f6a62; -fx-font-size: 11px; -fx-font-weight: bold; }
 .report-area { -fx-control-inner-background: #fbfbf8; -fx-border-color: #d8ded6; -fx-border-radius: 8px; -fx-font-family: 'Consolas'; -fx-font-size: 13px; }
 .sidebar-scroll, .sidebar-scroll > .viewport { -fx-background-color: #0f6a62; -fx-padding: 0; -fx-background-insets: 0; -fx-border-width: 0; }
+.nav-button:disabled { -fx-min-height: 70px; -fx-pref-height: 70px; -fx-max-height: 70px; -fx-wrap-text: false; }
