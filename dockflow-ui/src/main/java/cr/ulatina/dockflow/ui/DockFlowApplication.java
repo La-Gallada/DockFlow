@@ -46,9 +46,7 @@ public final class DockFlowApplication extends Application {
     private SimuladorPatio simulador;
     private final Map<CampoVehiculo, TextField> campos = new EnumMap<>(CampoVehiculo.class);
     private final Map<CampoVehiculo, Label> errores = new EnumMap<>(CampoVehiculo.class);
-    private final Label cantidad = new Label("0");
-    private final Label libres = new Label("8");
-    private final Label atendidos = new Label("0");
+    private final PanelIndicadores indicadores = new PanelIndicadores();
     private final Label ubicacion = new Label();
     private final Label mensaje = new Label("Listo para registrar el próximo vehículo");
     private final Label estadoConexion = new Label("●  Motor conectado");
@@ -72,6 +70,7 @@ public final class DockFlowApplication extends Application {
         raiz.agregarVista("historial", "Historial y reporte", "Atenciones completadas en el orden contractual.", crearVistaHistorial());
         raiz.pendiente("configuracion", "Configuración", "M12");
         raiz.completarNavegacion();
+        raiz.indicadores(indicadores);
         Scene escena = new Scene(raiz, 1120, 720);
         escena.getStylesheets().add(getClass().getResource("/dockflow.css").toExternalForm());
         ventana.setTitle("DockFlow | Centro de registro");
@@ -200,19 +199,6 @@ public final class DockFlowApplication extends Application {
         VBox tarjeta = new VBox(15, titulo, ayuda, reporte, reiniciar);
         tarjeta.getStyleClass().add("card");
         VBox.setVgrow(reporte, Priority.ALWAYS);
-        return tarjeta;
-    }
-
-    private VBox tarjetaIndicador(String titulo, Label valor, String detalle, String color) {
-        Label nombre = new Label(titulo);
-        nombre.getStyleClass().add("stat-label");
-        valor.getStyleClass().add("stat-value");
-        Label texto = new Label(detalle);
-        texto.getStyleClass().add("stat-detail");
-        VBox tarjeta = new VBox(7, nombre, valor, texto);
-        tarjeta.getStyleClass().addAll("stat-card", color);
-        HBox.setHgrow(tarjeta, Priority.ALWAYS);
-        tarjeta.setMaxWidth(Double.MAX_VALUE);
         return tarjeta;
     }
 
@@ -392,9 +378,9 @@ public final class DockFlowApplication extends Application {
     }
 
     private void mostrarEstado(EstadoPatio estado) {
-        cantidad.setText(String.valueOf(estado.cantidad()));
-        libres.setText(String.valueOf(estado.libres()));
-        atendidos.setText(String.valueOf(estado.totalAtendidos()));
+        indicadores.mostrar(estado);
+
+
         ubicacion.setText("Índice " + estado.frente() + "  →  " + estado.fin());
     }
 
