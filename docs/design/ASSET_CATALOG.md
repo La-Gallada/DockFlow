@@ -139,3 +139,19 @@ PNG + CSS en el checkout probado: 1 541 816 bytes; incluyendo ICO: 1 557 384.
 No se incorpora ZIP V07 ni mockups al runtime. El JAR contiene todos los iconos;
 Stage.getIcons usa classpath. Título, barra de tareas y Alt+Tab comprobados en
 Windows con javafx:run. La identidad del ejecutable jpackage corresponde a M15.
+
+## Textura permanente M12
+
+Nuevo recurso autorizado: branding/sidebar-texture.png, procedente del adjunto
+original dark_teal_topographic_waves.png. 971×1619 RGB, 1 520 918 bytes frente a
+2 083 712 originales; recompresión PNG sin pérdida, píxeles idénticos. Se conserva
+el archivo fuente fuera del repositorio. sidebar_texture en el manifiesto contiene
+hash original/productivo, dimensiones, compresión y política de presentación.
+
+Cover centrado sin repetición en sidebar-scroll, fallback #0b514d y overlay
+rgba(5,47,44,0.28) en el contenido lateral. Contraste mínimo calculado de texto
+crema sobre textura compuesta: 4,63:1. No se fusiona con el almacén ni se genera
+una imagen nueva; el asset adjunto permanece íntegro y proporcional.
+
+Peso final: 32 PNG = 3 047 425 bytes; CSS = 16 145; PNG + CSS = 3 063 570.
+Con ICO de 15 568 bytes: 3 079 138 bytes, debajo de 8 MiB.

@@ -146,3 +146,20 @@ paleta de Val. No se reemplazó su identidad ni se eliminaron sus contribuciones
 
 Las capturas M12 son privadas; revisión humana y riesgos docentes siguen pendientes.
 Ver ACEPTACION_GRAFICA_M12 y M14_AUDIT_BRIEF; su preparación no ejecuta M14.
+
+La revisión adicional del director elimina el recorte vertical del header y lateral
+del sidebar. Se muestra el derivado completo sin alterar originales V07. La altura
+compacta del header conserva la primera fila FIFO visible a 1366×768. El foco
+punteado interior sustituye el borde blanco continuo que confundía selección.
+El paquete privado conserva las 24 combinaciones antes y después del ajuste.
+
+El refinamiento de tablas reutiliza los cinco iconos de campos de V07 y trazos
+JavaFX para funciones sin asset equivalente. No aumenta el número ni peso de PNG.
+La familia visual se aplica mediante EncabezadoTabla, sin ordenar las filas ni
+cambiar el historial o la bitácora. Los iconos se omiten cuando la columna no tiene
+ancho suficiente para conservar el título legible.
+
+La textura permanente del sidebar es un adjunto posterior autorizado por el
+ director, separado de V07. Se conserva sin pérdida y con encuadre cover. Este
+ refinamiento no reemplaza la marca ni cambia navegación: aporta profundidad
+ incluso en ventanas donde se oculta la ilustración inferior.

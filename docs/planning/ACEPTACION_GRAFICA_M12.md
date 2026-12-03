@@ -116,11 +116,11 @@ el ejecutable nativo. M12 no implementa empaquetado nativo.
 
 | Medición local | Bytes |
 |---|---:|
-| 31 PNG (24 previos + 7 iconos) | 1 526 507 |
-| CSS | 15 309 |
-| PNG + CSS | 1 541 816 |
+| 32 PNG (24 previos + 7 iconos + textura) | 3 047 425 |
+| CSS | 16 145 |
+| PNG + CSS | 3 063 570 |
 | ICO adicional | 15 568 |
-| Total gráfico incluido ICO | 1 557 384 |
+| Total gráfico incluido ICO | 3 079 138 |
 | Incremento de PNG por iconos | 27 424 |
 
 Muy por debajo de 8 MiB. El manifiesto registra dimensiones, bytes y SHA-256;
@@ -136,7 +136,7 @@ de botón sustituye controles ni se incluye un mockup como recurso de ejecución
 | AST y autopruebas | Control aprobado; seis negativos detectados y dos positivos aceptados |
 | JavaDoc API pública/protegida | `-Xdoclint:all -Werror`, aprobado sin advertencias |
 | ConsolaDemo | Salida normal; demostración y reporte de 15 candidatos |
-| Sonda gráfica Windows | **251 PASS / 0 FAIL**: conserva 183 anteriores y añade 68 |
+| Sonda gráfica Windows | **297 PASS / 0 FAIL**: conserva 183 anteriores y añade 114 |
 | CP-01 a CP-04 | Repetidos por controles JavaFX, aprobados |
 | javafx:run y cierre normal | Arranque real, icono nativo; cierre Alt+F4, Maven BUILD SUCCESS |
 
@@ -152,7 +152,7 @@ desbordaba; un dato de prueba excedía 40 caracteres. Se corrigieron sin retirar
 comprobaciones semánticas. El resultado final corresponde al candidato corregido.
 
 CI Windows/Linux se verifica separadamente sobre el HEAD publicado y se enlaza
-en el PR. CI no certifica GUI Linux; las capturas y 251 comprobaciones son Windows.
+en el PR. CI no certifica GUI Linux; las capturas y 297 comprobaciones son Windows.
 
 ## Matriz académica de interfaz
 
@@ -189,3 +189,46 @@ Pendientes: aceptación visual humana M11/M12, aceptación humana de M08,
 confirmación de créditos nominales adicionales y riesgos docentes R-12/R-13.
 No se estima calificación oficial. El brief M14 prepara una auditoría futura,
 no declara su aprobación. M13–M15 y el merge requieren las autorizaciones posteriores.
+
+## Refinamientos adicionales autorizados durante M12
+
+### Ilustraciones y navegación
+
+El director solicitó eliminar recortes de las ilustraciones compartidas. AppShell
+retira clip y viewport: el encabezado ajusta el asset completo a caja 220×90 hasta
+1500 px de ancho y 220×140 por encima; permanece oculto cuando el shell no supera
+1200 px. El sidebar centra el asset completo con márgenes laterales de 12 px,
+altura adaptable 76–142 y ocultación por debajo del umbral de altura 740.
+
+El foco de navegación ahora es un contorno crema punteado interior, distinto del
+fondo verde, borde y negrita de la ruta activa. Hover usa #1b7167 (blanco 5,83:1).
+La primera prueba con header alto fijo ocultó la fila FIFO a 1366; se corrigió con
+altura compacta, conservando esa aserción. Las pruebas nativas de teclado ahora
+activan físicamente el campo con Robot y esperan el evento de foco, en vez de
+suponer que una captura retrasada implica que Windows entregó la tecla.
+
+### Familia visual de tablas
+
+EncabezadoTabla centraliza iconos de 18 px, separación 5 px y títulos completos.
+Reutiliza los cinco PNG del formulario; lista numerada, evento, código, resultado,
+mensaje e índice usan formas nativas. Se aplica a FIFO de Registro/Arreglo/Turnos,
+atendidos y eventos. No se añaden imágenes a las celdas ni se altera ordenación,
+anchos, datos o lógica. En columnas estrechas se oculta el icono antes de comprimir
+el título; se mantiene la altura existente y el detalle completo de fila.
+
+### Textura permanente
+
+El adjunto dark_teal_topographic_waves.png se incorpora como branding/sidebar-texture.png.
+Resolución 971×1619 RGB; recompresión PNG sin pérdida de 2 083 712 a 1 520 918 bytes.
+Comparación de píxeles RGB exacta. Fondo del ScrollPane: color #0b514d, imagen cover
+centrada sin repetición. El contenido lateral aplica rgba(5,47,44,0.28), por encima
+de la textura y debajo de marca, navegación, almacén, aviso y Acerca de. La imagen
+no se fusiona con el almacén y permanece aunque éste se oculte.
+
+El contraste mínimo sin overlay era 3,57:1 para blanco; con overlay, el texto
+crema #eef5ed alcanza 4,63:1 sobre todos los píxeles calculados. Los botones activos,
+hover y foco mantienen sus fondos/contrastes propios. Color base disponible si el
+recurso no carga; carga efectiva y cover/no-repeat se verifican en la sonda.
+
+El paquete privado conserva capturas anteriores y posteriores en las cuatro
+resoluciones. Ningún original V07 ni píxel del adjunto fue modificado.

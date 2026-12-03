@@ -89,8 +89,8 @@ su propia rama y emita confirmación real. Para M12 completar
 ## Candidato gráfico M12
 
 La sonda tools/ui/VerificarInterfaz.java conserva 183 comprobaciones anteriores
-(la antigua expectativa de Configuración pendiente pasa a ruta real) y añade 68:
-251 PASS, cero FAIL en Windows. Ejecutar el runner PowerShell con EvidenceDirectory
+(la antigua expectativa de Configuración pendiente pasa a ruta real) y añade 114:
+297 PASS, cero FAIL en Windows. Ejecutar el runner PowerShell con EvidenceDirectory
 fuera del repositorio y JavaHome de JDK21. No confundir este conteo con 429 JUnit.
 
 Incluye capacidad/semilla/velocidad compartidas, long extremos, cancelaciones,

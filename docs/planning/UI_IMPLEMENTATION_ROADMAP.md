@@ -85,7 +85,7 @@ condición de aceptación humana pendiente. Este registro no cierra milestones.
 Autorizado por el director, incluida identidad de icono. PR #13 fusionado externamente;
 base 9f42b9c, rama ui/astra-m12-configuracion-aceptacion. Implementadas Configuración,
 sincronización, reinicios, seis rutas, accesibilidad localizada e icono oficial.
-251 comprobaciones gráficas Windows y 429 JUnit aprobadas localmente.
+297 comprobaciones gráficas Windows y 429 JUnit aprobadas localmente.
 Ver [aceptación y matriz M12](ACEPTACION_GRAFICA_M12.md) y
 [brief de auditoría futura](M14_AUDIT_BRIEF.md). M12 queda sujeto a revisión humana;
 M08 no cerrado, R-12/R-13 pendientes, M13–M15 no iniciados. No se hizo merge.

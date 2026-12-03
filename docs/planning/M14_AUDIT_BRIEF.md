@@ -24,7 +24,7 @@ no publicar sus rutas personales ni incorporarlos automáticamente a GitHub.
    API pública/protegida; el ensayo adicional `-private` reportó 57 advertencias.
 5. Ejecutar ConsolaDemo. Instalar core con Maven y arrancar UI con javafx:run.
 6. En Windows ejecutar `tools/ui/verificar_interfaz.ps1 -EvidenceDirectory <directorio-privado> -JavaHome <JDK21>`.
-   Comparar las 251 comprobaciones actuales (183 previas + 68 M12), sin quitar
+   Comparar las 297 comprobaciones actuales (183 previas + 114 M12), sin quitar
    condiciones para lograr PASS. JUnit esperado 429; contabilizar GUI aparte.
 7. Revisar manualmente seis vistas × cuatro resoluciones, Tab/Shift+Tab, activación
    de controles, foco, contraste, tablas largas, scroll y confirmaciones.
@@ -73,3 +73,7 @@ lector de pantalla, GUI Linux o aprobación docente sin pruebas propias.
 R-12/R-13 y aceptación humana de M08 siguen pendientes. Confirmar créditos con el
 director; no inventar nombres ni aprobación de Val. Esta auditoría no autoriza
 merge, etiquetas ni inicio de otros milestones por sí sola.
+
+Revisar también los refinamientos del director: ilustraciones completas sin clips,
+foco punteado distinto de selección, EncabezadoTabla compartido y textura cover
+con overlay. Repetir 24 encuadres y comprobar hashes/contraste del adjunto sin pérdida.
