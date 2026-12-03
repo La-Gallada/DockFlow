@@ -18,6 +18,23 @@ import java.util.concurrent.*;
 public final class VerificarInterfaz {
     private static Stage stage;
 
+    /** Espera el cambio real de foco nativo, no un retraso arbitrario de captura. */
+    private static boolean teclaHastaFoco(String destino,boolean inversa) throws Exception {
+        CompletableFuture<Boolean> alcanzado=new CompletableFuture<>();
+        javafx.beans.value.ChangeListener<Boolean> listener=(o,a,b) -> { if(b) alcanzado.complete(true); };
+        fx(() -> {
+            node(destino).focusedProperty().addListener(listener);
+            var robot=new javafx.scene.robot.Robot();
+            if(inversa)robot.keyPress(javafx.scene.input.KeyCode.SHIFT);
+            robot.keyPress(javafx.scene.input.KeyCode.TAB);robot.keyRelease(javafx.scene.input.KeyCode.TAB);
+            if(inversa)robot.keyRelease(javafx.scene.input.KeyCode.SHIFT);
+            return null;
+        });
+        try { return alcanzado.get(3,TimeUnit.SECONDS); }
+        catch(TimeoutException e) { return false; }
+        finally { fx(() -> {node(destino).focusedProperty().removeListener(listener);return null;}); }
+    }
+
     private static void configConfirm(String id,boolean confirm,String imageName) throws Exception {
         tab(5);
         fx(() -> {
@@ -103,18 +120,68 @@ public final class VerificarInterfaz {
                     return node("vista-"+routes[v]).isVisible() && ((ToggleButton)node("nav-"+routes[v])).isSelected()
                             && globalVisible() && scroll.getContent().getBoundsInLocal().getWidth()<=scroll.getViewportBounds().getWidth()+1;
                 }));
+                check("M12 ilustraciones completas "+size[0]+" "+routes[view],fx(() -> {
+                    for(String id:new String[]{"header-ilustracion","sidebar-ilustracion"}) {
+                        var imagen=(javafx.scene.image.ImageView)node(id);
+                        var marco=imagen.getParent();
+                        if(!imagen.isPreserveRatio() || imagen.getViewport()!=null || imagen.getClip()!=null || marco.getClip()!=null) return false;
+                        if(marco.isVisible()) {
+                            var b=imagen.getBoundsInParent();
+                            if(b.getMinX() < -1 || b.getMinY() < -1 || b.getMaxX()>((javafx.scene.layout.Region)marco).getWidth()+1 || b.getMaxY()>((javafx.scene.layout.Region)marco).getHeight()+1) return false;
+                            if(id.startsWith("sidebar")) {
+                                var lateral=(javafx.scene.layout.Region)marco.getParent();
+                                var ib=imagen.localToScene(imagen.getBoundsInLocal());
+                                var lb=lateral.localToScene(lateral.getLayoutBounds());
+                                if(ib.getMinX()-lb.getMinX()<10 || lb.getMaxX()-ib.getMaxX()<10 || Math.abs((ib.getMinX()+ib.getMaxX())-(lb.getMinX()+lb.getMaxX()))>2) return false;
+                            }
+                        }
+                    }
+                    return true;
+                }));
+                if(view!=5) check("M12 encabezados compartidos sin reordenar "+size[0]+" "+routes[view],fx(() ->
+                        node("vista-"+routes[v]).lookupAll(".table-view").stream().map(TableView.class::cast).allMatch(t ->
+                                t.getColumns().stream().allMatch(obj -> {
+                                    var c=(TableColumn<?,?>)obj;
+                                    if(c.isSortable() || c.isReorderable() || !(c.getGraphic() instanceof javafx.scene.layout.HBox h))return false;
+                                    return h.getChildren().size()==2 && h.getChildren().get(1) instanceof Label l && l.getText().equals(c.getText())
+                                            && l.isWrapText() && h.getBoundsInLocal().getWidth()<=c.getWidth()+1;
+                                }))));
                 fx(() -> { ((ScrollPane)node("contenido-scroll")).setVvalue(1);return null; });
                 capture("m12-size-"+size[0]+"-"+routes[view]+"-detalle");
             }
         }
-        tab(5);fx(() -> { stage.toFront();stage.requestFocus();field("config-semilla-entrada").requestFocus();return null; });
+        check("M12 textura permanente classpath cover sin repetición",fx(() -> {
+            var fondo=((javafx.scene.layout.Region)node("sidebar-scroll")).getBackground();
+            return !fondo.getFills().isEmpty() && fondo.getImages().size()==1
+                    && !fondo.getImages().get(0).getImage().isError()
+                    && fondo.getImages().get(0).getImage().getUrl().contains("branding/sidebar-texture.png")
+                    && fondo.getImages().get(0).getSize().isCover()
+                    && fondo.getImages().get(0).getRepeatX()==javafx.scene.layout.BackgroundRepeat.NO_REPEAT
+                    && fondo.getImages().get(0).getRepeatY()==javafx.scene.layout.BackgroundRepeat.NO_REPEAT;
+        }));
+        tab(5);fx(() -> { stage.setAlwaysOnTop(true);stage.toFront();stage.requestFocus();node("nav-registro").requestFocus();return null; });
+        capture("m12-navegacion-foco-y-seleccion");
+        check("M12 foco punteado distinto de selección activa",fx(() -> {
+            var foco=(ToggleButton)node("nav-registro");var activo=(ToggleButton)node("nav-configuracion");
+            return foco.isFocused() && !foco.isSelected() && activo.isSelected()
+                    && !foco.getBorder().getStrokes().get(0).getTopStyle().getDashArray().isEmpty()
+                    && activo.getBorder().getStrokes().get(0).getTopStyle().getDashArray().isEmpty();
+        }));
+        fx(() -> {
+            var campo=field("config-semilla-entrada");var bounds=campo.localToScreen(campo.getBoundsInLocal());
+            var robot=new javafx.scene.robot.Robot();
+            robot.mouseMove(bounds.getCenterX(),bounds.getCenterY());
+            robot.mouseClick(javafx.scene.input.MouseButton.PRIMARY);
+            return null;
+        });
         capture("m12-07-foco-semilla");
         check("M12 semilla con etiqueta asociada y foco",fx(() -> field("config-semilla-entrada").isFocused() && nodes().stream().anyMatch(n -> n instanceof Label l && l.getLabelFor()==field("config-semilla-entrada"))));
-        fx(() -> { new javafx.scene.robot.Robot().keyPress(javafx.scene.input.KeyCode.TAB);new javafx.scene.robot.Robot().keyRelease(javafx.scene.input.KeyCode.TAB);return null; });
+        boolean tabAlcanzado=teclaHastaFoco("config-reiniciar-semilla",false);
         capture("m12-08-teclado-tab");
-        check("M12 Tab alcanza reiniciar semilla",fx(() -> { return node("config-reiniciar-semilla").isFocused(); }));
-        fx(() -> { var r=new javafx.scene.robot.Robot();r.keyPress(javafx.scene.input.KeyCode.SHIFT);r.keyPress(javafx.scene.input.KeyCode.TAB);r.keyRelease(javafx.scene.input.KeyCode.TAB);r.keyRelease(javafx.scene.input.KeyCode.SHIFT);return null; });
-        capture("m12-09-teclado-shift-tab");check("M12 Shift Tab regresa a semilla",fx(() -> field("config-semilla-entrada").isFocused()));
+        check("M12 Tab alcanza reiniciar semilla",tabAlcanzado && fx(() -> node("config-reiniciar-semilla").isFocused()));
+        boolean inversoAlcanzado=teclaHastaFoco("config-semilla-entrada",true);
+        capture("m12-09-teclado-shift-tab");check("M12 Shift Tab regresa a semilla",inversoAlcanzado && fx(() -> field("config-semilla-entrada").isFocused()));
+        fx(() -> {stage.setAlwaysOnTop(false);return null;});
         fx(() -> { Platform.runLater(() -> { for(Window w:new ArrayList<>(Window.getWindows()))if(w.getScene()!=null && w.getScene().getRoot() instanceof DialogPane d) {
             check("M12 Acerca verificable sin etiqueta release",d.getContentText().contains("Java 21") && d.getContentText().contains("Val") && !d.getContentText().contains("backend-v1.0")); ((Button)d.lookupButton(ButtonType.OK)).fire();
         }}); ((Button)node("config-acerca")).fire();return null; });
