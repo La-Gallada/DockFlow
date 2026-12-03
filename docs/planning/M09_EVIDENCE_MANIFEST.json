@@ -1,0 +1,290 @@
+{
+  "phase": "M09",
+  "date": "2026-12-03",
+  "productionCommit": "2a78fe8",
+  "sources": {
+    "AppShell.java": "9558c1707deabaebd152443972eb108ddcd86669e99f597fc161fa9e9d365d77",
+    "DockFlowApplication.java": "1ccc5dc32b1e04ac6f509175f882b2ed367e3dc6c240ce7903b6e73165da6033",
+    "FormularioRegistro.java": "25c1ec6412a81615ada62c55dac94a8c2438d063194e99aca4f4b118b312bec8",
+    "PanelIndicadores.java": "6158ce86a5b225a9a02e63114ff126d16b8b941500c3fa897cd03305d338e1a3",
+    "RecursosUI.java": "dec1fca7590b7093c995d046e60af414eca04e1ae0c8327ece9c25ab7fef8cf2",
+    "ResumenPatio.java": "7be1903454010056d7e6f9d2062782bd49cee2c8bd5499acf54074e9b762078f",
+    "TablaFifo.java": "8b83a553b23db1575595b4e38d12fcac229fcff0d6d55c5c7da31103b2b74bd8",
+    "dockflow.css": "a8e4e2d75ae497b9c713d710e4d85fedb74e1b345f99f32694305fb968609259"
+  },
+  "captures": [
+    {
+      "name": "01-inicio.png",
+      "width": 1120,
+      "height": 720,
+      "bytes": 72842,
+      "sha256": "c063ef61bea4d58cb2258288a3c4597ffa8b601b26df3a21543b2f011af3cf28"
+    },
+    {
+      "name": "02-busqueda.png",
+      "width": 1120,
+      "height": 720,
+      "bytes": 56851,
+      "sha256": "8e9436ba97ab0e59e3d1afc5d473f8d859af6a6f1d89e5fe66c9fcf78aded78c"
+    },
+    {
+      "name": "03-atendido-sin-resaltado.png",
+      "width": 1120,
+      "height": 720,
+      "bytes": 54118,
+      "sha256": "d5eddd1c730445f9d195863723440f7ace18be9cfef2eb6e1ddf372adbc6ea53"
+    },
+    {
+      "name": "04-duplicado-conserva-busqueda.png",
+      "width": 1120,
+      "height": 720,
+      "bytes": 73011,
+      "sha256": "60a2a1fa243fa64fb885902875fe3ef440df25c51c7b0845f4ec12fcdd5b8d71"
+    },
+    {
+      "name": "05-carga-global.png",
+      "width": 1120,
+      "height": 720,
+      "bytes": 67312,
+      "sha256": "a1a3f993b7584be10192decf7dc2052d813a42c852a296e66cd8982027cb6c65"
+    },
+    {
+      "name": "06-cola-vacia-global.png",
+      "width": 1120,
+      "height": 720,
+      "bytes": 65982,
+      "sha256": "f48d52c961dc4abfe253c0fec0c5376d283ad7c368fe286df41e14080101d2ec"
+    },
+    {
+      "name": "07-validacion.png",
+      "width": 1120,
+      "height": 720,
+      "bytes": 72967,
+      "sha256": "0ef5e9831bb1d71bc1bfefcda2ae2b50887d916f8b18619270267ce8bf6ad030"
+    },
+    {
+      "name": "08-foco.png",
+      "width": 1904,
+      "height": 1041,
+      "bytes": 220531,
+      "sha256": "5609cd286d1d7c2acc9c17ff7852e7725033477347fc9d97e1115f74d4018d99"
+    },
+    {
+      "name": "m09-01-registro-inicial.png",
+      "width": 1350,
+      "height": 729,
+      "bytes": 133842,
+      "sha256": "ce4afd906c68f268b70335295c420097889bfbebbb42a252b29628d0c43928e5"
+    },
+    {
+      "name": "m09-02-registro-con-vehiculos.png",
+      "width": 1350,
+      "height": 729,
+      "bytes": 134274,
+      "sha256": "de9b1422f27b4b96a8232db18d0d814be6f2faa2a8bec80340eb7d21760c2fe6"
+    },
+    {
+      "name": "m09-03-formulario-errores.png",
+      "width": 1350,
+      "height": 729,
+      "bytes": 135924,
+      "sha256": "70cf026e2957a0bf4aa841bf420dbc511cd05e5b41e7fdd5aaf65462950e5fa8"
+    },
+    {
+      "name": "m09-04-placa-duplicada.png",
+      "width": 1350,
+      "height": 729,
+      "bytes": 134276,
+      "sha256": "94f3c1f5675e20939bda93f8ae46e2faad695036a86796842c72881326bf4cd2"
+    },
+    {
+      "name": "m09-05-cola-llena.png",
+      "width": 1350,
+      "height": 729,
+      "bytes": 133683,
+      "sha256": "96762bd2fc258721104b653c3a6918fd6edddd031d7d2c6d355fc04bb0c7d458"
+    },
+    {
+      "name": "m09-06-consulta-frente.png",
+      "width": 1904,
+      "height": 1041,
+      "bytes": 222380,
+      "sha256": "fd5e65d5c0427e908e610e4b7599994d047d321f7f1835eab431c6dc2024fa9b"
+    },
+    {
+      "name": "m09-07-sidebar-navegacion.png",
+      "width": 1350,
+      "height": 729,
+      "bytes": 115582,
+      "sha256": "c01317a95d47062c9fe32e87120bfea32472dc73e5da0219b6bcc6257516ff5d"
+    },
+    {
+      "name": "m09-08-estado-global.png",
+      "width": 1350,
+      "height": 729,
+      "bytes": 133948,
+      "sha256": "c358be4b9e0da0970838bdcff7b5f78a07134431cd05e7c96db04b20807e04aa"
+    },
+    {
+      "name": "m09-comparacion-mockup-1448.png",
+      "width": 1432,
+      "height": 1047,
+      "bytes": 214077,
+      "sha256": "010884af2f18d81f635559118970b366a42d2d234a60a8a0b51598b489e96f87"
+    },
+    {
+      "name": "m09-registro-1920-con-vehiculos.png",
+      "width": 1904,
+      "height": 1041,
+      "bytes": 220288,
+      "sha256": "1664ec1c8eea129bf6f634859e30f92eab27f60215d5e6add002cf392aa3e1a3"
+    },
+    {
+      "name": "m09-tabla-fifo-detalle.png",
+      "width": 1904,
+      "height": 1041,
+      "bytes": 178657,
+      "sha256": "2aa1ccf34a7d88049dcc09a2a71e3353c6022a6c0cfcc43dcacd7d7a2e70aecd"
+    },
+    {
+      "name": "m09-ventana-1120.png",
+      "width": 1104,
+      "height": 681,
+      "bytes": 69811,
+      "sha256": "9d1687a400ca37b0548aa3a56796d3c7d4b395250d0abf915c17f1aaf1ba09fb"
+    },
+    {
+      "name": "m09-ventana-1366.png",
+      "width": 1350,
+      "height": 729,
+      "bytes": 135924,
+      "sha256": "70cf026e2957a0bf4aa841bf420dbc511cd05e5b41e7fdd5aaf65462950e5fa8"
+    },
+    {
+      "name": "m09-ventana-1920.png",
+      "width": 1904,
+      "height": 1041,
+      "bytes": 222128,
+      "sha256": "5bb56f84cbb3fac7f078127be78a7467499c0daefe6070f145b752962aed955d"
+    },
+    {
+      "name": "m09-ventana-900.png",
+      "width": 884,
+      "height": 581,
+      "bytes": 58163,
+      "sha256": "2a52c9f38a23209aa7e4699ce2084ea7ce975a5d35445d57d1debca25c304292"
+    },
+    {
+      "name": "size-1120-tab-0.png",
+      "width": 1104,
+      "height": 681,
+      "bytes": 70143,
+      "sha256": "a3173462b66ace2ed1740e40e2342e4e4fa110a967ae3e1dfeace57954f1ba94"
+    },
+    {
+      "name": "size-1120-tab-1.png",
+      "width": 1104,
+      "height": 681,
+      "bytes": 65677,
+      "sha256": "ea9cc51492ef916396780c6e6be04377d37a3ed508eed416435c98661ea5d1d7"
+    },
+    {
+      "name": "size-1120-tab-2.png",
+      "width": 1104,
+      "height": 681,
+      "bytes": 67567,
+      "sha256": "51520247dc214c7e2c6e5088def6b3d5352d94ee65e9b8ead2a5685f4ca8d29c"
+    },
+    {
+      "name": "size-1120-tab-3.png",
+      "width": 1104,
+      "height": 681,
+      "bytes": 64362,
+      "sha256": "e13281a08af60999f5ce79f8da35f95783f186efa4dd3939beebfa2631d85f84"
+    },
+    {
+      "name": "size-1366-tab-0.png",
+      "width": 1350,
+      "height": 729,
+      "bytes": 136604,
+      "sha256": "5d01ee1dd82116b4a1e7b135a4f3347fedc6646994acfb7f4a6766268a87fd6a"
+    },
+    {
+      "name": "size-1366-tab-1.png",
+      "width": 1350,
+      "height": 729,
+      "bytes": 116934,
+      "sha256": "86faafaa7220aedb08ef64774b39edec445e4a66258a366cec16e0321bdfe662"
+    },
+    {
+      "name": "size-1366-tab-2.png",
+      "width": 1350,
+      "height": 729,
+      "bytes": 110631,
+      "sha256": "5340a912c3970b32ed9e60f23f632ccf26d69d97fb5b2be2fe8235e4a5fa7685"
+    },
+    {
+      "name": "size-1366-tab-3.png",
+      "width": 1350,
+      "height": 729,
+      "bytes": 108937,
+      "sha256": "004be58131202fe3a021d856305581f1fedf187f771ceac3d433b2011c716727"
+    },
+    {
+      "name": "size-1920-tab-0.png",
+      "width": 1904,
+      "height": 1041,
+      "bytes": 220674,
+      "sha256": "d80b46b5def44dc142f42b83b80eaccc2b0a45bb087b9ae55b75a363dd7d57eb"
+    },
+    {
+      "name": "size-1920-tab-1.png",
+      "width": 1904,
+      "height": 1041,
+      "bytes": 184268,
+      "sha256": "1874d9a93097b2882f74292b77b15dde2498c26040c7580c5727949da157ad96"
+    },
+    {
+      "name": "size-1920-tab-2.png",
+      "width": 1904,
+      "height": 1041,
+      "bytes": 176812,
+      "sha256": "239e2986c0d54b1aa10c25b6559402f7fd83f3366e4c6dd235548c11ba49c787"
+    },
+    {
+      "name": "size-1920-tab-3.png",
+      "width": 1904,
+      "height": 1041,
+      "bytes": 177192,
+      "sha256": "7d4dcbf990ce69b06cc381296ba51aa74b571c714eec042fb542958ee180e531"
+    },
+    {
+      "name": "size-900-tab-0.png",
+      "width": 884,
+      "height": 581,
+      "bytes": 58638,
+      "sha256": "9a888cb021726a4f435208f5ce078e682887773506d4802121d6600c13c753f2"
+    },
+    {
+      "name": "size-900-tab-1.png",
+      "width": 884,
+      "height": 581,
+      "bytes": 57688,
+      "sha256": "2d2205b79cb7343ea8658e518f7b0a066d0d48814e87618f8b40605d1262436b"
+    },
+    {
+      "name": "size-900-tab-2.png",
+      "width": 884,
+      "height": 581,
+      "bytes": 57435,
+      "sha256": "58bbfec3ac2cc067d8e983e975da4ff108a30a3cdfccd45161f267a7fd364863"
+    },
+    {
+      "name": "size-900-tab-3.png",
+      "width": 884,
+      "height": 581,
+      "bytes": 58087,
+      "sha256": "76483296074b55ec01558603d606d80ce41f24efce94d0fbffa75f031abd6953"
+    }
+  ]
+}

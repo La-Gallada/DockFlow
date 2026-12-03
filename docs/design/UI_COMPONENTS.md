@@ -54,3 +54,23 @@ el diálogo deberá distinguir reiniciar patio, semilla y sesión completa.
 Extraer a medida que una responsabilidad lo necesite, sin framework adicional,
 bus de eventos, repositorios paralelos ni reescritura completa de golpe.
 HF01 mantiene la clase original y prepara puntos claros de extracción.
+
+## Materialización M09 (2026-12-03)
+
+La tabla anterior describe la base Val/HF01. M09 extrae gradualmente:
+
+| Clase | Responsabilidad real |
+|---|---|
+| DockFlowApplication | Una pareja servicio/simulador y coordinación de operaciones; conserva vistas Arreglo, Simulación e Historial de Val |
+| AppShell | Sidebar único, header contextual, vistas persistentes, scroll central y resultado global fijo; sin servicios propios |
+| PanelIndicadores | Cantidad, libres, atendidos y capacidad desde un mismo EstadoPatio; GridPane4/2 columnas |
+| FormularioRegistro | Textos crudos,5 iconos/etiquetas, errores del servicio, limpieza y foco sólo tras éxito |
+| ResumenPatio | Contadores, índices, llena/vacía y resultado de consultarFrente; no infiere ocupación por frente==fin |
+| TablaFifo | Fila de presentación con turno explícito del arreglo lógico; ordenación y reordenación desactivadas |
+| RecursosUI | Una Image por ruta en caché; ImageView independientes con preserveRatio |
+
+Se retiran las pestañas duplicadas. Las cuatro vistas existentes permanecen
+instanciadas; visibilidad/managed cambian al navegar. El formulario y sus errores
+no se reconstruyen. Turnos y Configuración se identifican como pendientes M11/M12
+y están deshabilitados. Información abre un diálogo real con crédito a Val.
+No se implementa Timeline ni otra estructura de negocio.

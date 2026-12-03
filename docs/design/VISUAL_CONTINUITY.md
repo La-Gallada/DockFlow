@@ -65,3 +65,22 @@ mensajes. Inspeccionar tamaños900×620,1120×720,1366×768,1920×1080.
 Cada fase entrega capturas con datos ficticios, SHA-256, código ejecutado,
 acciones, resultado esperado/observado y limitaciones. Los mockups no cuentan
 como evidencia. No cerrar milestones sin aceptación del director y responsables.
+
+## Desviaciones deliberadas de V07 en M09
+
+Se conserva la composición de encabezado logístico, cuatro KPI, formulario junto
+al resumen y FIFO inferior. Se usa la ilustración de almacén disponible, de menor
+tamaño, sin convertir el mockup en fondo ni añadir otra imagen. El camión del
+resumen funciona como acento, sin carretera decorativa que anticipe M10.
+
+La navegación lateral reemplaza las pestañas de la referencia por solicitud del
+director. Los campos son libres, no combos ficticios. No se imita el mensaje
+«Datos válidos» previo al servicio. LLENA/VACÍA aparecen como dos booleanos reales
+coherentes, no como badges contradictorios asignados a cada índice. Consulta del
+frente muestra el vehículo contractual sin extraerlo. La tabla sólo permite FIFO.
+
+Ventanas pequeñas priorizan texto: ocultan ilustraciones, apilan tarjetas y
+permiten desplazamiento vertical. El estado global siempre queda fuera del
+ScrollPane. No se copian gradientes, brillos ni la barra de título ficticia; la
+decoración de ventana pertenece al sistema operativo. Aceptación visual final
+del director pendiente: las capturas reales permiten evaluar estas diferencias.
