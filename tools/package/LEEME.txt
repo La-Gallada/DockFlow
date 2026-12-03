@@ -1,0 +1,36 @@
+DockFlow Premium — candidato académico 1.0.0
+Windows x64. Simulación local; no controla infraestructura logística real.
+
+1. Extraiga TODO el ZIP en una carpeta donde tenga permiso de lectura y escritura.
+2. Mantenga juntos DockFlow.exe, app/ y runtime/. Abra DockFlow.exe con doble clic.
+   No requiere instalar Java, JavaFX ni Maven, ni conexión a Internet.
+3. En Registro, complete placa ficticia, transportista, mercancía, hora HH:mm y muelle.
+   Los errores se muestran junto a los campos; un rechazo conserva la entrada.
+4. Para circularidad, cambie a capacidad 3 en Configuración y confirme el reinicio.
+   Registre QA-001, QA-002, QA-003; QA-004 debe rechazarse por lleno. Atienda QA-001
+   e ingrese QA-004: ocupa el índice físico 0, pero queda detrás de QA-002 y QA-003.
+5. Simulación permite llegadas, salidas y pasos automáticos. Ajuste el intervalo,
+   inicie y pause explícitamente. Hay 15 candidatos; un rechazo consume candidato.
+6. Historial muestra las atenciones. Copiar usa el portapapeles; Exportar TXT abre
+   el selector de Windows y guarda el texto contractual en UTF-8.
+7. Reiniciar patio borra cola/historial; reiniciar semilla los conserva. Reiniciar
+   sesión restaura capacidad 8 y semilla 42. Las acciones destructivas se confirman.
+8. Cierre con la X de la ventana. El reloj automático se detiene al cerrar.
+
+No hay persistencia: cerrar pierde la sesión. Exporte el reporte si desea conservarlo.
+Capacidad 1–20; para más de ocho posiciones el círculo es compacto y el detalle
+físico/tooltip/selección muestra las banderas completas. Use desplazamiento vertical
+si el tamaño de la ventana lo requiere. No se certifican otros sistemas, DPI o
+lectores de pantalla sin verificación específica.
+
+El candidato no tiene firma comercial. Windows puede mostrar avisos de reputación
+según el equipo. No desactive SmartScreen, antivirus ni otras protecciones.
+No requiere permisos de administrador. No distribuya únicamente DockFlow.exe.
+No es un ejecutable autónomo de archivo único ni una release Git definitiva.
+
+Universidad Latina de Costa Rica — Ingeniería en Sistemas — Estructuras de Datos.
+Profesor: Leandro Arturo Castillo Rivera. III cuatrimestre de 2026.
+Proyecto Práctico 03: DockFlow Premium.
+Integrantes: Alejandro Marin; Christopher Phillips; Allison Valeria Sancho.
+Contribución gráfica original: Val. Continuación Premium: Astra bajo dirección de E1.
+Las atribuciones individuales adicionales y aceptaciones docentes permanecen pendientes.
