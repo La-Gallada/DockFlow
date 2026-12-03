@@ -16,18 +16,18 @@ final class ResumenPatio extends VBox {
     private final Label ultimo = new Label();
     private final Label estado = new Label();
     private final Label consulta = new Label();
+    private final ProgressBar ocupacion = new ProgressBar();
 
     ResumenPatio(Runnable consultar) {
-        super(12);
+        super(8);
         getStyleClass().addAll("card", "summary-card");
         setMinWidth(0);
         Label titulo = new Label("Estado del patio");
         titulo.getStyleClass().add("card-title");
-        Label ayuda = new Label("Lectura del snapshot actual.");
-        ayuda.getStyleClass().add("card-help");
-        VBox texto = new VBox(4, titulo, ayuda);
+        titulo.setTooltip(new Tooltip("Lectura del snapshot actual. Ilustración decorativa; el frente se consulta mediante el botón."));
+        VBox texto = new VBox(titulo);
         HBox.setHgrow(texto, Priority.ALWAYS);
-        HBox cabecera = new HBox(10, texto, RecursosUI.imagen("illustrations/shared/cargo-truck-side.png", 70, 60));
+        HBox cabecera = new HBox(10, texto);
         cabecera.setAlignment(Pos.CENTER_LEFT);
         totales.setId("resumen-totales");
         totales.getStyleClass().add("summary-label");
@@ -49,10 +49,18 @@ final class ResumenPatio extends VBox {
         consulta.setMinHeight(Region.USE_PREF_SIZE);
         consulta.visibleProperty().bind(consulta.textProperty().isNotEmpty());
         consulta.managedProperty().bind(consulta.visibleProperty());
-        getChildren().addAll(cabecera, totales, estado,
+        ocupacion.setId("resumen-ocupacion");
+        ocupacion.getStyleClass().add("occupancy-bar");
+        ocupacion.setMaxWidth(Double.MAX_VALUE);
+        HBox acciones = new HBox(12, boton, RecursosUI.imagen("illustrations/shared/cargo-truck-side.png", 150, 42));
+        acciones.setAlignment(Pos.CENTER_LEFT);
+        HBox.setHgrow(boton, Priority.ALWAYS);
+        HBox estadoActual = new HBox(12, estado, totales);
+        estadoActual.setAlignment(Pos.CENTER_LEFT);
+        getChildren().addAll(cabecera, estadoActual, ocupacion,
                 fila("FRENTE", "Próxima extracción", frente),
                 fila("FIN", "Siguiente inserción", fin),
-                fila("ÚLTIMO", "Última posición ocupada", ultimo), boton, consulta);
+                fila("ÚLTIMO", "Última posición ocupada", ultimo), acciones, consulta);
     }
 
     private HBox fila(String nombre, String descripcion, Label valor) {
@@ -60,7 +68,8 @@ final class ResumenPatio extends VBox {
         etiqueta.getStyleClass().add("index-name");
         Label ayuda = new Label(descripcion);
         ayuda.getStyleClass().add("summary-label");
-        VBox texto = new VBox(1, etiqueta, ayuda);
+        HBox texto = new HBox(10, etiqueta, ayuda);
+        texto.setAlignment(Pos.CENTER_LEFT);
         HBox.setHgrow(texto, Priority.ALWAYS);
         valor.getStyleClass().add("summary-value");
         HBox fila = new HBox(10, texto, valor);
@@ -70,12 +79,14 @@ final class ResumenPatio extends VBox {
     }
 
     void mostrar(EstadoPatio snapshot) {
-        totales.setText("Capacidad " + snapshot.capacidad() + "  ·  En espera " + snapshot.cantidad()
-                + "\nLibres " + snapshot.libres() + "  ·  Atendidos " + snapshot.totalAtendidos());
+        totales.setText(snapshot.cantidad() + " / " + snapshot.capacidad() + " ocupados"
+                + "  ·  " + snapshot.libres() + " libres  ·  " + snapshot.totalAtendidos() + " atendidos");
         frente.setText("Índice " + snapshot.frente());
         fin.setText("Índice " + snapshot.fin());
         ultimo.setText(snapshot.indiceUltimo() < 0 ? "— (−1)" : "Índice " + snapshot.indiceUltimo());
-        estado.setText("LLENA: " + (snapshot.llena() ? "Sí" : "No") + "   ·   VACÍA: " + (snapshot.vacia() ? "Sí" : "No"));
+        estado.setText(snapshot.vacia() ? "Patio vacío" : snapshot.llena() ? "Patio lleno" : "Patio operativo");
+        ocupacion.setProgress((double) snapshot.cantidad() / snapshot.capacidad());
+        ocupacion.setAccessibleText("Ocupación: " + snapshot.cantidad() + " de " + snapshot.capacidad());
         estado.pseudoClassStateChanged(PseudoClass.getPseudoClass("full"), snapshot.llena());
     }
 

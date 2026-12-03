@@ -754,19 +754,27 @@
       ],
       "original_bytes": 1568600,
       "dimensions": [
-        128,
-        85
+        192,
+        140
       ],
-      "bytes": 15240,
-      "sha256": "ea50a6b62b5819deca50a57e4c2fa9ce24fa70b9a029f3b55057b2ea17d745f5",
+      "bytes": 36123,
+      "sha256": "d999c5110a35bcb39ca188a7cf3bad4f33132d66da73a604eb4309d1daa07d17",
       "proposed_destination": "dockflow-ui/src/main/resources/icons/kpi/free-spaces.png",
       "display_box": [
-        64,
-        64
+        96,
+        96
       ],
       "phase": "M09",
       "use": "Acompañamiento del valor contractual",
-      "status": "production-M09"
+      "status": "production-M09",
+      "crop_box": [
+        95,
+        17,
+        1441,
+        996
+      ],
+      "alpha_threshold": 8,
+      "derivative_revision": "M09-VP01"
     },
     {
       "original": "assets/kpi/vehicles-served.png",
@@ -777,19 +785,27 @@
       ],
       "original_bytes": 1293420,
       "dimensions": [
-        128,
-        85
+        192,
+        140
       ],
-      "bytes": 10842,
-      "sha256": "36422f23263d34746b85a08103cc9add9eb8e63cdd7574aefc03004696d9780c",
+      "bytes": 42250,
+      "sha256": "17b2b2e802174a0a0c679fe86000f0f192a1dc1af2b30d65838184a15fba9488",
       "proposed_destination": "dockflow-ui/src/main/resources/icons/kpi/vehicles-served.png",
       "display_box": [
-        64,
-        64
+        96,
+        96
       ],
       "phase": "M09",
       "use": "Acompañamiento del valor contractual",
-      "status": "production-M09"
+      "status": "production-M09",
+      "crop_box": [
+        272,
+        188,
+        1270,
+        918
+      ],
+      "alpha_threshold": 8,
+      "derivative_revision": "M09-VP01"
     },
     {
       "original": "assets/kpi/vehicles-waiting.png",
@@ -800,19 +816,27 @@
       ],
       "original_bytes": 1414237,
       "dimensions": [
-        128,
-        85
+        192,
+        176
       ],
-      "bytes": 12177,
-      "sha256": "3956af6e4d715418c9311de1ed6f3f9068ea99df1d66efbe89c828394bb5a171",
+      "bytes": 49949,
+      "sha256": "cbfc5895bb2977877274815d9bd29321afd1fedf62bdc3698ad625da6649254c",
       "proposed_destination": "dockflow-ui/src/main/resources/icons/kpi/vehicles-waiting.png",
       "display_box": [
-        64,
-        64
+        96,
+        96
       ],
       "phase": "M09",
       "use": "Acompañamiento del valor contractual",
-      "status": "production-M09"
+      "status": "production-M09",
+      "crop_box": [
+        266,
+        73,
+        1214,
+        944
+      ],
+      "alpha_threshold": 8,
+      "derivative_revision": "M09-VP01"
     },
     {
       "original": "assets/kpi/yard-capacity.png",
@@ -823,19 +847,27 @@
       ],
       "original_bytes": 1165345,
       "dimensions": [
-        128,
-        117
+        192,
+        155
       ],
-      "bytes": 18288,
-      "sha256": "5b881d4a9bdebc551c034344a967b059bf17d8caf509c1cdf7a414a84413f50b",
+      "bytes": 45737,
+      "sha256": "3cbf6215ab6f5d97915fc68193fc0843d857de2c25e639fb383fc431442c3823",
       "proposed_destination": "dockflow-ui/src/main/resources/icons/kpi/yard-capacity.png",
       "display_box": [
-        64,
-        64
+        96,
+        96
       ],
       "phase": "M09",
       "use": "Acompañamiento del valor contractual",
-      "status": "production-M09"
+      "status": "production-M09",
+      "crop_box": [
+        66,
+        178,
+        1182,
+        1080
+      ],
+      "alpha_threshold": 8,
+      "derivative_revision": "M09-VP01"
     },
     {
       "original": "assets/registration/icons/arrival-time.png",
@@ -847,10 +879,10 @@
       "original_bytes": 736079,
       "dimensions": [
         64,
-        64
+        62
       ],
-      "bytes": 4777,
-      "sha256": "96a60ff4bd7758b07b34f32aca749e52087a094a37dc22bd9fd94845433023c9",
+      "bytes": 8765,
+      "sha256": "def195fee38edac31d7e33bd4fd2649070a82e1d3bb30c204f306df5c0bf5688",
       "proposed_destination": "dockflow-ui/src/main/resources/icons/fields/arrival-time.png",
       "display_box": [
         32,
@@ -858,7 +890,15 @@
       ],
       "phase": "M09",
       "use": "Etiqueta de campo con texto nativo",
-      "status": "production-M09"
+      "status": "production-M09",
+      "crop_box": [
+        213,
+        204,
+        1030,
+        997
+      ],
+      "alpha_threshold": 8,
+      "derivative_revision": "M09-VP01"
     },
     {
       "original": "assets/registration/icons/cargo-pallet.png",
@@ -870,10 +910,10 @@
       "original_bytes": 804433,
       "dimensions": [
         64,
-        64
+        59
       ],
-      "bytes": 4806,
-      "sha256": "a6164bb04088c97fdeacbdc24cca744d29eaaf1d83af58720c9811255d52e88c",
+      "bytes": 7186,
+      "sha256": "aa285efb45444fed5b423cd8cae11e78327c24115b120f3302e7d2ad06e690a3",
       "proposed_destination": "dockflow-ui/src/main/resources/icons/fields/cargo-pallet.png",
       "display_box": [
         32,
@@ -881,7 +921,15 @@
       ],
       "phase": "M09",
       "use": "Etiqueta de campo con texto nativo",
-      "status": "production-M09"
+      "status": "production-M09",
+      "crop_box": [
+        151,
+        230,
+        1089,
+        1088
+      ],
+      "alpha_threshold": 8,
+      "derivative_revision": "M09-VP01"
     },
     {
       "original": "assets/registration/icons/carrier-id.png",
@@ -893,10 +941,10 @@
       "original_bytes": 741845,
       "dimensions": [
         64,
-        64
+        55
       ],
-      "bytes": 4501,
-      "sha256": "6c12f6b30b41cdeca67627d40edf4b4e92d9e8ceca4d93f3fa42de27f76eebff",
+      "bytes": 7117,
+      "sha256": "b9731127f2996f89af27a52ac10764c8da47bc854fc8520b52589099e815fb7d",
       "proposed_destination": "dockflow-ui/src/main/resources/icons/fields/carrier-id.png",
       "display_box": [
         32,
@@ -904,7 +952,15 @@
       ],
       "phase": "M09",
       "use": "Etiqueta de campo con texto nativo",
-      "status": "production-M09"
+      "status": "production-M09",
+      "crop_box": [
+        166,
+        224,
+        1082,
+        1009
+      ],
+      "alpha_threshold": 8,
+      "derivative_revision": "M09-VP01"
     },
     {
       "original": "assets/registration/icons/license-plate.png",
@@ -916,10 +972,10 @@
       "original_bytes": 732268,
       "dimensions": [
         64,
-        64
+        37
       ],
-      "bytes": 4503,
-      "sha256": "4ca8e5363b7fd9348ccf9d71e8d9207182d087cb0da01385dd06be31ab44fe37",
+      "bytes": 5810,
+      "sha256": "5ae639b20dce01f58a5c08a7086a3138ea0e32df4573d551ecf1f91e1bb77f73",
       "proposed_destination": "dockflow-ui/src/main/resources/icons/fields/license-plate.png",
       "display_box": [
         32,
@@ -927,7 +983,15 @@
       ],
       "phase": "M09",
       "use": "Etiqueta de campo con texto nativo",
-      "status": "production-M09"
+      "status": "production-M09",
+      "crop_box": [
+        113,
+        324,
+        1140,
+        919
+      ],
+      "alpha_threshold": 8,
+      "derivative_revision": "M09-VP01"
     },
     {
       "original": "assets/registration/icons/loading-dock.png",
@@ -939,10 +1003,10 @@
       "original_bytes": 855270,
       "dimensions": [
         64,
-        64
+        47
       ],
-      "bytes": 5265,
-      "sha256": "c220d1065a91f9ffa9b27bbf52b16cd76d8d40ea290e83c356210e97156b0350",
+      "bytes": 6755,
+      "sha256": "903e0384ede4f9bc2a1d54928ab8b5a0ace3cd84f6c44bb30984e8e27b8a621a",
       "proposed_destination": "dockflow-ui/src/main/resources/icons/fields/loading-dock.png",
       "display_box": [
         32,
@@ -950,7 +1014,15 @@
       ],
       "phase": "M09",
       "use": "Etiqueta de campo con texto nativo",
-      "status": "production-M09"
+      "status": "production-M09",
+      "crop_box": [
+        97,
+        260,
+        1141,
+        1029
+      ],
+      "alpha_threshold": 8,
+      "derivative_revision": "M09-VP01"
     },
     {
       "original": "assets/registration/illustrations/cargo-truck-side.png",
@@ -961,19 +1033,27 @@
       ],
       "original_bytes": 684612,
       "dimensions": [
-        440,
-        440
+        372,
+        180
       ],
-      "bytes": 88760,
-      "sha256": "38ba7909bdce8b1b223d9d2cc3b315f1eabf6973e5c0a068c6f63911bde43399",
+      "bytes": 78151,
+      "sha256": "e718be568808fbad1743e3b75bf977e19824c16ac44f10e381f711e400ae3858",
       "proposed_destination": "dockflow-ui/src/main/resources/illustrations/shared/cargo-truck-side.png",
       "display_box": [
-        220,
-        220
+        230,
+        90
       ],
       "phase": "M09",
       "use": "Encabezado registro; reutilizable en turnos",
-      "status": "production-M09"
+      "status": "production-M09",
+      "crop_box": [
+        77,
+        408,
+        1188,
+        946
+      ],
+      "alpha_threshold": 8,
+      "derivative_revision": "M09-VP01"
     },
     {
       "original": "assets/registration/illustrations/registration-clipboard.png",
@@ -1007,19 +1087,27 @@
       ],
       "original_bytes": 516109,
       "dimensions": [
-        48,
-        48
+        63,
+        64
       ],
-      "bytes": 1903,
-      "sha256": "e492403ce306217c4256f279b3b5137ffe4d20f6329a68d55d217273b762875c",
+      "bytes": 3982,
+      "sha256": "d676974c72b441f6866e06ab322d98f9dd4e827bf78158af4c9d521289f0233c",
       "proposed_destination": "dockflow-ui/src/main/resources/icons/navigation/about-white.png",
       "display_box": [
-        24,
-        24
+        32,
+        32
       ],
       "phase": "M09",
       "use": "Navegación con texto nativo",
-      "status": "production-M09"
+      "status": "production-M09",
+      "crop_box": [
+        159,
+        165,
+        1075,
+        1092
+      ],
+      "alpha_threshold": 8,
+      "derivative_revision": "M09-VP01"
     },
     {
       "original": "assets/sidebar/icons/calendar-white.png",
@@ -1030,19 +1118,27 @@
       ],
       "original_bytes": 296288,
       "dimensions": [
-        48,
-        48
+        64,
+        60
       ],
-      "bytes": 1552,
-      "sha256": "0dc827594b2c8fffc10a2c3c7d0ed5e9ff6cbb52ac1813ca038ab1cd9f8e13ca",
+      "bytes": 4967,
+      "sha256": "680be843acd1c78bea40f4c22cf010ec6e59bb6ae7c8ddca776a44459cd0e948",
       "proposed_destination": "dockflow-ui/src/main/resources/icons/navigation/calendar-white.png",
       "display_box": [
-        24,
-        24
+        32,
+        32
       ],
       "phase": "M09",
       "use": "Navegación con texto nativo",
-      "status": "production-M09"
+      "status": "production-M09",
+      "crop_box": [
+        281,
+        324,
+        965,
+        966
+      ],
+      "alpha_threshold": 8,
+      "derivative_revision": "M09-VP01"
     },
     {
       "original": "assets/sidebar/icons/reports-white.png",
@@ -1053,19 +1149,27 @@
       ],
       "original_bytes": 377805,
       "dimensions": [
-        48,
-        48
+        64,
+        45
       ],
-      "bytes": 1243,
-      "sha256": "2f63c9598ee7eb97b73fd9519a939817a3e1dc6c8080c4d57f28ffe052ff98f3",
+      "bytes": 2741,
+      "sha256": "dbc014fc79155c03de48a17e5bb69fdf290e8033b7f38e2981c50d36a5dfe0a4",
       "proposed_destination": "dockflow-ui/src/main/resources/icons/navigation/reports-white.png",
       "display_box": [
-        24,
-        24
+        32,
+        32
       ],
       "phase": "M09",
       "use": "Navegación con texto nativo",
-      "status": "production-M09"
+      "status": "production-M09",
+      "crop_box": [
+        172,
+        318,
+        1081,
+        955
+      ],
+      "alpha_threshold": 8,
+      "derivative_revision": "M09-VP01"
     },
     {
       "original": "assets/sidebar/icons/settings-white.png",
@@ -1076,19 +1180,27 @@
       ],
       "original_bytes": 550112,
       "dimensions": [
-        48,
-        48
+        64,
+        63
       ],
-      "bytes": 2226,
-      "sha256": "d545b82a0ac271df53616e9f1b9730d186666ac3014949724fe20f10f8db4058",
+      "bytes": 5027,
+      "sha256": "0d40da10ff8face591e94e1537044c8337092130ebf0be4c11c0b41fc1aab0f9",
       "proposed_destination": "dockflow-ui/src/main/resources/icons/navigation/settings-white.png",
       "display_box": [
-        24,
-        24
+        32,
+        32
       ],
       "phase": "M09",
       "use": "Navegación con texto nativo",
-      "status": "production-M09"
+      "status": "production-M09",
+      "crop_box": [
+        167,
+        207,
+        1083,
+        1106
+      ],
+      "alpha_threshold": 8,
+      "derivative_revision": "M09-VP01"
     },
     {
       "original": "assets/sidebar/icons/truck-white.png",
@@ -1099,19 +1211,27 @@
       ],
       "original_bytes": 282477,
       "dimensions": [
-        48,
-        48
+        64,
+        38
       ],
-      "bytes": 1353,
-      "sha256": "78df257a5f501a8de0abf0a854523e86ea31658f17d4d01129af8169208463df",
+      "bytes": 2580,
+      "sha256": "fcbb5ba52af8574e513a10a9e25968a25d69c82d93a332328aad4cd088a7fc74",
       "proposed_destination": "dockflow-ui/src/main/resources/icons/navigation/truck-white.png",
       "display_box": [
-        24,
-        24
+        32,
+        32
       ],
       "phase": "M09",
       "use": "Navegación con texto nativo",
-      "status": "production-M09"
+      "status": "production-M09",
+      "crop_box": [
+        143,
+        372,
+        1101,
+        942
+      ],
+      "alpha_threshold": 8,
+      "derivative_revision": "M09-VP01"
     },
     {
       "original": "assets/sidebar/illustrations/sidebar-warehouse-truck.png",
@@ -1122,19 +1242,27 @@
       ],
       "original_bytes": 1582309,
       "dimensions": [
-        480,
-        320
+        720,
+        457
       ],
-      "bytes": 144738,
-      "sha256": "5ed48ba79c51da54a0b97eee2288e1e3ecea540011176062494da22e8c3e363b",
+      "bytes": 303406,
+      "sha256": "30b09c0a6fec95eee03ed50fd6951ef9923c30af7a4bfaf2017a6b435cd0cfa3",
       "proposed_destination": "dockflow-ui/src/main/resources/illustrations/shared/sidebar-warehouse-truck.png",
       "display_box": [
-        240,
-        180
+        360,
+        240
       ],
       "phase": "M09",
       "use": "Pie lateral decorativo",
-      "status": "production-M09"
+      "status": "production-M09",
+      "crop_box": [
+        13,
+        43,
+        1525,
+        1002
+      ],
+      "alpha_threshold": 8,
+      "derivative_revision": "M09-VP01"
     },
     {
       "original": "assets/simulation/icons/random-step.png",
@@ -1276,5 +1404,5 @@
     }
   ],
   "staged_bytes": 945476,
-  "production_bytes": 322174
+  "production_bytes": 610546
 }

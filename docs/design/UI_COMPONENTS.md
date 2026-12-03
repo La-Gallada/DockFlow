@@ -74,3 +74,18 @@ instanciadas; visibilidad/managed cambian al navegar. El formulario y sus errore
 no se reconstruyen. Turnos y Configuración se identifican como pendientes M11/M12
 y están deshabilitados. Información abre un diálogo real con crédito a Val.
 No se implementa Timeline ni otra estructura de negocio.
+
+## Refinamiento VP01 sobre los mismos componentes
+
+AppShell conserva vistas, servicios y navegación. Cambian solamente el encuadre
+de las ilustraciones y la composición del encabezado. FormularioRegistro reutiliza
+el mismo Button al alternar entre sexta celda y pie de ancho completo: no se
+recrean entradas ni errores. PanelIndicadores aumenta el tamaño efectivo de sus
+imágenes desde derivados recortados por alfa.
+
+ResumenPatio añade `occupancy-bar` calculada desde el snapshot y presenta un
+estado general textual. Los índices mantienen descripciones y valores. La
+ilustración lateral es decorativa; el resultado de consultarFrente sigue separado.
+TablaFifo añade la pseudoclase `front` a la primera fila lógica, limpiándola cuando
+una fila virtualizada deja de representarla. `selected` tiene un tratamiento
+distinto; los datos y el orden contractual permanecen intactos.

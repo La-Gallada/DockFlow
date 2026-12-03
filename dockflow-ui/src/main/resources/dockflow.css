@@ -84,3 +84,39 @@
 .report-area { -fx-control-inner-background: #fbfbf8; -fx-border-color: #d8ded6; -fx-border-radius: 8px; -fx-font-family: 'Consolas'; -fx-font-size: 13px; }
 .sidebar-scroll, .sidebar-scroll > .viewport { -fx-background-color: #0f6a62; -fx-padding: 0; -fx-background-insets: 0; -fx-border-width: 0; }
 .nav-button:disabled { -fx-min-height: 70px; -fx-pref-height: 70px; -fx-max-height: 70px; -fx-wrap-text: false; }
+
+/* VP01: profundidad discreta y composición compacta sobre la identidad de Val. */
+.sidebar { -fx-background-color: linear-gradient(to bottom, #147c72, #0b514d); -fx-spacing: 9px; }
+.brand { -fx-padding: 4px 0 20px 0; }
+.nav-button:selected { -fx-background-color: linear-gradient(to right, #217e72, #0f6a62); -fx-border-color: #79b393; -fx-effect: dropshadow(gaussian, #063e3a55, 8, 0, 0, 3); }
+.sidebar-landscape { -fx-background-color: linear-gradient(to bottom, transparent, #173b3940); }
+.page-header { -fx-padding: 0 12px; -fx-background-color: linear-gradient(to right, #f4f4f0, #e0f0e4); -fx-background-radius: 14px; }
+.page-title { -fx-font-size: 28px; }
+.page-description { -fx-text-fill: #4e6a5f; }
+.stat-card { -fx-padding: 8px 10px; -fx-effect: dropshadow(gaussian, #254b4324, 12, 0, 0, 4); }
+.stat-value { -fx-font-size: 34px; }
+.stat-detail { -fx-font-size: 12px; }
+.card { -fx-padding: 16px; -fx-effect: dropshadow(gaussian, #254b431c, 14, 0, 0, 4); }
+.card-title { -fx-font-size: 19px; }
+.input-frame { -fx-min-height: 36px; -fx-background-color: linear-gradient(to bottom, #ffffff, #f7f8f4); }
+.input-frame:hover { -fx-border-color: #79a38b; }
+.input-frame > .field { -fx-padding: 5px 0; }
+.input-frame:input-focused { -fx-effect: dropshadow(gaussian, #147c7233, 5, 0, 0, 0); }
+.input-frame:invalid { -fx-border-color: #a54f3c; }
+.primary-button { -fx-background-color: linear-gradient(to bottom, #a95c40, #8f4933); -fx-border-color: #82442f; -fx-border-width: 1px; -fx-background-radius: 10px; -fx-border-radius: 10px; -fx-padding: 7px 18px; -fx-graphic-text-gap: 12px; -fx-effect: dropshadow(gaussian, #82442f40, 8, 0, 0, 3); }
+.primary-button:hover { -fx-background-color: linear-gradient(to bottom, #9e5238, #7f3f2b); }
+.primary-button:pressed { -fx-background-color: #783c2a; -fx-effect: none; }
+.primary-button:focused { -fx-border-color: #254b43; -fx-border-width: 2px; -fx-border-insets: -3px; }
+.primary-button:disabled { -fx-background-color: #8d7064; -fx-opacity: 1; -fx-effect: none; }
+.secondary-button { -fx-background-color: linear-gradient(to bottom, #edf5ee, #dcecdf); -fx-border-color: #b7cdbc; -fx-border-width: 1px; -fx-effect: dropshadow(gaussian, #254b4314, 4, 0, 0, 2); }
+.secondary-button:pressed { -fx-effect: none; }
+.index-row { -fx-padding: 6px 10px; }
+.occupancy-bar { -fx-pref-height: 7px; -fx-min-height: 7px; -fx-max-height: 7px; }
+.occupancy-bar > .track { -fx-background-color: #e5ebe2; -fx-background-radius: 6px; -fx-background-insets: 0; }
+.occupancy-bar > .bar { -fx-background-color: #147c72; -fx-background-radius: 6px; -fx-background-insets: 0; -fx-padding: 0; }
+.vehicle-table .column-header-background { -fx-background-color: linear-gradient(to bottom, #edf4ea, #e0ebe0); }
+.vehicle-table .column-header, .vehicle-table .filler { -fx-size: 36px; }
+.vehicle-table .table-row-cell:filled:front { -fx-background-color: #e8f2e7; -fx-border-color: transparent transparent #d5e3d4 #147c72; -fx-border-width: 0 0 1px 4px; }
+.vehicle-table .table-row-cell:filled:front .table-cell { -fx-font-weight: bold; }
+.vehicle-table .table-row-cell:filled:selected { -fx-background-color: #d6e9eb; -fx-border-color: #147c72; -fx-border-width: 1px; }
+.vehicle-table .table-row-cell:filled:front:selected { -fx-border-width: 1px 1px 1px 4px; }

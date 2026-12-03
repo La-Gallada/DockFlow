@@ -11,7 +11,7 @@ import javafx.scene.layout.*;
 /** Contenedor de navegación. Conserva las vistas; no crea ni posee servicios. */
 final class AppShell extends BorderPane {
     private final StackPane vistas = new StackPane();
-    private final VBox contenido = new VBox(22);
+    private final VBox contenido = new VBox(10);
     private final ScrollPane scroll = new ScrollPane(contenido);
     private final VBox lateral = new VBox(10);
     private final ScrollPane navegacion = new ScrollPane(lateral);
@@ -38,13 +38,24 @@ final class AppShell extends BorderPane {
         ruta.getStyleClass().add("eyebrow");
         Label conexion = new Label("●  Motor local · sesión activa");
         conexion.getStyleClass().add("connection-pill");
-        encabezado.getChildren().setAll(ruta, titulo, descripcion, conexion);
+        HBox contexto = new HBox(16, ruta, conexion);
+        contexto.setAlignment(Pos.CENTER_LEFT);
+        encabezado.getChildren().setAll(contexto, titulo, descripcion);
         encabezado.setMinWidth(0);
         HBox.setHgrow(encabezado, Priority.ALWAYS);
-        var ilustracion = RecursosUI.imagen("illustrations/shared/sidebar-warehouse-truck.png", 235, 132);
-        ilustracion.visibleProperty().bind(widthProperty().greaterThan(1200));
-        ilustracion.managedProperty().bind(ilustracion.visibleProperty());
-        HBox hero = new HBox(24, encabezado, ilustracion);
+        var ilustracion = RecursosUI.imagen("illustrations/shared/sidebar-warehouse-truck.png", 300, 0);
+        StackPane escena = new StackPane(ilustracion);
+        escena.setAlignment(Pos.BOTTOM_RIGHT);
+        escena.setMinSize(300, 0);
+        escena.setPrefSize(300, 90);
+        escena.setMaxSize(300, 90);
+        javafx.scene.shape.Rectangle recorte = new javafx.scene.shape.Rectangle(300, 90);
+        recorte.setArcWidth(20);
+        recorte.setArcHeight(20);
+        escena.setClip(recorte);
+        escena.visibleProperty().bind(widthProperty().greaterThan(1200));
+        escena.managedProperty().bind(escena.visibleProperty());
+        HBox hero = new HBox(16, encabezado, escena);
         hero.setAlignment(Pos.CENTER_LEFT);
         hero.getStyleClass().add("page-header");
         contenido.getChildren().addAll(hero, vistas);
@@ -99,7 +110,7 @@ final class AppShell extends BorderPane {
         navegacion.setMinWidth(248);
         navegacion.setMaxWidth(248);
         lateral.setPadding(new Insets(26, 16, 20, 16));
-        contenido.setPadding(new Insets(ancho < 1050 ? 18 : 28));
+        contenido.setPadding(new Insets(ancho < 1050 ? 14 : 18));
     }
 
     void agregarVista(String id, String nombre, String detalle, Node vista) {
@@ -175,11 +186,17 @@ final class AppShell extends BorderPane {
         paso.setStrokeWidth(2);
         botones.get("simulacion").setGraphic(new StackPane(paso));
         info.setGraphic(RecursosUI.imagen("icons/navigation/about-white.png", 22, 22));
-        var ilustracion = RecursosUI.imagen("illustrations/shared/sidebar-warehouse-truck.png", 216, 150);
-        ilustracion.fitWidthProperty().bind(lateral.widthProperty().subtract(24));
-        ilustracion.visibleProperty().bind(heightProperty().greaterThan(800));
-        ilustracion.managedProperty().bind(ilustracion.visibleProperty());
-        lateral.getChildren().add(lateral.getChildren().size() - 2, ilustracion);
+        var ilustracion = RecursosUI.imagen("illustrations/shared/sidebar-warehouse-truck.png", 320, 0);
+        StackPane paisaje = new StackPane(ilustracion);
+        paisaje.setMinSize(248, 0);
+        paisaje.setPrefSize(248, 170);
+        paisaje.setMaxSize(248, 170);
+        paisaje.setClip(new javafx.scene.shape.Rectangle(248, 170));
+        paisaje.getStyleClass().add("sidebar-landscape");
+        VBox.setMargin(paisaje, new Insets(0, -16, 0, -16));
+        paisaje.visibleProperty().bind(heightProperty().greaterThan(740));
+        paisaje.managedProperty().bind(paisaje.visibleProperty());
+        lateral.getChildren().add(lateral.getChildren().size() - 2, paisaje);
         botones.get("registro").fire();
     }
 

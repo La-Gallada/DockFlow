@@ -84,3 +84,21 @@ permiten desplazamiento vertical. El estado global siempre queda fuera del
 ScrollPane. No se copian gradientes, brillos ni la barra de título ficticia; la
 decoración de ventana pertenece al sistema operativo. Aceptación visual final
 del director pendiente: las capturas reales permiten evaluar estas diferencias.
+
+## Excepción visual autorizada M09-VP01
+
+VP01 autoriza degradados discretos para profundidad lateral, selección y botones;
+esto sustituye la exclusión general de gradientes del párrafo anterior. No introduce
+brillos intensos ni una paleta distinta. Mantiene la autoría original de Val.
+
+La comparación con V07 recupera protagonismo gráfico de KPI y campos, botón
+terracota con camión blanco y flecha, profundidad de tarjetas y señalización del
+primer vehículo. Los encuadres usan ilustraciones independientes originales;
+ningún mockup se incorpora como fondo o recurso de ejecución.
+
+Desviaciones deliberadas: navegación única, estado local veraz, sin validación
+anticipada ni catálogos restrictivos. En1366×768 el botón comparte la última fila
+del formulario para dejar visible una primera fila FIFO completa. En tarjetas
+amplias conserva el ancho completo de la referencia. Consulta detallada y errores
+pueden requerir desplazamiento; no se ocultan para imitar una captura. La
+ilustración inferior desaparece en ventanas bajas antes de recortar navegación.

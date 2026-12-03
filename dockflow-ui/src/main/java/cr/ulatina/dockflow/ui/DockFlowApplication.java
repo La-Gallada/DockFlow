@@ -93,7 +93,7 @@ public final class DockFlowApplication extends Application {
             javafx.scene.layout.GridPane.setColumnIndex(resumen, estrecho ? 0 : 1);
             javafx.scene.layout.GridPane.setRowIndex(resumen, estrecho ? 1 : 0);
         });
-        return new VBox(20, paneles, tablaFifo);
+        return new VBox(10, paneles, tablaFifo);
     }
 
     private VBox crearVistaPatio() {
