@@ -123,3 +123,31 @@ Los estilos input-frame/input-focused/invalid visualizan foco o errores emitidos
 por el servicio. No se muestra un éxito de validación antes de registrar. La
 revisión de contraste usa pares de texto definidos; no acredita lector de pantalla
 ni todos los entornos gráficos. No se han generado imágenes nuevas.
+
+## Refinamiento M09-VP01
+
+Esta revisión sustituye las medidas de M09 indicadas arriba: padding central
+14/18 px, separación principal10 px, títulos28/19 px y cifras KPI34 px. Tarjetas
+con padding16 px; campos con altura mínima36 px y texto14 px. Los KPI conservan
+sus cuatro valores reales e ilustraciones de76×76 px como caja máxima.
+
+Sidebar: transición #147c72 → #0b514d; selección #217e72 → #0f6a62,
+borde #79b393 y sombra discreta. La ilustración inferior usa un encuadre de
+248×170 px sin invadir navegación; se omite cuando la altura de la escena no
+supera740 px. El encabezado integra una ilustración de300 px de ancho dentro
+de un encuadre de90 px de alto. Su superficie crema/verde suave y el texto
+secundario #4e6a5f conservan legibilidad. No se escala la escena completa.
+
+Botón principal: degradado #a95c40 → #8f4933, hover #9e5238 → #7f3f2b,
+pressed #783c2a y disabled #8d7064. Blanco sobre todos estos colores:
+contraste mínimo4.53:1 (disabled), mínimo4.89:1 en normal. En gradientes,
+los canales son monótonos y el extremo más claro determina el mínimo.
+La selección lateral tiene mínimo4.89:1. El foco usa borde #254b43 exterior;
+los campos mantienen borde verde de2 px y los errores contractuales, terracota.
+
+El botón ocupa la sexta celda del formulario si la tarjeta mide menos de620 px;
+por encima conserva el ancho completo. No cambia la solicitud ni su validación.
+El resumen comunica Patio vacío/operativo/lleno desde el snapshot, muestra
+ocupación cantidad/capacidad y conserva FRENTE/FIN/ÚLTIMO. La primera fila FIFO
+usa fondo verde suave, borde izquierdo y negrita; la selección del usuario usa
+fondo #d6e9eb y contorno. El texto de ayuda identifica el significado del frente.

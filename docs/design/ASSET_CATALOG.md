@@ -82,4 +82,20 @@ M09 consume sidebar, KPI y registro; M10 carretera/almacén/camión; M11 simulac
 
 Se conservaron sin reescalar los16 derivados cuyo hash coincide con el manifiesto. Cinco iconos laterales, almacén/camión compartido, cuatro KPI, cinco campos y camión lateral del resumen. ImageView preserva proporción; RecursosUI almacena una sola Image por ruta y crea vistas independientes. Almacén reutilizado entre sidebar y encabezado; comprobada identidad del objeto Image en la sonda.
 
-La ilustración del portapapeles no se incorpora porque esta composición no la utiliza. Las ilustraciones desaparecen antes de reducir la legibilidad en ventanas pequeñas. Se revisaron las imágenes dentro de la aplicación sobre crema, blanco y verde. El paquete ZIP y mockups permanecen externos. Presupuesto ocupado:3.84% de8 MiB.
+La ilustración del portapapeles no se incorpora porque esta composición no la utiliza. Las ilustraciones desaparecen antes de reducir la legibilidad en ventanas pequeñas. Se revisaron las imágenes dentro de la aplicación sobre crema, blanco y verde. El paquete ZIP y mockups permanecen externos. Presupuesto ocupado en M09 inicial:3.84% de8 MiB.
+
+## Derivados VP01
+
+Los mismos16 PNG se reconstruyen desde el ZIP original mediante
+`python tools/ui/refinar_recursos.py RUTA_ZIP`. Se verifican SHA-256 del paquete
+y de cada original; se recorta el margen alfa usando umbral8/255 y margen2.5%,
+se reduce proporcionalmente con Lanczos y se comprime PNG RGBA. No se amplía
+ningún original ni se genera arte nuevo. El manifiesto registra caja de recorte,
+dimensiones, peso y hash de cada derivado. Los26 seleccionados originales siguen
+catalogados; sólo16 tienen estado productivo.
+
+Cajas máximas productivas: iconos64×64, KPI192×192, almacén720×480 y camión460×180.
+Peso PNG:610546 bytes (7.28% de8 MiB), incremento288372 bytes respecto a322174.
+Los textos incrustados continúan siendo decorativos. El icono blanco de camión
+también se reutiliza sobre el botón terracota accesible. El encuadre del almacén
+se realiza en JavaFX; el PNG conserva el recurso completo después del recorte alfa.

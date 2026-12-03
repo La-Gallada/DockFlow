@@ -278,17 +278,35 @@ public final class VerificarInterfaz {
             }));
             fx(() -> { stage.setWidth(1366); stage.setHeight(768); return null; });
             tab(0); capture("m09-02-registro-con-vehiculos");
+            check("VP01 estado operativo y ocupación real tres de ocho", fx(() -> label("resumen-estado").getText().equals("Patio operativo")
+                    && ((ProgressBar)nodes().stream().filter(n -> "resumen-ocupacion".equals(n.getId())).findFirst().orElseThrow()).getProgress()==3.0/8));
+            check("VP01 primera fila útil visible sin desplazar a 1366", fx(() -> {
+                Node fila=fifo().lookupAll(".table-row-cell").stream().filter(n -> n instanceof TableRow<?> r && r.getIndex()==0).findFirst().orElseThrow();
+                return fila.localToScene(fila.getBoundsInLocal()).getMaxY() < message().localToScene(message().getBoundsInLocal()).getMinY()-10;
+            }));
+            check("VP01 frente distinguido de selección", fx(() -> {
+                fifo().getSelectionModel().select(1);
+                var filas=fifo().lookupAll(".table-row-cell").stream().filter(TableRow.class::isInstance).map(TableRow.class::cast).toList();
+                return filas.stream().anyMatch(r -> r.getIndex()==0 && r.getPseudoClassStates().contains(javafx.css.PseudoClass.getPseudoClass("front")) && !r.isSelected())
+                    && filas.stream().anyMatch(r -> r.getIndex()==1 && r.isSelected() && !r.getPseudoClassStates().contains(javafx.css.PseudoClass.getPseudoClass("front")));
+            }));
+            fx(() -> { ((ScrollPane)nodes().stream().filter(n -> "contenido-scroll".equals(n.getId())).findFirst().orElseThrow()).setVvalue(1); return null; });
+            capture("vp01-frente-y-seleccion");
+            tab(0);
+            fx(() -> { fifo().getSelectionModel().clearSelection(); return null; });
             register("QA-090"); capture("m09-04-placa-duplicada");
             reset(true); tab(0); press("Consultar frente");
             check("M09 consulta vacía contractual", fx(() -> message().getText().contains("COLA_VACIA") && label("consulta-frente").getText().contains("COLA_VACIA")));
-            check("M09 resumen vacío y último menos uno", fx(() -> label("resumen-estado").getText().equals("LLENA: No   ·   VACÍA: Sí")
+            check("M09 resumen vacío y último menos uno", fx(() -> label("resumen-estado").getText().equals("Patio vacío")
                     && label("resumen-ultimo").getText().contains("−1") && fifo().getItems().isEmpty()));
             check("M09 placeholder FIFO claro", fx(() -> ((Label)fifo().getPlaceholder()).getText().contains("No hay vehículos en espera")));
             capture("m09-01-registro-inicial");
+            check("VP01 barra vacía", fx(() -> ((ProgressBar)nodes().stream().filter(n -> "resumen-ocupacion".equals(n.getId())).findFirst().orElseThrow()).getProgress()==0));
             tab(2); press("Cargar demostración"); tab(0);
-            check("M09 resumen lleno frente igual fin sin confusión", fx(() -> label("resumen-estado").getText().equals("LLENA: Sí   ·   VACÍA: No")
+            check("M09 resumen lleno frente igual fin sin confusión", fx(() -> label("resumen-estado").getText().equals("Patio lleno")
                     && label("resumen-frente").getText().equals(label("resumen-fin").getText()) && label("kpi-cantidad").getText().equals("8")));
             register("QA-099"); capture("m09-05-cola-llena");
+            check("VP01 barra llena", fx(() -> ((ProgressBar)nodes().stream().filter(n -> "resumen-ocupacion".equals(n.getId())).findFirst().orElseThrow()).getProgress()==1));
             search("DF-001");
             fx(() -> { stage.setWidth(1366); stage.setHeight(768); return null; });
             capture("m09-07-sidebar-navegacion");
