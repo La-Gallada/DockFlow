@@ -40,6 +40,6 @@ with zipfile.ZipFile(io.BytesIO(archive)) as package:
         item.update(dimensions=list(image.size), bytes=len(encoded), sha256=hashlib.sha256(encoded).hexdigest(),
                     crop_box=list(bounds), alpha_threshold=8, derivative_revision="M09-VP01",
                     display_box=[box[0]//2,box[1]//2])
-manifest["production_bytes"] = sum(i["bytes"] for i in manifest["derivatives"] if i["status"] == "production-M09")
+manifest["production_bytes"] = sum(i["bytes"] for i in manifest["derivatives"] if i["status"].startswith("production-"))
 manifest_path.write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
 print("Producción PNG:",manifest["production_bytes"],"bytes")

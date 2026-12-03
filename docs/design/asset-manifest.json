@@ -685,19 +685,26 @@
       ],
       "original_bytes": 1388545,
       "dimensions": [
-        360,
-        180
+        477,
+        300
       ],
-      "bytes": 70172,
-      "sha256": "d3b389abba99b28724c11f9391bbdd1394a335c6c2ca91e9f8f26b846c4ac32b",
+      "bytes": 187406,
+      "sha256": "0a0fc26a84a361f7b2a18592b3c99e81b0207a157f6da4c4d4a0f80fc9db8448",
       "proposed_destination": "dockflow-ui/src/main/resources/illustrations/circular/central-warehouse.png",
       "display_box": [
-        180,
-        180
+        240,
+        150
       ],
       "phase": "M10",
       "use": "Almacén central decorativo",
-      "status": "staged-external"
+      "status": "production-M10",
+      "crop_box": [
+        217,
+        20,
+        1555,
+        861
+      ],
+      "alpha_threshold": 8
     },
     {
       "original": "assets/circular/illustrations/circular-road.png",
@@ -708,19 +715,26 @@
       ],
       "original_bytes": 1555449,
       "dimensions": [
-        920,
-        613
+        798,
+        800
       ],
-      "bytes": 308792,
-      "sha256": "afea3a1f8461bebd1637b0c42613ecc070ae27f8a9c1e1bea8d858c3e1a91834",
+      "bytes": 523251,
+      "sha256": "63e205f40dc31aa722cca96a9a466609663370d877140f9fcd6a8567d110932e",
       "proposed_destination": "dockflow-ui/src/main/resources/illustrations/circular/circular-road.png",
       "display_box": [
-        460,
-        460
+        550,
+        400
       ],
       "phase": "M10",
       "use": "Carretera decorativa; posiciones dinámicas",
-      "status": "staged-external"
+      "status": "production-M10",
+      "crop_box": [
+        261,
+        10,
+        1257,
+        1008
+      ],
+      "alpha_threshold": 8
     },
     {
       "original": "assets/circular/vehicles/truck-top-down.png",
@@ -731,19 +745,26 @@
       ],
       "original_bytes": 1274785,
       "dimensions": [
-        48,
-        144
+        73,
+        240
       ],
-      "bytes": 9871,
-      "sha256": "ef55841ad1ccf1348e051811d1052f9d8e2c2e1399875f0ffc8fe4b5c9038665",
+      "bytes": 22087,
+      "sha256": "6462ab15a76faab2b03fc2e6bf2baef8189d2d1c4a68c5462d110ee3ea9e1a5d",
       "proposed_destination": "dockflow-ui/src/main/resources/illustrations/circular/truck-top-down.png",
       "display_box": [
-        72,
-        72
+        48,
+        120
       ],
       "phase": "M10",
       "use": "Vehículo ocupado; placa e índice nativos",
-      "status": "staged-external"
+      "status": "production-M10",
+      "crop_box": [
+        32,
+        0,
+        690,
+        2172
+      ],
+      "alpha_threshold": 8
     },
     {
       "original": "assets/kpi/free-spaces.png",
@@ -1404,5 +1425,5 @@
     }
   ],
   "staged_bytes": 945476,
-  "production_bytes": 610546
+  "production_bytes": 1343290
 }
