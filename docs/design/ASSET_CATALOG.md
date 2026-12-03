@@ -99,3 +99,20 @@ Peso PNG:610546 bytes (7.28% de8 MiB), incremento288372 bytes respecto a322174.
 Los textos incrustados continúan siendo decorativos. El icono blanco de camión
 también se reutiliza sobre el botón terracota accesible. El encuadre del almacén
 se realiza en JavaFX; el PNG conserva el recurso completo después del recorte alfa.
+
+## Integración M10
+
+Tres derivados adicionales desde originales V07, con recorte alfa y reducción
+proporcional reproducible en `tools/ui/preparar_circular.py`:
+
+| Recurso | Resolución | Bytes | Uso |
+| --- | --- | ---: | --- |
+| central-warehouse.png | 477×300 | 187406 | Almacén central decorativo |
+| circular-road.png | 798×800 | 523251 | Carretera sin vehículos ni índices fijos |
+| truck-top-down.png | 73×240 | 22087 | Sólo celdas ocupadas del snapshot |
+
+Incremento:732744 bytes. Total19 PNG:1343290 bytes,16.01% del presupuesto de8 MiB.
+Se verifican hashes originales y finales; preserveRatio y caché de RecursosUI se
+conservan. Direction-sign no aporta información adicional a la leyenda y no se
+incorpora. Logistics-circuit no se usa porque contiene vehículos fijos. Ninguna
+captura/mockup forma parte de los recursos ejecutables. Originales intactos.

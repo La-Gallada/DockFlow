@@ -89,3 +89,28 @@ ilustración lateral es decorativa; el resultado de consultarFrente sigue separa
 TablaFifo añade la pseudoclase `front` a la primera fila lógica, limpiándola cuando
 una fila virtualizada deja de representarla. `selected` tiene un tratamiento
 distinto; los datos y el orden contractual permanecen intactos.
+
+## M10: arreglo circular
+
+`VistaArregloCircular` es un Pane reutilizable que proyecta `EstadoPatio.celdas()`.
+Cada posición es un Button nativo con índice físico estable. La coordenada usa
+únicamente índice/capacidad y tamaño del contenedor, en sentido horario desde
+arriba. La carretera y el almacén son ImageView decorativos; no contienen datos
+operativos. Los vehículos aparecen exclusivamente en celdas ocupadas.
+
+Hasta ocho posiciones se muestran placa y banderas independientes; por encima
+se usan marcadores compactos, tooltip, nombre accesible y selección con detalle
+textual. La vista física complementaria conserva siempre placa, índice, posición
+lógica, turno y todas las banderas. `TablaFifo` se reutiliza con identificador
+distinto para separar orden lógico de distribución física, sin otro motor.
+
+`ControlCapacidad` presenta constantes de rango/recomendación y convierte el texto
+a entero. El servicio valida el rango mediante `reiniciar(int)`. La coordinación
+de DockFlowApplication solicita confirmación y no toca el simulador. El reinicio
+completo preexistente en Historial se rotula ahora «Reiniciar sesión» para no
+confundirlo con el reinicio independiente del patio.
+
+Clases: `circle-cell`, `circle-occupied`, `circle-free`, `circle-front`,
+`circle-found`, `circle-compact`, `circle-index`, `circle-plate`, `circle-flags`,
+`circle-center`, `circle-legend`; pseudoclase `selected` para selección de posición.
+La selección conserva sólo un índice visual, nunca un estado de negocio paralelo.

@@ -61,3 +61,13 @@ sólo admite PR hacia main. Durante el trabajo, el PR #9 fue fusionado extername
 a main (ced9bd4,2026-12-03 a09:28 hora de Costa Rica). Astra no ejecutó esa
 fusión. El PR #10 de M09 presenta ahora sólo su continuación frente a main.
 Esta observación no sustituye aceptación humana ni declara cerrado M08.
+
+## Autorización M10
+
+El 2026-12-03 el director autorizó explícitamente iniciar M10 en paralelo desde
+`03c4c74`, en `ui/astra-m10-arreglo-circular`, manteniendo separado el PR #11.
+Durante la intervención se observó su fusión externa a main mediante `eb5e6f5`
+(10:26:49, Costa Rica). Astra no ejecutó esa fusión ni cambió la base autorizada.
+El PR de M10 puede dirigirse a main mostrando únicamente su propia continuación.
+La aprobación visual de supervisión de M09 no declara aceptación humana de M08.
+No se autoriza M11 por esta decisión.

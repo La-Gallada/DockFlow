@@ -165,8 +165,175 @@ public final class VerificarInterfaz {
                     }
                 }
             });
-            button("Reiniciar patio").fire(); return null;
+            button("Reiniciar sesión").fire(); return null;
         });
+    }
+
+    private static Node node(String id) {
+        return nodes().stream().filter(n -> id.equals(n.getId())).findFirst().orElseThrow();
+    }
+
+    private static void capacity(String value, boolean confirm) throws Exception {
+        tab(1);
+        fx(() -> {
+            field("capacidad-entrada").setText(value);
+            Platform.runLater(() -> {
+                for (Window window : new ArrayList<>(Window.getWindows())) {
+                    if (window.getScene()!=null && window.getScene().getRoot() instanceof DialogPane dialog) {
+                        if (value.equals("3") && confirm) {
+                            dialog.applyCss(); dialog.layout();
+                            WritableImage image=window.getScene().snapshot(null);
+                            BufferedImage png=new BufferedImage((int)image.getWidth(),(int)image.getHeight(),BufferedImage.TYPE_INT_ARGB);
+                            for(int y=0;y<png.getHeight();y++) for(int x=0;x<png.getWidth();x++) png.setRGB(x,y,image.getPixelReader().getArgb(x,y));
+                            try { ImageIO.write(png,"png",output.resolve("m10-confirmacion-capacidad.png").toFile()); }
+                            catch(java.io.IOException e) { throw new RuntimeException(e); }
+                        }
+                        ((Button)dialog.lookupButton(confirm?ButtonType.OK:ButtonType.CANCEL)).fire();
+                        break;
+                    }
+                }
+            });
+            ((Button)node("aplicar-capacidad")).fire(); return null;
+        });
+    }
+
+    private static String physical(int index) {
+        return ((Label)node("fisica-"+index).lookup(".cell-value")).getText();
+    }
+
+    private static String circularFifo() {
+        TableView<?> table=(TableView<?>)node("tabla-fifo-circular");
+        StringJoiner join=new StringJoiner(",");
+        for(int i=0;i<table.getItems().size();i++) join.add(table.getColumns().get(1).getCellData(i).toString());
+        return join.toString();
+    }
+
+    private static void circleCapture(String name) throws Exception {
+        tab(1);
+        fx(() -> {
+            ScrollPane scroll=(ScrollPane)node("contenido-scroll");
+            stage.getScene().getRoot().applyCss(); stage.getScene().getRoot().layout();
+            Bounds b=node("circulo").localToScene(node("circulo").getBoundsInLocal());
+            Bounds content=scroll.getContent().localToScene(scroll.getContent().getBoundsInLocal());
+            double range=scroll.getContent().getBoundsInLocal().getHeight()-scroll.getViewportBounds().getHeight();
+            stage.getScene().getRoot().requestFocus();
+            scroll.setVvalue(Math.max(0,(b.getMinY()-content.getMinY()-35)/range));
+            return null;
+        });
+        capture(name);
+    }
+
+    private static void attend() throws Exception {
+        tab(1); fx(() -> { ((Button)node("circular-atender")).fire(); return null; });
+    }
+
+    private static void m10() throws Exception {
+        fx(() -> { stage.setWidth(1448); stage.setHeight(1086); return null; });
+        capacity("8",true); circleCapture("m10-vacio-capacidad8");
+        check("M10 ocho posiciones vacías y sin último",fx(() -> node("circulo").lookupAll(".circle-cell").size()==8
+                && label("circular-indices").getText().contains("ÚLTIMO —") && node("circular-0").getAccessibleText().contains("FRENTE FIN")));
+        capacity("3",true);
+        register("QA-001"); register("QA-002"); register("QA-003");
+        String before=fx(VerificarInterfaz::snapshot);
+        register("QA-004");
+        check("CP-01 cuarto rechazado sin mutación",fx(() -> message().getText().contains("COLA_LLENA") && snapshot().equals(before) && circularFifo().equals("QA-001,QA-002,QA-003")));
+        circleCapture("m10-cp01-llena");
+        var posicionB=fx(() -> node("circular-1").getBoundsInParent());
+        attend();
+        check("CP-02 extracción libera sólo índice cero",fx(() -> physical(0).equals("LIBRE") && physical(1).equals("QA-002") && physical(2).equals("QA-003")));
+        register("QA-004"); circleCapture("m10-cp02-reutilizacion");
+        check("CP-02 reutiliza físico cero y FIFO B C D",fx(() -> physical(0).equals("QA-004") && circularFifo().equals("QA-002,QA-003,QA-004")
+                && label("circular-indices").getText().contains("FRENTE 1  ·  FIN 1  ·  ÚLTIMO 0")));
+        check("CP-02 posiciones gráficas estables",fx(() -> node("circular-1").getBoundsInParent().equals(posicionB)));
+        fx(() -> { ((ScrollPane)node("contenido-scroll")).setVvalue(1); return null; });
+        capture("m10-cp02-fifo");
+        search("qa-004"); circleCapture("m10-busqueda-exitosa");
+        check("M10 búsqueda placa índice lógica y turno",fx(() -> searchText().contains("QA-004") && searchText().contains("físico 0") && searchText().contains("lógica 2") && searchText().contains("turno 3")
+                && node("circular-0").getStyleClass().contains("circle-found")));
+        fx(() -> { ((Button)node("circular-2")).fire(); node("circular-2").requestFocus(); return null; });
+        capture("m10-seleccion-busqueda-frente");
+        check("M10 selección foco frente y búsqueda distintos",fx(() -> node("circular-2").isFocused()
+                && node("circular-2").getPseudoClassStates().contains(javafx.css.PseudoClass.getPseudoClass("selected"))
+                && node("circular-0").getStyleClass().contains("circle-found") && node("circular-1").getStyleClass().contains("circle-front")
+                && label("circular-detalle").getText().contains("QA-003")));
+        String searched=fx(VerificarInterfaz::snapshot);
+        fx(() -> { ((Button)node("circular-consultar")).fire(); return null; });
+        check("M10 consulta circular no muta ni borra búsqueda",fx(() -> snapshot().equals(searched) && highlights()==1 && label("circular-consulta").getText().contains("QA-002")));
+        register("QA-004");
+        check("M10 duplicado preserva búsqueda circular",fx(() -> message().getText().contains("PLACA_DUPLICADA") && node("circular-0").getStyleClass().contains("circle-found")));
+        search("ZZ-999"); circleCapture("m10-busqueda-inexistente");
+        check("M10 ausencia limpia ambas vistas",fx(() -> highlights()==0 && node("circulo").lookupAll(".circle-found").isEmpty() && searchText().contains("NO_ENCONTRADO")));
+        search("QA-004");
+        for(String plate:new String[]{"QA-002","QA-003","QA-004"}) {
+            fx(() -> { ((Button)node("circular-consultar")).fire(); return null; });
+            check("CP-03 próximo exacto " + plate,fx(() -> label("circular-consulta").getText().startsWith("Próximo: "+plate)));
+            attend();
+            if (plate.equals("QA-002")) check("M10 atención invalida búsqueda circular",fx(() -> highlights()==0 && node("circulo").lookupAll(".circle-found").isEmpty() && searchText().isEmpty()));
+        }
+        circleCapture("m10-cp03-vacia");
+        tab(3); capture("m10-cp03-historial"); tab(1);
+        check("CP-03 todas libres e historial cuatro atenciones",fx(() -> physical(0).equals("LIBRE") && physical(1).equals("LIBRE") && physical(2).equals("LIBRE") && label("kpi-atendidos").getText().equals("4")));
+        String history=fx(VerificarInterfaz::snapshot);
+        capacity("8",false);
+        check("M10 cancelar capacidad conserva historial no vacío",fx(() -> snapshot().equals(history) && label("kpi-atendidos").getText().equals("4")));
+        for(int round=0;round<5;round++) {
+            String[] plates=new String[3];
+            for(int j=0;j<3;j++) { plates[j]=String.format("QC-%03d",round*3+j); register(plates[j]); }
+            final String expected=String.join(",",plates);
+            check("CP-04 FIFO vuelta "+round,fx(() -> circularFifo().equals(expected)));
+            for(int j=0;j<3;j++) attend();
+            check("CP-04 sin desbordamiento vuelta "+round,fx(() -> label("circular-indices").getText().contains("FRENTE 1  ·  FIN 1  ·  ÚLTIMO —") && circularFifo().isEmpty()));
+        }
+        circleCapture("m10-cp04-cinco-vueltas");
+        capacity("1",true); register("UN-001"); circleCapture("m10-capacidad1-coincidencia");
+        check("M10 cambio confirmado limpia historial",fx(() -> label("kpi-atendidos").getText().equals("0")));
+        check("M10 capacidad uno tres banderas simultáneas",fx(() -> node("circulo").lookupAll(".circle-cell").size()==1 && node("circular-0").getAccessibleText().contains("FRENTE FIN ÚLTIMO")));
+        check("M10 tres banderas visibles sin elipsis",fx(() -> node("circular-0").lookup(".circle-flags").lookup(".text") instanceof javafx.scene.text.Text text && text.getText().contains("ÚLTIMO")));
+        attend(); attend();
+        check("M10 vacío contractual y dos banderas",fx(() -> message().getText().contains("COLA_VACIA") && node("circular-0").getAccessibleText().contains("FRENTE FIN") && !node("circular-0").getAccessibleText().contains("ÚLTIMO")));
+        capacity("20",true);
+        for(int i=0;i<20;i++) register(String.format("VE-%03d",i));
+        circleCapture("m10-capacidad20");
+        check("M10 veinte posiciones reales con vehículos",fx(() -> node("circulo").lookupAll(".circle-cell").size()==20 && node("circulo").lookupAll(".circle-occupied").size()==20 && label("kpi-capacidad").getText().equals("20")));
+        for(int[] size:new int[][]{{900,620},{1120,720},{1366,768},{1920,1080}}) {
+            fx(() -> { stage.setWidth(size[0]); stage.setHeight(size[1]); return null; });
+            circleCapture("m10-cap20-ventana-"+size[0]);
+            check("M10 marcadores sin solapamiento "+size[0],fx(() -> {
+                var cells=node("circulo").lookupAll(".circle-cell").stream().toList();
+                for(int i=0;i<cells.size();i++) for(int j=i+1;j<cells.size();j++) if(cells.get(i).getBoundsInParent().intersects(cells.get(j).getBoundsInParent())) return false;
+                return cells.stream().allMatch(n -> n.getBoundsInParent().getMinX()>=0 && n.getBoundsInParent().getMaxX()<=node("circulo").getBoundsInLocal().getWidth());
+            }));
+            check("M10 estado global visible "+size[0],fx(VerificarInterfaz::globalVisible));
+        }
+        search("VE-005");
+        String full=fx(VerificarInterfaz::snapshot);
+        capacity("3",false);
+        check("M10 cancelar preserva estado historial y búsqueda",fx(() -> snapshot().equals(full) && highlights()==1 && label("kpi-capacidad").getText().equals("20")));
+        capacity("0",true);
+        check("M10 capacidad inválida contractual sin mutación",fx(() -> message().getText().contains("CAPACIDAD_INVALIDA") && snapshot().equals(full) && highlights()==1));
+        capacity("21",true);
+        check("M10 máximo contractual rechazado sin mutación",fx(() -> message().getText().contains("CAPACIDAD_INVALIDA") && snapshot().equals(full) && highlights()==1));
+        fx(() -> { field("capacidad-entrada").setText("abc"); ((Button)node("aplicar-capacidad")).fire(); return null; });
+        check("M10 entrada no entera accesible sin operación destructiva",fx(() -> message().getText().contains("Entrada no interpretable") && message().getAccessibleText().equals(message().getText()) && snapshot().equals(full)));
+        reset(true); tab(2); press("Paso de llegada");
+        capacity("3",true); tab(2); press("Paso de llegada");
+        check("M10 reinicio patio conserva cursor del simulador",fx(() -> message().getText().contains("DF-002") && label("kpi-cantidad").getText().equals("1") && label("kpi-capacidad").getText().equals("3")));
+        capacity("8",false); tab(2); press("Paso de llegada");
+        check("M10 cancelación conserva cursor",fx(() -> message().getText().contains("DF-003") && label("kpi-capacidad").getText().equals("3")));
+        tab(0);
+        check("M10 registro comparte FIFO y capacidad con simulación",fx(() -> fifo().getItems().size()==2 && circularFifo().equals("DF-002,DF-003")));
+        reset(true);
+        String[] secuencia=new String[4];
+        for(int i=0;i<4;i++) { tab(2); press("Paso aleatorio"); secuencia[i]=fx(() -> message().getText().split(" · ")[1]+message().getText().split(" · ")[2]); }
+        reset(true); tab(2); press("Paso aleatorio"); press("Paso aleatorio"); capacity("3",true);
+        for(int i=2;i<4;i++) {
+            tab(2); press("Paso aleatorio"); final String esperado=secuencia[i];
+            check("M10 reinicio patio preserva secuencia aleatoria paso "+i,fx(() -> (message().getText().split(" · ")[1]+message().getText().split(" · ")[2]).equals(esperado)));
+        }
+        capacity("8",true); tab(2); press("Cargar demostración");
+        fx(() -> { stage.setWidth(1448); stage.setHeight(1086); return null; });
+        circleCapture("m10-capacidad8-premium");
+        tab(1); fx(() -> { stage.getScene().getRoot().requestFocus(); return null; }); capture("m10-pantalla-completa");
     }
 
     public static void main(String[] args) throws Exception {
@@ -341,6 +508,7 @@ public final class VerificarInterfaz {
                 Bounds b=fifo().localToScene(fifo().getBoundsInLocal());
                 return b.getMaxY()<=stage.getScene().getHeight() && globalVisible();
             }));
+            m10();
         } finally {
             if (stage != null) fx(() -> { stage.close(); return null; });
             Platform.exit();

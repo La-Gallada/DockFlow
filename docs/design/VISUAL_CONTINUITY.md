@@ -102,3 +102,23 @@ del formulario para dejar visible una primera fila FIFO completa. En tarjetas
 amplias conserva el ancho completo de la referencia. Consulta detallada y errores
 pueden requerir desplazamiento; no se ocultan para imitar una captura. La
 ilustración inferior desaparece en ventanas bajas antes de recortar navegación.
+
+## M10 frente al mockup circular
+
+Se conserva el shell aprobado, KPI compartidos, barra de acciones, circuito como
+protagonista y leyenda lateral. La composición apila leyenda/capacidad por debajo
+de1000 px de contenido. El lienzo mantiene580 px de altura para no volver ilegibles
+sus índices; en ventanas bajas se desplaza verticalmente.
+
+Se corrigen las contradicciones de la referencia: FIN es siguiente inserción,
+ÚLTIMO es la última posición lógica ocupada, y los vehículos restantes no avanzan
+físicamente al atender. Las coordenadas pertenecen a las posiciones del arreglo.
+La carretera top-down y el almacén individuales difieren de la ilustración del
+mockup, pero se usan sin deformación ni arte generado. No se incorpora la escena
+con camiones fijos ni se duplica navegación mediante pestañas.
+
+Las celdas completas usan120×128 px (capacidad1:160 px de alto para tres banderas).
+Las compactas usan42×54 px sin sombra para evitar invasión entre marcadores.
+El índice tiene15 px, placa13 px y banderas11 px; su texto completo permanece en
+detalle físico, tooltip y nombre accesible. Las banderas de capacidad1 se comprueban
+también en el texto realmente renderizado, no sólo en los datos del control.
