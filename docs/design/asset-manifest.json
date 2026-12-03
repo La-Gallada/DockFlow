@@ -1,0 +1,1280 @@
+{
+  "package": "DockFlow_Premium_Assets_V07.zip",
+  "package_sha256": "07b8be14c2bb87137ed22ac9f33df84e55e8789ebcb49f1d8c46a996aaa9dcf4",
+  "inventory": [
+    {
+      "original": "assets/circular/icons/direction-sign.png",
+      "sha256": "938d06d8842159d025b7de94adb9dc827ea91db72803a5eaacdf1a7bc99fe2f7",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "bytes": 1211413,
+      "mode": "RGBA",
+      "alpha_range": [
+        0,
+        254
+      ],
+      "selected": false
+    },
+    {
+      "original": "assets/circular/illustrations/central-warehouse.png",
+      "sha256": "330839e7420e9513fff8b7d25106eb67d7c672bf672807f1776199ef86dd08fa",
+      "dimensions": [
+        1774,
+        887
+      ],
+      "bytes": 1388545,
+      "mode": "RGBA",
+      "alpha_range": [
+        0,
+        255
+      ],
+      "selected": true
+    },
+    {
+      "original": "assets/circular/illustrations/circular-road.png",
+      "sha256": "5248220ad86b5c04ba08d89412b9887bb6b065a76ebd3745eab297aef87a30f3",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "bytes": 1555449,
+      "mode": "RGBA",
+      "alpha_range": [
+        0,
+        254
+      ],
+      "selected": true
+    },
+    {
+      "original": "assets/circular/markers/front-marker.png",
+      "sha256": "807d9ed46bee67e53ae9c4c7abfd6d4f4c9911d442ca34c71c25c69ee160dbc7",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "bytes": 1293020,
+      "mode": "RGBA",
+      "alpha_range": [
+        0,
+        254
+      ],
+      "selected": false
+    },
+    {
+      "original": "assets/circular/vehicles/pickup-top-down.png",
+      "sha256": "b4ce27c4782b59e66231e9049a541d6bc2061df19220f47627ea1a4e701a4b1a",
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "bytes": 1479782,
+      "mode": "RGBA",
+      "alpha_range": [
+        0,
+        254
+      ],
+      "selected": false
+    },
+    {
+      "original": "assets/circular/vehicles/truck-top-down.png",
+      "sha256": "51ea62320e7157304db85153220140ddd217ae47fd7fc17f82ef228681875fd0",
+      "dimensions": [
+        724,
+        2172
+      ],
+      "bytes": 1274785,
+      "mode": "RGBA",
+      "alpha_range": [
+        0,
+        255
+      ],
+      "selected": true
+    },
+    {
+      "original": "assets/general/headers/warehouse-dark-teal.png",
+      "sha256": "95b477f5cb0002aaec05c7c6f6753b518c5043d2d1c3d01f248f602519ef9cd1",
+      "dimensions": [
+        1672,
+        941
+      ],
+      "bytes": 2109079,
+      "mode": "RGBA",
+      "alpha_range": [
+        14,
+        252
+      ],
+      "selected": false
+    },
+    {
+      "original": "assets/general/headers/warehouse-truck-dark-teal.png",
+      "sha256": "98e893393961e95837b9d0f2af0d38f97de370b8a24d1f97d4666f379815650c",
+      "dimensions": [
+        1672,
+        941
+      ],
+      "bytes": 2135530,
+      "mode": "RGBA",
+      "alpha_range": [
+        7,
+        252
+      ],
+      "selected": false
+    },
+    {
+      "original": "assets/general/illustrations/truck-front.png",
+      "sha256": "be72c409a3ee3402f1c370d4029e7262eb3befebaaa410ea77e494a15de7d2a7",
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "bytes": 2147999,
+      "mode": "RGBA",
+      "alpha_range": [
+        2,
+        252
+      ],
+      "selected": false
+    },
+    {
+      "original": "assets/general/illustrations/truck-rear.png",
+      "sha256": "9600a12a47b0b4babe0656f01f9ff4869d5fb0255a5b25c7322ac60df328c427",
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "bytes": 2110883,
+      "mode": "RGBA",
+      "alpha_range": [
+        1,
+        253
+      ],
+      "selected": false
+    },
+    {
+      "original": "assets/kpi/free-spaces.png",
+      "sha256": "1dc0a255b0368ef88a24c93b591f5d7e5b91bfc76ffc90e1bd17249d6469ee3e",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "bytes": 1568600,
+      "mode": "RGBA",
+      "alpha_range": [
+        0,
+        254
+      ],
+      "selected": true
+    },
+    {
+      "original": "assets/kpi/vehicles-served.png",
+      "sha256": "94a5e5e06250f1fed92b4e0aea89a4be9cb87a5c761f97f920e620be9b271fb7",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "bytes": 1293420,
+      "mode": "RGBA",
+      "alpha_range": [
+        0,
+        254
+      ],
+      "selected": true
+    },
+    {
+      "original": "assets/kpi/vehicles-waiting.png",
+      "sha256": "8c0915a9705664406fd242329107b2438684f73a5542f00449560c41ae1489d6",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "bytes": 1414237,
+      "mode": "RGBA",
+      "alpha_range": [
+        0,
+        254
+      ],
+      "selected": true
+    },
+    {
+      "original": "assets/kpi/yard-capacity.png",
+      "sha256": "5f3c9bda0308b6d5419bf6cb9d56dd185f616186c8e4df4f9490aaa623e07bb3",
+      "dimensions": [
+        1312,
+        1199
+      ],
+      "bytes": 1165345,
+      "mode": "RGBA",
+      "alpha_range": [
+        0,
+        255
+      ],
+      "selected": true
+    },
+    {
+      "original": "assets/kpi/yard-occupancy.png",
+      "sha256": "306a89cd71fcbcff8063df046b9ea22c9efc2379b5f40e13ae7bd64b1b611ff0",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "bytes": 1360842,
+      "mode": "RGBA",
+      "alpha_range": [
+        0,
+        254
+      ],
+      "selected": false
+    },
+    {
+      "original": "assets/registration/buttons/register-vehicle-terracotta.png",
+      "sha256": "fa3122b5388ef99d91a22b156872a8d1c3a6f16dac7cb35b8c5c2fff880861c0",
+      "dimensions": [
+        2172,
+        724
+      ],
+      "bytes": 911929,
+      "mode": "RGBA",
+      "alpha_range": [
+        0,
+        255
+      ],
+      "selected": false
+    },
+    {
+      "original": "assets/registration/icons/arrival-time.png",
+      "sha256": "e1ec349dc33b2b4c08575758d9b13af7f6b3d81c1bd321c2526843af81373831",
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "bytes": 736079,
+      "mode": "RGBA",
+      "alpha_range": [
+        0,
+        255
+      ],
+      "selected": true
+    },
+    {
+      "original": "assets/registration/icons/cargo-pallet.png",
+      "sha256": "bc81e1965b7481339f8dcd0910bbeb27ee9f59ef2a5748fe8c2afffb30bef2bb",
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "bytes": 804433,
+      "mode": "RGBA",
+      "alpha_range": [
+        0,
+        255
+      ],
+      "selected": true
+    },
+    {
+      "original": "assets/registration/icons/carrier-id.png",
+      "sha256": "4a0b5ce015b1a1b3bf19f2c0e6855309a09e85c6bbf8c564787be43e105413ed",
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "bytes": 741845,
+      "mode": "RGBA",
+      "alpha_range": [
+        0,
+        255
+      ],
+      "selected": true
+    },
+    {
+      "original": "assets/registration/icons/license-plate.png",
+      "sha256": "15c9197c70ecb798450649a777682515fee2e0e759283bc773e92cb34e7da197",
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "bytes": 732268,
+      "mode": "RGBA",
+      "alpha_range": [
+        0,
+        255
+      ],
+      "selected": true
+    },
+    {
+      "original": "assets/registration/icons/loading-dock.png",
+      "sha256": "513a2932006d2869d440f7a4667a738c35c3b80791f880482be8448e70ad58f1",
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "bytes": 855270,
+      "mode": "RGBA",
+      "alpha_range": [
+        0,
+        255
+      ],
+      "selected": true
+    },
+    {
+      "original": "assets/registration/illustrations/cargo-truck-side.png",
+      "sha256": "4e71a948472419b7b25d862e05c9ffc84cf7407b52112725c7abfefe57e49959",
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "bytes": 684612,
+      "mode": "RGBA",
+      "alpha_range": [
+        0,
+        255
+      ],
+      "selected": true
+    },
+    {
+      "original": "assets/registration/illustrations/registration-clipboard.png",
+      "sha256": "1a8d38ca4e160483495293687bf83f7cfb65b4952271836e077f0f75e32bc870",
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "bytes": 947645,
+      "mode": "RGBA",
+      "alpha_range": [
+        0,
+        255
+      ],
+      "selected": true
+    },
+    {
+      "original": "assets/sidebar/branding/dockflow-logo.png",
+      "sha256": "6dd1a504058b3eb87057db29257feeb1af4731e68c78ba9e2fe1bce71e4f81f4",
+      "dimensions": [
+        2172,
+        724
+      ],
+      "bytes": 543757,
+      "mode": "RGBA",
+      "alpha_range": [
+        0,
+        255
+      ],
+      "selected": false
+    },
+    {
+      "original": "assets/sidebar/buttons/nav-registration-active.png",
+      "sha256": "4d6b5f82ae8dfbee1ef87c4b22eae83f96aca0def27c5a7c813d48ea01c183b8",
+      "dimensions": [
+        2172,
+        724
+      ],
+      "bytes": 1292531,
+      "mode": "RGBA",
+      "alpha_range": [
+        0,
+        255
+      ],
+      "selected": false
+    },
+    {
+      "original": "assets/sidebar/buttons/nav-turns-inactive.png",
+      "sha256": "1fa0af80a4128c4057a356bcaf227297049b6c7cc80a3664ca5f236ba8638c91",
+      "dimensions": [
+        2172,
+        724
+      ],
+      "bytes": 1688853,
+      "mode": "RGBA",
+      "alpha_range": [
+        0,
+        255
+      ],
+      "selected": false
+    },
+    {
+      "original": "assets/sidebar/icons/about-white.png",
+      "sha256": "c393320119ed269a0c101815bea8ee0c9413d83110bd1918aaa002f663958c9d",
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "bytes": 516109,
+      "mode": "RGBA",
+      "alpha_range": [
+        0,
+        255
+      ],
+      "selected": true
+    },
+    {
+      "original": "assets/sidebar/icons/calendar-white.png",
+      "sha256": "729699c6d1362c01232d9d753994721f4f4f6d5dfed0d6533dca4f46ccd01717",
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "bytes": 296288,
+      "mode": "RGBA",
+      "alpha_range": [
+        0,
+        255
+      ],
+      "selected": true
+    },
+    {
+      "original": "assets/sidebar/icons/reports-white.png",
+      "sha256": "8c786bc3d62ed5faa0a8761c28a795a3062ddc323b449b10b37fbe5864cbac10",
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "bytes": 377805,
+      "mode": "RGBA",
+      "alpha_range": [
+        0,
+        255
+      ],
+      "selected": true
+    },
+    {
+      "original": "assets/sidebar/icons/settings-white.png",
+      "sha256": "15a6f1eddb319703f77b54bb5960464387d3e4de82ac416897471d0b366e4be0",
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "bytes": 550112,
+      "mode": "RGBA",
+      "alpha_range": [
+        0,
+        255
+      ],
+      "selected": true
+    },
+    {
+      "original": "assets/sidebar/icons/truck-white.png",
+      "sha256": "e8694c685d62980175970515063da2a8c9739866e3d181c3e4895027477143d5",
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "bytes": 282477,
+      "mode": "RGBA",
+      "alpha_range": [
+        0,
+        255
+      ],
+      "selected": true
+    },
+    {
+      "original": "assets/sidebar/illustrations/sidebar-warehouse-truck.png",
+      "sha256": "3dd8897b8f983e5232ad0739855375dc3501f9016da13132f1c22d71b5a630a9",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "bytes": 1582309,
+      "mode": "RGBA",
+      "alpha_range": [
+        0,
+        254
+      ],
+      "selected": true
+    },
+    {
+      "original": "assets/simulation/icons/random-step.png",
+      "sha256": "fdd9fcbc222b18067cb690bc330578d56438ec22a015fe729468ea5f054b5de0",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "bytes": 1457065,
+      "mode": "RGBA",
+      "alpha_range": [
+        0,
+        254
+      ],
+      "selected": true
+    },
+    {
+      "original": "assets/simulation/icons/simulation-pause.png",
+      "sha256": "6342a87eee148c29bec379548a78922cbe3c332889cbe255248c33bbdb2e5dc1",
+      "dimensions": [
+        1262,
+        1246
+      ],
+      "bytes": 1255173,
+      "mode": "RGBA",
+      "alpha_range": [
+        0,
+        255
+      ],
+      "selected": true
+    },
+    {
+      "original": "assets/simulation/icons/simulation-play.png",
+      "sha256": "2b1373196086b07d6632cf7bf75b00695588ae04c8da1263c867b0df7e96c8e2",
+      "dimensions": [
+        1312,
+        1199
+      ],
+      "bytes": 1285956,
+      "mode": "RGBA",
+      "alpha_range": [
+        0,
+        255
+      ],
+      "selected": true
+    },
+    {
+      "original": "assets/simulation/icons/simulation-speed.png",
+      "sha256": "77e0a0311f7181917c963453dbc6124561d9280612a00e8dd1fdeec7a74021c1",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "bytes": 1466450,
+      "mode": "RGBA",
+      "alpha_range": [
+        0,
+        254
+      ],
+      "selected": true
+    },
+    {
+      "original": "assets/simulation/illustrations/logistics-circuit.png",
+      "sha256": "6f17b04d42b9dc95ebab780be7433a8379351de800b82da409a12fc1188f18f9",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "bytes": 1844556,
+      "mode": "RGBA",
+      "alpha_range": [
+        0,
+        254
+      ],
+      "selected": false
+    },
+    {
+      "original": "assets/simulation/illustrations/simulation-overview.png",
+      "sha256": "c6d9edfe6358eec81e5577cc080242263f4d7ad6141eacd90afc472a3f8c5d4c",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "bytes": 1817280,
+      "mode": "RGBA",
+      "alpha_range": [
+        0,
+        254
+      ],
+      "selected": false
+    },
+    {
+      "original": "assets/simulation/illustrations/vehicle-arrival.png",
+      "sha256": "504e59027b9d56df33a17c831fa85c1bcc5c86a43877ba3d2bb64a2dccf10bdb",
+      "dimensions": [
+        2172,
+        724
+      ],
+      "bytes": 1344612,
+      "mode": "RGBA",
+      "alpha_range": [
+        0,
+        255
+      ],
+      "selected": true
+    },
+    {
+      "original": "assets/simulation/illustrations/vehicle-departure.png",
+      "sha256": "1f9fbf96f1cea984cb8df02ed3bc702ce2b3d9dc89d1c02ee5922593c351412c",
+      "dimensions": [
+        1881,
+        836
+      ],
+      "bytes": 1160232,
+      "mode": "RGBA",
+      "alpha_range": [
+        0,
+        255
+      ],
+      "selected": true
+    },
+    {
+      "original": "mockups/01-registro-y-espera.png",
+      "sha256": "fe7b4b744cafad17507982d1d0a9f2049f73b5fb7d05b17dd3d3f49053be5e50",
+      "dimensions": [
+        1448,
+        1086
+      ],
+      "bytes": 1878355,
+      "mode": "RGB",
+      "alpha_range": null,
+      "selected": false
+    },
+    {
+      "original": "mockups/02-arreglo-circular.png",
+      "sha256": "8d98f26ec5e0d803947211970d2b7e423a545d7b329878838da496f22dca78b0",
+      "dimensions": [
+        1448,
+        1086
+      ],
+      "bytes": 1993499,
+      "mode": "RGB",
+      "alpha_range": null,
+      "selected": false
+    },
+    {
+      "original": "mockups/03-simulacion.png",
+      "sha256": "24a5bb954e47c9206f3ce4f5dd1161e1d74d53d9386ca3d5fd15029b2de65401",
+      "dimensions": [
+        1448,
+        1086
+      ],
+      "bytes": 1918746,
+      "mode": "RGB",
+      "alpha_range": null,
+      "selected": false
+    },
+    {
+      "original": "mockups/04-historial-y-reporte.png",
+      "sha256": "55464ec6ada10fadb6d87e3bd5e887028d1358850b1ad153afb86dc68f000ffd",
+      "dimensions": [
+        1448,
+        1086
+      ],
+      "bytes": 1945678,
+      "mode": "RGB",
+      "alpha_range": null,
+      "selected": false
+    },
+    {
+      "original": "mockups/05-turnos-y-atencion.png",
+      "sha256": "05b1e41ecf19e1c5793d21a1f66b6e6eeddaddce24c479d635f3333140a8bb1e",
+      "dimensions": [
+        1448,
+        1086
+      ],
+      "bytes": 1921725,
+      "mode": "RGB",
+      "alpha_range": null,
+      "selected": false
+    },
+    {
+      "original": "mockups/06-configuracion.png",
+      "sha256": "980a899b5347f5e187de009aa313528e946029d9959b8895a9107128a77160d3",
+      "dimensions": [
+        1448,
+        1086
+      ],
+      "bytes": 1982603,
+      "mode": "RGB",
+      "alpha_range": null,
+      "selected": false
+    }
+  ],
+  "derivatives": [
+    {
+      "original": "assets/circular/illustrations/central-warehouse.png",
+      "original_sha256": "330839e7420e9513fff8b7d25106eb67d7c672bf672807f1776199ef86dd08fa",
+      "original_dimensions": [
+        1774,
+        887
+      ],
+      "original_bytes": 1388545,
+      "dimensions": [
+        360,
+        180
+      ],
+      "bytes": 70172,
+      "sha256": "d3b389abba99b28724c11f9391bbdd1394a335c6c2ca91e9f8f26b846c4ac32b",
+      "proposed_destination": "dockflow-ui/src/main/resources/illustrations/circular/central-warehouse.png",
+      "display_box": [
+        180,
+        180
+      ],
+      "phase": "M10",
+      "use": "Almacén central decorativo",
+      "status": "staged-external"
+    },
+    {
+      "original": "assets/circular/illustrations/circular-road.png",
+      "original_sha256": "5248220ad86b5c04ba08d89412b9887bb6b065a76ebd3745eab297aef87a30f3",
+      "original_dimensions": [
+        1536,
+        1024
+      ],
+      "original_bytes": 1555449,
+      "dimensions": [
+        920,
+        613
+      ],
+      "bytes": 308792,
+      "sha256": "afea3a1f8461bebd1637b0c42613ecc070ae27f8a9c1e1bea8d858c3e1a91834",
+      "proposed_destination": "dockflow-ui/src/main/resources/illustrations/circular/circular-road.png",
+      "display_box": [
+        460,
+        460
+      ],
+      "phase": "M10",
+      "use": "Carretera decorativa; posiciones dinámicas",
+      "status": "staged-external"
+    },
+    {
+      "original": "assets/circular/vehicles/truck-top-down.png",
+      "original_sha256": "51ea62320e7157304db85153220140ddd217ae47fd7fc17f82ef228681875fd0",
+      "original_dimensions": [
+        724,
+        2172
+      ],
+      "original_bytes": 1274785,
+      "dimensions": [
+        48,
+        144
+      ],
+      "bytes": 9871,
+      "sha256": "ef55841ad1ccf1348e051811d1052f9d8e2c2e1399875f0ffc8fe4b5c9038665",
+      "proposed_destination": "dockflow-ui/src/main/resources/illustrations/circular/truck-top-down.png",
+      "display_box": [
+        72,
+        72
+      ],
+      "phase": "M10",
+      "use": "Vehículo ocupado; placa e índice nativos",
+      "status": "staged-external"
+    },
+    {
+      "original": "assets/kpi/free-spaces.png",
+      "original_sha256": "1dc0a255b0368ef88a24c93b591f5d7e5b91bfc76ffc90e1bd17249d6469ee3e",
+      "original_dimensions": [
+        1536,
+        1024
+      ],
+      "original_bytes": 1568600,
+      "dimensions": [
+        128,
+        85
+      ],
+      "bytes": 15240,
+      "sha256": "ea50a6b62b5819deca50a57e4c2fa9ce24fa70b9a029f3b55057b2ea17d745f5",
+      "proposed_destination": "dockflow-ui/src/main/resources/icons/kpi/free-spaces.png",
+      "display_box": [
+        64,
+        64
+      ],
+      "phase": "M09",
+      "use": "Acompañamiento del valor contractual",
+      "status": "staged-external"
+    },
+    {
+      "original": "assets/kpi/vehicles-served.png",
+      "original_sha256": "94a5e5e06250f1fed92b4e0aea89a4be9cb87a5c761f97f920e620be9b271fb7",
+      "original_dimensions": [
+        1536,
+        1024
+      ],
+      "original_bytes": 1293420,
+      "dimensions": [
+        128,
+        85
+      ],
+      "bytes": 10842,
+      "sha256": "36422f23263d34746b85a08103cc9add9eb8e63cdd7574aefc03004696d9780c",
+      "proposed_destination": "dockflow-ui/src/main/resources/icons/kpi/vehicles-served.png",
+      "display_box": [
+        64,
+        64
+      ],
+      "phase": "M09",
+      "use": "Acompañamiento del valor contractual",
+      "status": "staged-external"
+    },
+    {
+      "original": "assets/kpi/vehicles-waiting.png",
+      "original_sha256": "8c0915a9705664406fd242329107b2438684f73a5542f00449560c41ae1489d6",
+      "original_dimensions": [
+        1536,
+        1024
+      ],
+      "original_bytes": 1414237,
+      "dimensions": [
+        128,
+        85
+      ],
+      "bytes": 12177,
+      "sha256": "3956af6e4d715418c9311de1ed6f3f9068ea99df1d66efbe89c828394bb5a171",
+      "proposed_destination": "dockflow-ui/src/main/resources/icons/kpi/vehicles-waiting.png",
+      "display_box": [
+        64,
+        64
+      ],
+      "phase": "M09",
+      "use": "Acompañamiento del valor contractual",
+      "status": "staged-external"
+    },
+    {
+      "original": "assets/kpi/yard-capacity.png",
+      "original_sha256": "5f3c9bda0308b6d5419bf6cb9d56dd185f616186c8e4df4f9490aaa623e07bb3",
+      "original_dimensions": [
+        1312,
+        1199
+      ],
+      "original_bytes": 1165345,
+      "dimensions": [
+        128,
+        117
+      ],
+      "bytes": 18288,
+      "sha256": "5b881d4a9bdebc551c034344a967b059bf17d8caf509c1cdf7a414a84413f50b",
+      "proposed_destination": "dockflow-ui/src/main/resources/icons/kpi/yard-capacity.png",
+      "display_box": [
+        64,
+        64
+      ],
+      "phase": "M09",
+      "use": "Acompañamiento del valor contractual",
+      "status": "staged-external"
+    },
+    {
+      "original": "assets/registration/icons/arrival-time.png",
+      "original_sha256": "e1ec349dc33b2b4c08575758d9b13af7f6b3d81c1bd321c2526843af81373831",
+      "original_dimensions": [
+        1254,
+        1254
+      ],
+      "original_bytes": 736079,
+      "dimensions": [
+        64,
+        64
+      ],
+      "bytes": 4777,
+      "sha256": "96a60ff4bd7758b07b34f32aca749e52087a094a37dc22bd9fd94845433023c9",
+      "proposed_destination": "dockflow-ui/src/main/resources/icons/fields/arrival-time.png",
+      "display_box": [
+        32,
+        32
+      ],
+      "phase": "M09",
+      "use": "Etiqueta de campo con texto nativo",
+      "status": "staged-external"
+    },
+    {
+      "original": "assets/registration/icons/cargo-pallet.png",
+      "original_sha256": "bc81e1965b7481339f8dcd0910bbeb27ee9f59ef2a5748fe8c2afffb30bef2bb",
+      "original_dimensions": [
+        1254,
+        1254
+      ],
+      "original_bytes": 804433,
+      "dimensions": [
+        64,
+        64
+      ],
+      "bytes": 4806,
+      "sha256": "a6164bb04088c97fdeacbdc24cca744d29eaaf1d83af58720c9811255d52e88c",
+      "proposed_destination": "dockflow-ui/src/main/resources/icons/fields/cargo-pallet.png",
+      "display_box": [
+        32,
+        32
+      ],
+      "phase": "M09",
+      "use": "Etiqueta de campo con texto nativo",
+      "status": "staged-external"
+    },
+    {
+      "original": "assets/registration/icons/carrier-id.png",
+      "original_sha256": "4a0b5ce015b1a1b3bf19f2c0e6855309a09e85c6bbf8c564787be43e105413ed",
+      "original_dimensions": [
+        1254,
+        1254
+      ],
+      "original_bytes": 741845,
+      "dimensions": [
+        64,
+        64
+      ],
+      "bytes": 4501,
+      "sha256": "6c12f6b30b41cdeca67627d40edf4b4e92d9e8ceca4d93f3fa42de27f76eebff",
+      "proposed_destination": "dockflow-ui/src/main/resources/icons/fields/carrier-id.png",
+      "display_box": [
+        32,
+        32
+      ],
+      "phase": "M09",
+      "use": "Etiqueta de campo con texto nativo",
+      "status": "staged-external"
+    },
+    {
+      "original": "assets/registration/icons/license-plate.png",
+      "original_sha256": "15c9197c70ecb798450649a777682515fee2e0e759283bc773e92cb34e7da197",
+      "original_dimensions": [
+        1254,
+        1254
+      ],
+      "original_bytes": 732268,
+      "dimensions": [
+        64,
+        64
+      ],
+      "bytes": 4503,
+      "sha256": "4ca8e5363b7fd9348ccf9d71e8d9207182d087cb0da01385dd06be31ab44fe37",
+      "proposed_destination": "dockflow-ui/src/main/resources/icons/fields/license-plate.png",
+      "display_box": [
+        32,
+        32
+      ],
+      "phase": "M09",
+      "use": "Etiqueta de campo con texto nativo",
+      "status": "staged-external"
+    },
+    {
+      "original": "assets/registration/icons/loading-dock.png",
+      "original_sha256": "513a2932006d2869d440f7a4667a738c35c3b80791f880482be8448e70ad58f1",
+      "original_dimensions": [
+        1254,
+        1254
+      ],
+      "original_bytes": 855270,
+      "dimensions": [
+        64,
+        64
+      ],
+      "bytes": 5265,
+      "sha256": "c220d1065a91f9ffa9b27bbf52b16cd76d8d40ea290e83c356210e97156b0350",
+      "proposed_destination": "dockflow-ui/src/main/resources/icons/fields/loading-dock.png",
+      "display_box": [
+        32,
+        32
+      ],
+      "phase": "M09",
+      "use": "Etiqueta de campo con texto nativo",
+      "status": "staged-external"
+    },
+    {
+      "original": "assets/registration/illustrations/cargo-truck-side.png",
+      "original_sha256": "4e71a948472419b7b25d862e05c9ffc84cf7407b52112725c7abfefe57e49959",
+      "original_dimensions": [
+        1254,
+        1254
+      ],
+      "original_bytes": 684612,
+      "dimensions": [
+        440,
+        440
+      ],
+      "bytes": 88760,
+      "sha256": "38ba7909bdce8b1b223d9d2cc3b315f1eabf6973e5c0a068c6f63911bde43399",
+      "proposed_destination": "dockflow-ui/src/main/resources/illustrations/shared/cargo-truck-side.png",
+      "display_box": [
+        220,
+        220
+      ],
+      "phase": "M09",
+      "use": "Encabezado registro; reutilizable en turnos",
+      "status": "staged-external"
+    },
+    {
+      "original": "assets/registration/illustrations/registration-clipboard.png",
+      "original_sha256": "1a8d38ca4e160483495293687bf83f7cfb65b4952271836e077f0f75e32bc870",
+      "original_dimensions": [
+        1254,
+        1254
+      ],
+      "original_bytes": 947645,
+      "dimensions": [
+        256,
+        256
+      ],
+      "bytes": 53806,
+      "sha256": "da3b625ce68de034bcdf7acf0ef0563f7668f183f28114a1be13fbf5aecab918",
+      "proposed_destination": "dockflow-ui/src/main/resources/illustrations/shared/registration-clipboard.png",
+      "display_box": [
+        128,
+        128
+      ],
+      "phase": "M09",
+      "use": "Registro o estado vacío",
+      "status": "staged-external"
+    },
+    {
+      "original": "assets/sidebar/icons/about-white.png",
+      "original_sha256": "c393320119ed269a0c101815bea8ee0c9413d83110bd1918aaa002f663958c9d",
+      "original_dimensions": [
+        1254,
+        1254
+      ],
+      "original_bytes": 516109,
+      "dimensions": [
+        48,
+        48
+      ],
+      "bytes": 1903,
+      "sha256": "e492403ce306217c4256f279b3b5137ffe4d20f6329a68d55d217273b762875c",
+      "proposed_destination": "dockflow-ui/src/main/resources/icons/navigation/about-white.png",
+      "display_box": [
+        24,
+        24
+      ],
+      "phase": "M09",
+      "use": "Navegación con texto nativo",
+      "status": "staged-external"
+    },
+    {
+      "original": "assets/sidebar/icons/calendar-white.png",
+      "original_sha256": "729699c6d1362c01232d9d753994721f4f4f6d5dfed0d6533dca4f46ccd01717",
+      "original_dimensions": [
+        1254,
+        1254
+      ],
+      "original_bytes": 296288,
+      "dimensions": [
+        48,
+        48
+      ],
+      "bytes": 1552,
+      "sha256": "0dc827594b2c8fffc10a2c3c7d0ed5e9ff6cbb52ac1813ca038ab1cd9f8e13ca",
+      "proposed_destination": "dockflow-ui/src/main/resources/icons/navigation/calendar-white.png",
+      "display_box": [
+        24,
+        24
+      ],
+      "phase": "M09",
+      "use": "Navegación con texto nativo",
+      "status": "staged-external"
+    },
+    {
+      "original": "assets/sidebar/icons/reports-white.png",
+      "original_sha256": "8c786bc3d62ed5faa0a8761c28a795a3062ddc323b449b10b37fbe5864cbac10",
+      "original_dimensions": [
+        1254,
+        1254
+      ],
+      "original_bytes": 377805,
+      "dimensions": [
+        48,
+        48
+      ],
+      "bytes": 1243,
+      "sha256": "2f63c9598ee7eb97b73fd9519a939817a3e1dc6c8080c4d57f28ffe052ff98f3",
+      "proposed_destination": "dockflow-ui/src/main/resources/icons/navigation/reports-white.png",
+      "display_box": [
+        24,
+        24
+      ],
+      "phase": "M09",
+      "use": "Navegación con texto nativo",
+      "status": "staged-external"
+    },
+    {
+      "original": "assets/sidebar/icons/settings-white.png",
+      "original_sha256": "15a6f1eddb319703f77b54bb5960464387d3e4de82ac416897471d0b366e4be0",
+      "original_dimensions": [
+        1254,
+        1254
+      ],
+      "original_bytes": 550112,
+      "dimensions": [
+        48,
+        48
+      ],
+      "bytes": 2226,
+      "sha256": "d545b82a0ac271df53616e9f1b9730d186666ac3014949724fe20f10f8db4058",
+      "proposed_destination": "dockflow-ui/src/main/resources/icons/navigation/settings-white.png",
+      "display_box": [
+        24,
+        24
+      ],
+      "phase": "M09",
+      "use": "Navegación con texto nativo",
+      "status": "staged-external"
+    },
+    {
+      "original": "assets/sidebar/icons/truck-white.png",
+      "original_sha256": "e8694c685d62980175970515063da2a8c9739866e3d181c3e4895027477143d5",
+      "original_dimensions": [
+        1254,
+        1254
+      ],
+      "original_bytes": 282477,
+      "dimensions": [
+        48,
+        48
+      ],
+      "bytes": 1353,
+      "sha256": "78df257a5f501a8de0abf0a854523e86ea31658f17d4d01129af8169208463df",
+      "proposed_destination": "dockflow-ui/src/main/resources/icons/navigation/truck-white.png",
+      "display_box": [
+        24,
+        24
+      ],
+      "phase": "M09",
+      "use": "Navegación con texto nativo",
+      "status": "staged-external"
+    },
+    {
+      "original": "assets/sidebar/illustrations/sidebar-warehouse-truck.png",
+      "original_sha256": "3dd8897b8f983e5232ad0739855375dc3501f9016da13132f1c22d71b5a630a9",
+      "original_dimensions": [
+        1536,
+        1024
+      ],
+      "original_bytes": 1582309,
+      "dimensions": [
+        480,
+        320
+      ],
+      "bytes": 144738,
+      "sha256": "5ed48ba79c51da54a0b97eee2288e1e3ecea540011176062494da22e8c3e363b",
+      "proposed_destination": "dockflow-ui/src/main/resources/illustrations/shared/sidebar-warehouse-truck.png",
+      "display_box": [
+        240,
+        180
+      ],
+      "phase": "M09",
+      "use": "Pie lateral decorativo",
+      "status": "staged-external"
+    },
+    {
+      "original": "assets/simulation/icons/random-step.png",
+      "original_sha256": "fdd9fcbc222b18067cb690bc330578d56438ec22a015fe729468ea5f054b5de0",
+      "original_dimensions": [
+        1536,
+        1024
+      ],
+      "original_bytes": 1457065,
+      "dimensions": [
+        64,
+        43
+      ],
+      "bytes": 4375,
+      "sha256": "1753bb208c453110f12b6b37de5c4707cacde9b084c56d5aec721cb039669950",
+      "proposed_destination": "dockflow-ui/src/main/resources/icons/actions/random-step.png",
+      "display_box": [
+        32,
+        32
+      ],
+      "phase": "M11",
+      "use": "Control real con texto; velocímetro sólo decorativo",
+      "status": "staged-external"
+    },
+    {
+      "original": "assets/simulation/icons/simulation-pause.png",
+      "original_sha256": "6342a87eee148c29bec379548a78922cbe3c332889cbe255248c33bbdb2e5dc1",
+      "original_dimensions": [
+        1262,
+        1246
+      ],
+      "original_bytes": 1255173,
+      "dimensions": [
+        64,
+        63
+      ],
+      "bytes": 6239,
+      "sha256": "c765e7dab3e5814e332dcc8e863e4ce45c30458cb9719e11ffb27df567810014",
+      "proposed_destination": "dockflow-ui/src/main/resources/icons/actions/simulation-pause.png",
+      "display_box": [
+        32,
+        32
+      ],
+      "phase": "M11",
+      "use": "Control real con texto; velocímetro sólo decorativo",
+      "status": "staged-external"
+    },
+    {
+      "original": "assets/simulation/icons/simulation-play.png",
+      "original_sha256": "2b1373196086b07d6632cf7bf75b00695588ae04c8da1263c867b0df7e96c8e2",
+      "original_dimensions": [
+        1312,
+        1199
+      ],
+      "original_bytes": 1285956,
+      "dimensions": [
+        64,
+        58
+      ],
+      "bytes": 7091,
+      "sha256": "3acd512ca6e0226e0010b75448895cdccef61522def860b0c70469bb6f4779a1",
+      "proposed_destination": "dockflow-ui/src/main/resources/icons/actions/simulation-play.png",
+      "display_box": [
+        32,
+        32
+      ],
+      "phase": "M11",
+      "use": "Control real con texto; velocímetro sólo decorativo",
+      "status": "staged-external"
+    },
+    {
+      "original": "assets/simulation/icons/simulation-speed.png",
+      "original_sha256": "77e0a0311f7181917c963453dbc6124561d9280612a00e8dd1fdeec7a74021c1",
+      "original_dimensions": [
+        1536,
+        1024
+      ],
+      "original_bytes": 1466450,
+      "dimensions": [
+        96,
+        64
+      ],
+      "bytes": 8557,
+      "sha256": "be1dc3ffdf087185541b26f31bb17761912984743d7ae68800b0c74840a89931",
+      "proposed_destination": "dockflow-ui/src/main/resources/icons/actions/simulation-speed.png",
+      "display_box": [
+        48,
+        48
+      ],
+      "phase": "M11",
+      "use": "Control real con texto; velocímetro sólo decorativo",
+      "status": "staged-external"
+    },
+    {
+      "original": "assets/simulation/illustrations/vehicle-arrival.png",
+      "original_sha256": "504e59027b9d56df33a17c831fa85c1bcc5c86a43877ba3d2bb64a2dccf10bdb",
+      "original_dimensions": [
+        2172,
+        724
+      ],
+      "original_bytes": 1344612,
+      "dimensions": [
+        480,
+        160
+      ],
+      "bytes": 71100,
+      "sha256": "b79675eac10b1c51db96469e9bdbb072204e3271eaa917d829eae084d9852131",
+      "proposed_destination": "dockflow-ui/src/main/resources/illustrations/simulation/vehicle-arrival.png",
+      "display_box": [
+        240,
+        180
+      ],
+      "phase": "M11",
+      "use": "Llegada o salida; resultado real separado",
+      "status": "staged-external"
+    },
+    {
+      "original": "assets/simulation/illustrations/vehicle-departure.png",
+      "original_sha256": "1f9fbf96f1cea984cb8df02ed3bc702ce2b3d9dc89d1c02ee5922593c351412c",
+      "original_dimensions": [
+        1881,
+        836
+      ],
+      "original_bytes": 1160232,
+      "dimensions": [
+        480,
+        213
+      ],
+      "bytes": 83299,
+      "sha256": "69c45b39dff5acb2dd7abbcff2c797cb6f081448511b59cc871ac50fee8d7341",
+      "proposed_destination": "dockflow-ui/src/main/resources/illustrations/simulation/vehicle-departure.png",
+      "display_box": [
+        240,
+        180
+      ],
+      "phase": "M11",
+      "use": "Llegada o salida; resultado real separado",
+      "status": "staged-external"
+    }
+  ],
+  "staged_bytes": 945476,
+  "production_bytes": 0
+}

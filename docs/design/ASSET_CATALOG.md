@@ -1,0 +1,79 @@
+# DockFlow · Catálogo V07
+
+Paquete original conservado fuera del repositorio. SHA-256: `07b8be14c2bb87137ed22ac9f33df84e55e8789ebcb49f1d8c46a996aaa9dcf4`.
+46 PNG (40 assets y6 mockups),2 README. CRC y dimensiones comprobados.
+
+26 derivados preparados externamente: **945 476 bytes (0.902 MiB)**.
+**0 bytes de imágenes nuevos en producción HF01**: ninguna pantalla intervenida consume todavía estos recursos.
+Presupuesto futuro máximo8 MiB; no copiar automáticamente el ZIP ni los mockups.
+
+## Inventario completo
+
+Dimensiones originales; A=canal alfa mínimo–máximo. El manifiesto JSON adjunto contiene hashes y bytes de cada original y derivado, caja lógica, fase, destino propuesto y uso.
+
+| Recurso relativo al ZIP | Dimensiones | Bytes | Modo / alfa | Decisión |
+|---|---|---:|---|---|
+| `assets/circular/icons/direction-sign.png` | 1536×1024 | 1211413 | RGBA / 0–254 | Opcional; preferir flechas nativas |
+| `assets/circular/illustrations/central-warehouse.png` | 1774×887 | 1388545 | RGBA / 0–255 | Preparado externo · M10 · 180×180 lógico |
+| `assets/circular/illustrations/circular-road.png` | 1536×1024 | 1555449 | RGBA / 0–254 | Preparado externo · M10 · 460×460 lógico |
+| `assets/circular/markers/front-marker.png` | 1536×1024 | 1293020 | RGBA / 0–254 | Referencia; marcador nativo dinámico |
+| `assets/circular/vehicles/pickup-top-down.png` | 1024×1536 | 1479782 | RGBA / 0–254 | Reserva: contrato no distingue tipo de vehículo |
+| `assets/circular/vehicles/truck-top-down.png` | 724×2172 | 1274785 | RGBA / 0–255 | Preparado externo · M10 · 72×72 lógico |
+| `assets/general/headers/warehouse-dark-teal.png` | 1672×941 | 2109079 | RGBA / 14–252 | Reserva: fondo integrado; no sobreponer en claro |
+| `assets/general/headers/warehouse-truck-dark-teal.png` | 1672×941 | 2135530 | RGBA / 7–252 | Reserva: fondo integrado; no sobreponer en claro |
+| `assets/general/illustrations/truck-front.png` | 1254×1254 | 2147999 | RGBA / 2–252 | Reserva: fondo integrado; no sobreponer en claro |
+| `assets/general/illustrations/truck-rear.png` | 1254×1254 | 2110883 | RGBA / 1–253 | Reserva: fondo integrado; no sobreponer en claro |
+| `assets/kpi/free-spaces.png` | 1536×1024 | 1568600 | RGBA / 0–254 | Preparado externo · M09 · 64×64 lógico |
+| `assets/kpi/vehicles-served.png` | 1536×1024 | 1293420 | RGBA / 0–254 | Preparado externo · M09 · 64×64 lógico |
+| `assets/kpi/vehicles-waiting.png` | 1536×1024 | 1414237 | RGBA / 0–254 | Preparado externo · M09 · 64×64 lógico |
+| `assets/kpi/yard-capacity.png` | 1312×1199 | 1165345 | RGBA / 0–255 | Preparado externo · M09 · 64×64 lógico |
+| `assets/kpi/yard-occupancy.png` | 1536×1024 | 1360842 | RGBA / 0–254 | Reserva: barra ilustrativa no operativa |
+| `assets/registration/buttons/register-vehicle-terracotta.png` | 2172×724 | 911929 | RGBA / 0–255 | Referencia; botón JavaFX real |
+| `assets/registration/icons/arrival-time.png` | 1254×1254 | 736079 | RGBA / 0–255 | Preparado externo · M09 · 32×32 lógico |
+| `assets/registration/icons/cargo-pallet.png` | 1254×1254 | 804433 | RGBA / 0–255 | Preparado externo · M09 · 32×32 lógico |
+| `assets/registration/icons/carrier-id.png` | 1254×1254 | 741845 | RGBA / 0–255 | Preparado externo · M09 · 32×32 lógico |
+| `assets/registration/icons/license-plate.png` | 1254×1254 | 732268 | RGBA / 0–255 | Preparado externo · M09 · 32×32 lógico |
+| `assets/registration/icons/loading-dock.png` | 1254×1254 | 855270 | RGBA / 0–255 | Preparado externo · M09 · 32×32 lógico |
+| `assets/registration/illustrations/cargo-truck-side.png` | 1254×1254 | 684612 | RGBA / 0–255 | Preparado externo · M09 · 220×220 lógico |
+| `assets/registration/illustrations/registration-clipboard.png` | 1254×1254 | 947645 | RGBA / 0–255 | Preparado externo · M09 · 128×128 lógico |
+| `assets/sidebar/branding/dockflow-logo.png` | 2172×724 | 543757 | RGBA / 0–255 | Reserva: texto oscuro, usar marca nativa |
+| `assets/sidebar/buttons/nav-registration-active.png` | 2172×724 | 1292531 | RGBA / 0–255 | Referencia; botón JavaFX real |
+| `assets/sidebar/buttons/nav-turns-inactive.png` | 2172×724 | 1688853 | RGBA / 0–255 | Referencia; botón JavaFX real |
+| `assets/sidebar/icons/about-white.png` | 1254×1254 | 516109 | RGBA / 0–255 | Preparado externo · M09 · 24×24 lógico |
+| `assets/sidebar/icons/calendar-white.png` | 1254×1254 | 296288 | RGBA / 0–255 | Preparado externo · M09 · 24×24 lógico |
+| `assets/sidebar/icons/reports-white.png` | 1254×1254 | 377805 | RGBA / 0–255 | Preparado externo · M09 · 24×24 lógico |
+| `assets/sidebar/icons/settings-white.png` | 1254×1254 | 550112 | RGBA / 0–255 | Preparado externo · M09 · 24×24 lógico |
+| `assets/sidebar/icons/truck-white.png` | 1254×1254 | 282477 | RGBA / 0–255 | Preparado externo · M09 · 24×24 lógico |
+| `assets/sidebar/illustrations/sidebar-warehouse-truck.png` | 1536×1024 | 1582309 | RGBA / 0–254 | Preparado externo · M09 · 240×180 lógico |
+| `assets/simulation/icons/random-step.png` | 1536×1024 | 1457065 | RGBA / 0–254 | Preparado externo · M11 · 32×32 lógico |
+| `assets/simulation/icons/simulation-pause.png` | 1262×1246 | 1255173 | RGBA / 0–255 | Preparado externo · M11 · 32×32 lógico |
+| `assets/simulation/icons/simulation-play.png` | 1312×1199 | 1285956 | RGBA / 0–255 | Preparado externo · M11 · 32×32 lógico |
+| `assets/simulation/icons/simulation-speed.png` | 1536×1024 | 1466450 | RGBA / 0–254 | Preparado externo · M11 · 48×48 lógico |
+| `assets/simulation/illustrations/logistics-circuit.png` | 1536×1024 | 1844556 | RGBA / 0–254 | Reserva: composición intensa |
+| `assets/simulation/illustrations/simulation-overview.png` | 1536×1024 | 1817280 | RGBA / 0–254 | Reserva: composición intensa |
+| `assets/simulation/illustrations/vehicle-arrival.png` | 2172×724 | 1344612 | RGBA / 0–255 | Preparado externo · M11 · 240×180 lógico |
+| `assets/simulation/illustrations/vehicle-departure.png` | 1881×836 | 1160232 | RGBA / 0–255 | Preparado externo · M11 · 240×180 lógico |
+| `mockups/01-registro-y-espera.png` | 1448×1086 | 1878355 | RGB opaco | Sólo referencia |
+| `mockups/02-arreglo-circular.png` | 1448×1086 | 1993499 | RGB opaco | Sólo referencia |
+| `mockups/03-simulacion.png` | 1448×1086 | 1918746 | RGB opaco | Sólo referencia |
+| `mockups/04-historial-y-reporte.png` | 1448×1086 | 1945678 | RGB opaco | Sólo referencia |
+| `mockups/05-turnos-y-atencion.png` | 1448×1086 | 1921725 | RGB opaco | Sólo referencia |
+| `mockups/06-configuracion.png` | 1448×1086 | 1982603 | RGB opaco | Sólo referencia |
+
+## Optimización y revisión alfa
+
+Pipeline: `tools/ui/preparar_recursos.py`, Python con Pillow sólo como herramienta de autoría (sin dependencia Maven/productiva). Recibe ZIP V07 y directorio externo, verifica hash/CRC, reduce proporcionalmente mediante Lanczos a una caja2× del tamaño lógico y comprime PNG RGBA. Nunca amplía, deforma ni modifica originales. Falla ante paquete distinto o salida dentro del repositorio.
+
+Ejemplo portable: `python tools/ui/preparar_recursos.py RUTA_ZIP DIRECTORIO_EXTERNO`. Genera `staged/`, `asset-manifest.json` y tres láminas de revisión sobre blanco, crema y verde. Las láminas son comparaciones técnicas de recursos existentes, no arte nuevo ni capturas del programa.
+
+Se inspeccionaron visualmente los26 derivados en los tres fondos. Sin cajas blancas ni recortes evidentes en los bordes a escala de revisión. Los iconos blancos se pierden sobre blanco/crema y se reservan exclusivamente al sidebar verde. Ilustraciones de almacén y llegada/salida conservan sombra y detalle integrado: mantener separación del texto. Los iconos play/pause tienen más volumen y terracota; usarlos con moderación. Alfa máximo254 en ciertos originales es transparencia parcial, no automáticamente un defecto.
+
+El texto incrustado en placa, reloj o muelle es decorativo: no representa el vehículo seleccionado. Etiqueta/dato accesible siempre nativos. No usar ese texto para transmitir información. Revalidar bordes a tamaño final y DPI real en cada fase; esta preparación no aprueba aún su integración productiva.
+
+## Organización y publicación gradual
+
+Destinos futuros bajo resources: `icons/navigation`, `icons/kpi`, `icons/fields`, `icons/actions`, `illustrations/shared`, `illustrations/circular`, `illustrations/simulation`. CSS actual permanece en su ubicación; no reorganizarlo sin necesidad. ImageView con preserveRatio y dimensiones lógicas, evitando cargas repetidas.
+
+M09 consume sidebar, KPI y registro; M10 carretera/almacén/camión; M11 simulación y reutilización en turnos/historial; M12 configuración reutiliza iconos existentes. Logo oscuro, botones PNG, cabeceras oscuras, marcador FRENTE, pickup, ocupación dibujada y composiciones overview/circuit no se incluyen en la selección inicial. No se borran originales.
+
+[Manifiesto completo](asset-manifest.json) · [Sistema visual](DESIGN_SYSTEM.md) · [Continuidad](VISUAL_CONTINUITY.md).
