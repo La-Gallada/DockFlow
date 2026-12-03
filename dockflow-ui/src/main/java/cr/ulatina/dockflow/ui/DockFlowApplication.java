@@ -44,8 +44,7 @@ import javafx.beans.property.ReadOnlyStringWrapper;
 public final class DockFlowApplication extends Application {
     private PatioLogisticoService patio;
     private SimuladorPatio simulador;
-    private final Map<CampoVehiculo, TextField> campos = new EnumMap<>(CampoVehiculo.class);
-    private final Map<CampoVehiculo, Label> errores = new EnumMap<>(CampoVehiculo.class);
+    private final FormularioRegistro formulario = new FormularioRegistro(this::registrar);
     private final PanelIndicadores indicadores = new PanelIndicadores();
     private final Label ubicacion = new Label();
     private final Label mensaje = new Label("Listo para registrar el próximo vehículo");
@@ -84,7 +83,7 @@ public final class DockFlowApplication extends Application {
     }
 
     private VBox crearContenido(PatioLogisticoService patio) {
-        VBox formulario = crearFormulario(patio);
+
         VBox resumen = crearResumen();
         FlowPane paneles = new FlowPane(18, 18, formulario, resumen);
         formulario.prefWidthProperty().bind(javafx.beans.binding.Bindings
@@ -202,40 +201,6 @@ public final class DockFlowApplication extends Application {
         return tarjeta;
     }
 
-    private VBox crearFormulario(PatioLogisticoService patio) {
-        Label icono = new Label("＋");
-        icono.getStyleClass().add("card-icon");
-        Label titulo = new Label("Datos del vehículo");
-        titulo.getStyleClass().add("card-title");
-        Label ayuda = new Label("Completa la información para generar un nuevo turno.");
-        ayuda.getStyleClass().add("card-help");
-        ayuda.setWrapText(true);
-        ayuda.setMinHeight(Region.USE_PREF_SIZE);
-        VBox encabezado = new VBox(3, new HBox(10, icono, titulo), ayuda);
-
-        GridPane formulario = new GridPane();
-        formulario.getStyleClass().add("form-grid");
-        formulario.setHgap(18);
-        formulario.setVgap(14);
-        formulario.getColumnConstraints().addAll(new ColumnConstraints(), new ColumnConstraints());
-        formulario.getColumnConstraints().get(0).setPercentWidth(50);
-        formulario.getColumnConstraints().get(1).setPercentWidth(50);
-        agregarCampo(formulario, 0, 0, CampoVehiculo.PLACA, "Placa", "Ej. ABC-123");
-        agregarCampo(formulario, 1, 0, CampoVehiculo.TRANSPORTISTA, "Transportista", "Nombre del transportista");
-        agregarCampo(formulario, 0, 1, CampoVehiculo.MERCANCIA, "Mercancía", "Tipo de carga");
-        agregarCampo(formulario, 1, 1, CampoVehiculo.HORA_LLEGADA, "Hora de llegada", "Formato HH:mm");
-        agregarCampo(formulario, 0, 2, CampoVehiculo.MUELLE, "Muelle asignado", "Ej. M-01");
-
-        Button registrar = new Button("Registrar vehículo   →");
-        registrar.setId("registrar");
-        registrar.getStyleClass().add("primary-button");
-        registrar.setDefaultButton(true);
-        registrar.setOnAction(evento -> registrar(patio));
-        VBox tarjeta = new VBox(22, encabezado, formulario, registrar);
-        tarjeta.getStyleClass().add("card");
-        return tarjeta;
-    }
-
     private VBox crearResumen() {
         Label titulo = new Label("Estado del patio");
         titulo.getStyleClass().add("card-title");
@@ -261,41 +226,15 @@ public final class DockFlowApplication extends Application {
         return tarjeta;
     }
 
-    private void agregarCampo(GridPane formulario, int columna, int fila,
-                              CampoVehiculo campo, String texto, String sugerencia) {
-        TextField entrada = new TextField();
-        entrada.setId(campo.name());
-        entrada.setPromptText(sugerencia);
-        entrada.getStyleClass().add("field");
-        Label etiqueta = new Label(texto);
-        etiqueta.setLabelFor(entrada);
-        etiqueta.getStyleClass().add("field-label");
-        Label error = new Label();
-        error.getStyleClass().add("field-error");
-        error.setWrapText(true);
-        error.setMinHeight(Region.USE_PREF_SIZE);
-        error.managedProperty().bind(error.visibleProperty());
-        error.visibleProperty().bind(error.textProperty().isNotEmpty());
-        campos.put(campo, entrada);
-        errores.put(campo, error);
-        formulario.add(new VBox(6, etiqueta, entrada, error), columna, fila);
-    }
-
-    private void registrar(PatioLogisticoService patio) {
-        var resultado = patio.registrarVehiculo(new SolicitudRegistro(
-                campos.get(CampoVehiculo.PLACA).getText(),
-                campos.get(CampoVehiculo.TRANSPORTISTA).getText(),
-                campos.get(CampoVehiculo.MERCANCIA).getText(),
-                campos.get(CampoVehiculo.HORA_LLEGADA).getText(),
-                campos.get(CampoVehiculo.MUELLE).getText()));
+    private void registrar() {
+        var resultado = patio.registrarVehiculo(formulario.solicitud());
         mostrarEstado(resultado.estado());
-        errores.values().forEach(error -> error.setText(""));
-        for (ErrorCampo error : resultado.errores()) errores.get(error.campo()).setText(error.mensaje());
+        formulario.mostrarErrores(resultado.errores());
         mostrarResultado(resultado, "Registro");
         if (resultado.exito()) {
             invalidarBusqueda();
-            campos.values().forEach(TextField::clear);
-            campos.get(CampoVehiculo.PLACA).requestFocus();
+            formulario.completarRegistro();
+
         }
         refrescarVistas(resultado.estado());
     }
