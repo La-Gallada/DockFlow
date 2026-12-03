@@ -14,7 +14,7 @@ final class TablaFifo extends VBox {
     private final TableView<Fila> tabla = new TableView<>();
 
     TablaFifo() {
-        super(12);
+        super(8);
         getStyleClass().add("card");
         setMinWidth(0);
         Label titulo = new Label("Vehículos en espera · orden FIFO");
@@ -30,6 +30,14 @@ final class TablaFifo extends VBox {
         tabla.setId("tabla-fifo");
         tabla.setMinWidth(0);
         tabla.getStyleClass().add("vehicle-table");
+        tabla.setRowFactory(t -> new TableRow<>() {
+            @Override protected void updateItem(Fila fila, boolean vacia) {
+                super.updateItem(fila, vacia);
+                boolean proximo = !vacia && fila != null && fila.turno() == 1;
+                pseudoClassStateChanged(javafx.css.PseudoClass.getPseudoClass("front"), proximo);
+                setAccessibleHelp(proximo ? "Próximo vehículo por atender" : "");
+            }
+        });
         tabla.getColumns().setAll(List.of(
                 columna("Turno", f -> Integer.toString(f.turno()), 64),
                 columna("Placa", f -> f.vehiculo().getPlaca(), 100),

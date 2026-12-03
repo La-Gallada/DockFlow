@@ -55,12 +55,12 @@ final class PanelIndicadores extends GridPane {
         ayuda.getStyleClass().add("stat-detail");
         VBox texto = new VBox(1, nombre, valor, ayuda);
         texto.setMinWidth(0);
-        HBox tarjeta = new HBox(12, RecursosUI.imagen("icons/kpi/" + imagen + ".png", 58, 58), texto);
+        HBox tarjeta = new HBox(8, RecursosUI.imagen("icons/kpi/" + imagen + ".png", 76, 76), texto);
         tarjeta.getStyleClass().addAll("stat-card", clase);
         tarjeta.setAlignment(Pos.CENTER_LEFT);
         tarjeta.setMaxSize(Double.MAX_VALUE, Double.MAX_VALUE);
         tarjeta.setMinWidth(0);
-        tarjeta.setPrefHeight(108);
+        tarjeta.setPrefHeight(96);
         return tarjeta;
     }
 

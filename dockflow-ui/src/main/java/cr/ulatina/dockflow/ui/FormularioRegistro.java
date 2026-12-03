@@ -15,14 +15,14 @@ final class FormularioRegistro extends VBox {
     private final Map<CampoVehiculo, HBox> marcos = new EnumMap<>(CampoVehiculo.class);
 
     FormularioRegistro(Runnable registrar) {
-        super(18);
+        super(8);
         getStyleClass().addAll("card", "registration-card");
         setMinWidth(0);
         Label simbolo = new Label("＋");
         simbolo.getStyleClass().add("card-icon");
         Label titulo = new Label("Datos del vehículo");
         titulo.getStyleClass().add("card-title");
-        Label ayuda = new Label("Completa la información para registrar el vehículo en la cola.");
+        Label ayuda = new Label("Todos los campos son obligatorios (*).");
         ayuda.getStyleClass().add("card-help");
         ayuda.setWrapText(true);
         ayuda.setMinHeight(Region.USE_PREF_SIZE);
@@ -30,7 +30,7 @@ final class FormularioRegistro extends VBox {
         cabecera.setAlignment(Pos.CENTER_LEFT);
         GridPane grid = new GridPane();
         grid.setHgap(18);
-        grid.setVgap(16);
+        grid.setVgap(6);
         ColumnConstraints izquierda = new ColumnConstraints();
         izquierda.setPercentWidth(50);
         ColumnConstraints derecha = new ColumnConstraints();
@@ -42,15 +42,24 @@ final class FormularioRegistro extends VBox {
         campo(grid, 1, 1, CampoVehiculo.HORA_LLEGADA, "Hora de llegada", "HH:mm", "arrival-time", registrar);
         campo(grid, 0, 2, CampoVehiculo.MUELLE, "Muelle asignado", "Ej. M-01", "loading-dock", registrar);
         Button accion = new Button("Registrar vehículo   →");
+        accion.setGraphic(RecursosUI.imagen("icons/navigation/truck-white.png", 25, 25));
         accion.setId("registrar");
         accion.getStyleClass().add("primary-button");
         accion.setMaxWidth(Double.MAX_VALUE);
         accion.setOnAction(e -> registrar.run());
-        Label nota = new Label("Los cinco campos son obligatorios. La validación se realiza al registrar.");
-        nota.getStyleClass().add("card-help");
-        nota.setWrapText(true);
-        nota.setMinHeight(Region.USE_PREF_SIZE);
-        getChildren().addAll(cabecera, grid, nota, accion);
+        getChildren().addAll(cabecera, grid, accion);
+        // En una tarjeta estrecha, aprovechar la sexta celda sin reducir el texto.
+        widthProperty().addListener((o, anterior, ancho) -> {
+            boolean compacta = ancho.doubleValue() < 620;
+            if (compacta && accion.getParent() != grid) {
+                getChildren().remove(accion);
+                grid.add(accion, 1, 2);
+                GridPane.setValignment(accion, javafx.geometry.VPos.BOTTOM);
+            } else if (!compacta && accion.getParent() == grid) {
+                grid.getChildren().remove(accion);
+                getChildren().add(accion);
+            }
+        });
     }
 
     private void campo(GridPane grid, int columna, int fila, CampoVehiculo campo,
@@ -66,7 +75,7 @@ final class FormularioRegistro extends VBox {
         marco.getStyleClass().add("input-frame");
         HBox.setHgrow(entrada, Priority.ALWAYS);
         entrada.focusedProperty().addListener((o, a, foco) -> marco.pseudoClassStateChanged(PseudoClass.getPseudoClass("input-focused"), foco));
-        Label etiqueta = new Label(texto);
+        Label etiqueta = new Label(texto + " *");
         etiqueta.setLabelFor(entrada);
         etiqueta.getStyleClass().add("field-label");
         Label error = new Label();
@@ -75,7 +84,7 @@ final class FormularioRegistro extends VBox {
         error.setMinHeight(Region.USE_PREF_SIZE);
         error.visibleProperty().bind(error.textProperty().isNotEmpty());
         error.managedProperty().bind(error.visibleProperty());
-        VBox bloque = new VBox(7, etiqueta, marco, error);
+        VBox bloque = new VBox(4, etiqueta, marco, error);
         bloque.setMinWidth(0);
         grid.add(bloque, columna, fila);
         campos.put(campo, entrada);
