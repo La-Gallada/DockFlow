@@ -1,39 +1,72 @@
-# Herramientas de autoría y verificación gráfica
+# Regresión gráfica de DockFlow (Windows)
 
-Estas herramientas no forman parte del runtime ni de las429 pruebas JUnit.
-No sustituyen aceptación humana ni implementan otra interfaz.
+La sonda `VerificarInterfaz.java` conserva **297 comprobaciones** de HF01 a M12.
+No son 297 pruebas JUnit ni 297 condiciones distintas: incluye repeticiones por
+resolución y por vuelta circular. M14-HF01 mantiene todas las aserciones y su
+conteo; las líneas INFO de preparación de foco no se cuentan como PASS.
 
-## Regresión gráfica HF01 + M09 (Windows)
+## Ejecución
 
-Requiere escritorio disponible, JDK21 y caché/dependencias Maven normales.
-Desde la raíz, usando rutas elegidas por el ejecutor:
+Con JDK 21 completo, Wrapper y dependencias JavaFX Windows de la versión del POM:
 
 ```powershell
-./tools/ui/verificar_interfaz.ps1 -EvidenceDirectory DIRECTORIO_EXTERNO -JavaHome RUTA_JDK21
+./tools/ui/verificar_interfaz.ps1 -EvidenceDirectory <directorio-privado-externo> -JavaHome <JDK21>
 ```
 
-Opcional: `-MavenRepository RUTA_CACHE`. La sonda compila y arranca la aplicación
-real; acciona Button.fire(), escribe TextField y navega mediante ToggleButton en el hilo FX.
-No usa reflexión ni muta el servicio directamente. Cierra la ventana al terminar.
-Comprueba67 condiciones: preserva las35 semánticas de HF01 adaptadas a4 vistas,
-y añade32 sobre navegación persistente, formulario/errores, KPI, consulta del
-frente, orden FIFO, imágenes/caché, tipografía, rutas pendientes y dimensiones.
-Captura39 escenas PNG y escribe resultados y logs externos. Las dimensiones de
-ventana incluyen decoraciones del sistema; PNG representa el área de escena.
+El runner compila el reactor y la sonda, abre una ventana real y guarda build.log,
+run.log, resultados.txt y capturas PNG fuera del repositorio. Código de salida
+no cero indica compilación, ejecución o aserciones fallidas. La caché Maven puede
+seleccionarse con MavenRepository; no se afirma descarga desde caché vacía.
+Mantener una sesión Windows interactiva desbloqueada y evitar otras interacciones
+durante Robot. CI Windows/Linux no ejecuta esta sonda ni certifica GUI Linux.
 
-La sonda automatizada no demuestra navegación manual completa, compatibilidad
-gráfica Linux, lector de pantalla ni CP-01..04 a capacidad3. Los67 resultados se
-reportan aparte de JUnit. El runner propaga errores, no convierte FAIL en PASS.
+## Cobertura e interacción real
 
-## Recursos V07
+- Seis rutas persistentes, formulario y errores, KPI, FIFO, búsqueda y resaltado.
+- CP-01 a CP-04 con capacidad tres; capacidades 1, 3, 8 y 20, punteros y reutilización.
+- Simulación manual/Timeline, pausa/reanudación, semilla, intervalos y agotamiento.
+- Turnos, historial con reingresos, reporte, copia, exportación y reinicios.
+- 24 combinaciones de vista/resolución: 900×620, 1120×720, 1366×768 y 1920×1080.
+- Recursos classpath, proporciones, textura, foco, detalle de tablas y estado global.
 
-Python con Pillow como herramienta local de autoría:
+La automatización usa controles JavaFX reales en el hilo FX: Button.fire(),
+ToggleButton.fire(), TextField.setText(), selectores y selección de tablas.
+No son pulsaciones manuales ni clics nativos para todas las acciones. Los diálogos
+JavaFX se accionan mediante sus botones reales. La sonda no modifica directamente
+el servicio ni utiliza una cola de negocio alternativa.
 
-```text
-python tools/ui/preparar_recursos.py RUTA_ZIP DIRECTORIO_EXTERNO
-```
+## Foco nativo y sincronización M14-HF01
 
-Valida el paquete conocido, crea26 derivados y3 láminas de contraste externas.
-No publica imágenes ni añade dependencias a Maven. Consultar
-`docs/design/ASSET_CATALOG.md` y `asset-manifest.json` para tamaños, fases y hashes.
-Los originales y el informe privado UI-AUD01 nunca se copian al repositorio.
+Para preparar el campo de semilla se centra la ventana a 1366×768, se lleva al
+frente, se espera su propiedad focused y dos pulsos JavaFX. Se comprueba que el
+campo esté habilitado, visible, enfocable y con el centro dentro de una pantalla.
+Robot hace un clic nativo; se espera el evento de foco del campo (límite 3 s).
+Si Windows no entrega el foco, se permite **una sola repetición de preparación**
+(dos intentos máximo), registrada con ventana activa, disponibilidad y propietario
+del foco. No se usa requestFocus sobre el campo para sustituir el clic.
+
+Tab y Shift+Tab se envían una vez cada uno mediante Robot, con listeners instalados
+antes de pulsar y retirados al terminar. No se reintentan ni se sustituyen por
+requestFocus del destino. Las tres aserciones originales se ejecutan aun si falla
+la preparación. Los tiempos límite detectan falta de eventos; no son esperas
+arbitrarias que den por hecho el foco. Las capturas conservan su espera histórica
+de layout; dicha espera no constituye la prueba de navegación.
+
+## Reflexión, exportación y límites
+
+exportDestination usa getDeclaredField("seleccionarArchivo"), setAccessible(true)
+y una Function<Window, File> para inyectar un destino, null (cancelación) o una
+ruta no escribible en VistaHistorialReporte. Esto prepara el entorno de prueba:
+la acción Exportar sigue siendo el Button real y se comprueban los bytes UTF-8,
+la cancelación, el error visible y la confirmación JavaFX de reemplazo.
+
+**Esas comprobaciones no accionan el FileChooser nativo.** La selección nativa de
+archivo debe comprobarse separadamente y registrarse como tal; no atribuirla a
+los 297 checks. La copia sí utiliza el portapapeles real. Robot se usa para foco
+y teclado; otras llamadas requestFocus preparan capturas de estilos y no prueban
+Tab. La sonda no certifica WCAG completo, lectores de pantalla, otros DPI ni GUI
+Linux. Las capturas son escenas reales, no mockups, pero requieren revisión humana.
+
+Resultados históricos y nuevas corridas M14-HF01 se distinguen en
+[la auditoría final](../../docs/planning/AUDITORIA_FINAL.md). No borrar intentos
+fallidos ni presentar reintentos como una única corrida exitosa.

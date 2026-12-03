@@ -18,6 +18,76 @@ import java.util.concurrent.*;
 public final class VerificarInterfaz {
     private static Stage stage;
 
+    /** Espera una propiedad de foco; el tiempo límite sólo detecta una entrega fallida. */
+    private static boolean esperarFoco(javafx.beans.value.ObservableBooleanValue propiedad,
+                                      Runnable accion) throws Exception {
+        CompletableFuture<Boolean> cambio = new CompletableFuture<>();
+        javafx.beans.value.ChangeListener<Boolean> listener = (o, antes, ahora) -> {
+            if (ahora) cambio.complete(true);
+        };
+        fx(() -> {
+            propiedad.addListener(listener);
+            accion.run();
+            if (propiedad.get()) cambio.complete(true);
+            return null;
+        });
+        try { return cambio.get(3, TimeUnit.SECONDS); }
+        catch (TimeoutException e) { return false; }
+        finally { fx(() -> { propiedad.removeListener(listener); return null; }); }
+    }
+
+    /** Dos pulsos reales permiten completar el layout tras activar o redimensionar. */
+    private static void esperarPulsos() throws Exception {
+        CompletableFuture<Void> listo = new CompletableFuture<>();
+        fx(() -> {
+            new javafx.animation.AnimationTimer() {
+                private int pulsos;
+                @Override public void handle(long ahora) {
+                    if (++pulsos == 2) { stop(); listo.complete(null); }
+                }
+            }.start();
+            Platform.requestNextPulse();
+            return null;
+        });
+        listo.get(3, TimeUnit.SECONDS);
+    }
+
+    /** Como máximo dos preparaciones nativas; nunca reintenta Tab ni Shift+Tab. */
+    private static void prepararFocoSemilla() throws Exception {
+        for (int intento = 1; intento <= 2; intento++) {
+            fx(() -> {
+                stage.setWidth(1366); stage.setHeight(768); stage.centerOnScreen();
+                ((ScrollPane)node("contenido-scroll")).setVvalue(0);
+                return null;
+            });
+            boolean activa = esperarFoco(stage.focusedProperty(), () -> {
+                stage.setAlwaysOnTop(true); stage.toFront(); stage.requestFocus();
+            });
+            esperarPulsos();
+            boolean disponible = fx(() -> {
+                var campo = field("config-semilla-entrada");
+                var b = campo.localToScreen(campo.getBoundsInLocal());
+                return activa && campo.isVisible() && !campo.isDisabled() && campo.isFocusTraversable()
+                        && b != null && javafx.stage.Screen.getScreens().stream().anyMatch(s ->
+                        s.getVisualBounds().contains(b.getCenterX(), b.getCenterY()));
+            });
+            boolean recibido = disponible && esperarFoco(fx(() -> field("config-semilla-entrada").focusedProperty()), () -> {
+                var campo = field("config-semilla-entrada");
+                var b = campo.localToScreen(campo.getBoundsInLocal());
+                var robot = new javafx.scene.robot.Robot();
+                robot.mouseMove(b.getCenterX(), b.getCenterY());
+                robot.mouseClick(javafx.scene.input.MouseButton.PRIMARY);
+            });
+            String diagnostico = "INFO preparación foco intento=" + intento + " activa=" + activa
+                    + " disponible=" + disponible + " recibido=" + recibido + fx(() ->
+                    " propietario=" + (stage.getScene().getFocusOwner() == null ? "ninguno"
+                    : stage.getScene().getFocusOwner().getId()));
+            results.add(diagnostico); System.out.println(diagnostico);
+            if (recibido) return;
+        }
+        // Las tres aserciones originales se ejecutan incluso si Windows no entregó el foco.
+    }
+
     /** Espera el cambio real de foco nativo, no un retraso arbitrario de captura. */
     private static boolean teclaHastaFoco(String destino,boolean inversa) throws Exception {
         CompletableFuture<Boolean> alcanzado=new CompletableFuture<>();
@@ -167,13 +237,7 @@ public final class VerificarInterfaz {
                     && !foco.getBorder().getStrokes().get(0).getTopStyle().getDashArray().isEmpty()
                     && activo.getBorder().getStrokes().get(0).getTopStyle().getDashArray().isEmpty();
         }));
-        fx(() -> {
-            var campo=field("config-semilla-entrada");var bounds=campo.localToScreen(campo.getBoundsInLocal());
-            var robot=new javafx.scene.robot.Robot();
-            robot.mouseMove(bounds.getCenterX(),bounds.getCenterY());
-            robot.mouseClick(javafx.scene.input.MouseButton.PRIMARY);
-            return null;
-        });
+        prepararFocoSemilla();
         capture("m12-07-foco-semilla");
         check("M12 semilla con etiqueta asociada y foco",fx(() -> field("config-semilla-entrada").isFocused() && nodes().stream().anyMatch(n -> n instanceof Label l && l.getLabelFor()==field("config-semilla-entrada"))));
         boolean tabAlcanzado=teclaHastaFoco("config-reiniciar-semilla",false);
@@ -183,7 +247,8 @@ public final class VerificarInterfaz {
         capture("m12-09-teclado-shift-tab");check("M12 Shift Tab regresa a semilla",inversoAlcanzado && fx(() -> field("config-semilla-entrada").isFocused()));
         fx(() -> {stage.setAlwaysOnTop(false);return null;});
         fx(() -> { Platform.runLater(() -> { for(Window w:new ArrayList<>(Window.getWindows()))if(w.getScene()!=null && w.getScene().getRoot() instanceof DialogPane d) {
-            check("M12 Acerca verificable sin etiqueta release",d.getContentText().contains("Java 21") && d.getContentText().contains("Val") && !d.getContentText().contains("backend-v1.0")); ((Button)d.lookupButton(ButtonType.OK)).fire();
+            check("M12 Acerca verificable sin etiqueta release",d.getContentText().contains("Java 21") && d.getContentText().contains("Val") && !d.getContentText().contains("backend-v1.0")
+                    && d.getContentText().contains("Alejandro Marin; Christopher Phillips; Allison Valeria Sancho")); ((Button)d.lookupButton(ButtonType.OK)).fire();
         }}); ((Button)node("config-acerca")).fire();return null; });
         check("M12 24 imágenes productivas cargadas",fx(() -> nodes().stream().filter(javafx.scene.image.ImageView.class::isInstance).map(javafx.scene.image.ImageView.class::cast).allMatch(i -> i.isPreserveRatio() && !i.getImage().isError())));
         reset(true);configCapacity("20",true);tab(0);
