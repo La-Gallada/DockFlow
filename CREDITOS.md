@@ -10,7 +10,9 @@ archivo y en Acerca de DockFlow durante M14-HF01. Orden alfabético por apellido
 - Allison Valeria Sancho.
 
 Universidad Latina de Costa Rica — Estructuras de Datos — Proyecto práctico 03.
-Docente, grupo y periodo académico: pendientes de suministro para la entrega privada.
+Carrera: Ingeniería en Sistemas. Profesor: Leandro Arturo Castillo Rivera.
+Periodo: III cuatrimestre de 2026. Proyecto Práctico 03: DockFlow Premium.
+El grupo no fue confirmado y se omite: el enunciado no lo exige.
 
 ## Contribuciones y trazabilidad
 

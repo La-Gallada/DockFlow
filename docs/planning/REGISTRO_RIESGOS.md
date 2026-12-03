@@ -159,3 +159,15 @@ sin cambios de comportamiento. Siguen abiertos R-12, R-13, cierre formal M08,
 aceptación personal de Val, DT-33, admisión docente de complementos y aceptación
 visual humana. La autorización nominal recibida no es un consentimiento general
 para publicar otros datos personales ni los informes privados.
+
+
+## Actualización académica confirmada durante M15-A
+
+El director suministró universidad, carrera, curso, profesor, periodo y nombre del
+proyecto. Se incorporan al documento técnico, créditos, Acerca y entrega privada.
+M14-01: datos académicos completados; el grupo se omite al no ser requisito explícito
+del enunciado. Se eliminan los marcadores correspondientes del documento vigente.
+La atribución individual detallada y las aceptaciones humanas/docentes siguen
+pendientes: esta actualización no confirma responsabilidades ni aprobaciones.
+Los resultados de paginación nuevos se registran en la evidencia M15-A; el texto
+anterior conserva el estado histórico de M14-HF01.

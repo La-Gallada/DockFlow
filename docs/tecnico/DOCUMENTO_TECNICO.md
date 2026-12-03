@@ -1,8 +1,8 @@
-# DockFlow: cola circular estática
+# DockFlow Premium: cola circular estática
 
-Documento técnico universitario. Universidad Latina de Costa Rica, curso Estructuras de Datos. Proyecto práctico 03. Fecha de revisión: 3 de diciembre de 2026.
+Universidad Latina de Costa Rica. Ingeniería en Sistemas. Curso: Estructuras de Datos. Profesor: Leandro Arturo Castillo Rivera. III cuatrimestre de 2026. Proyecto Práctico 03: DockFlow Premium.
 
-Equipo: tres integrantes confirmados; nombres autorizados en CREDITOS.md. Docente: [completar]. Grupo y periodo: [completar]. Identidad e implementación gráfica original: Val. Continuación Premium con Astra bajo dirección de E1; atribución individual adicional pendiente de confirmación.
+Integrantes: Alejandro Marin; Christopher Phillips; Allison Valeria Sancho. Interfaz gráfica original: Val. Continuación Premium con Astra bajo dirección de E1; atribución individual adicional pendiente de confirmación.
 
 ## 1. Introducción y arquitectura
 
@@ -128,4 +128,4 @@ Resultados registrados del candidato M12 d9f4c79, integrado en main 46fd630: 429
 
 M12 verificó vacío, duplicados, búsqueda, capacidades 1/3/8/20, reinicios, agotamiento y exportación. AST, autopruebas y Enforcer aprobados. JavaDoc pública/protegida: core sin advertencias; UI no incluida. El ensayo -private de core produjo 57 avisos documentales, sin regresión funcional. MATRIZ_PRUEBAS.md conserva estos resultados históricos; no son ejecuciones de M13/M14.
 
-La evidencia confirma reutilización modular sin desplazamientos y separación entre almacenamiento y presentación. Quedan pendientes R-12/R-13, datos docentes, atribución detallada y aceptación humana.
+La evidencia confirma reutilización modular sin desplazamientos y separación entre almacenamiento y presentación. Quedan pendientes R-12/R-13, atribución detallada y aceptación humana.

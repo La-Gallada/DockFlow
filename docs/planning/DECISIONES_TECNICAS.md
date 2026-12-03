@@ -35,7 +35,7 @@ Estados: **Aprobada** (por el director en M00-C), **Propuesta** (requiere aproba
 | DT-29 | Capacidad de servicio 1..20; inicial recomendada 8 | Aprobada por confirmación conjunta del director (M04) | M00-C |
 | DT-30 | Reingreso permitido tras atención; duplicados sólo en espera | Aprobada por confirmación conjunta del director (M04) | M00-A |
 | DT-31 | Interpretación de "modelo de nodos" para una estructura basada en arreglo | Pendiente (consulta docente / M13) | M00-A |
-| DT-32 | Estrategia de empaquetado final (jar ejecutable, `jlink` o `jpackage`) | Pendiente (M15) | M00-C |
+| DT-32 | Distribución Windows x64 mediante `jpackage --type app-image`, runtime JDK 21 reducido con `jlink` y módulos oficiales JavaFX Windows; proyecto Maven no modular preservado | Implementada en M15-A; aceptación de distribución separada | [Proceso reproducible](../../tools/package/README.md) |
 | DT-33 | `CODEOWNERS` y protección de `main` | Pendiente (usuarios de GitHub y permisos) | M00-C §6 |
 | DT-34 | Atribución formal del autor original (nombre/correo para trailers o créditos) | Pendiente (consentimiento) | M00-C §5 |
 
