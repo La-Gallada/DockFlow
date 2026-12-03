@@ -18,6 +18,202 @@ import java.util.concurrent.*;
 public final class VerificarInterfaz {
     private static Stage stage;
 
+    /** Espera el cambio real de foco nativo, no un retraso arbitrario de captura. */
+    private static boolean teclaHastaFoco(String destino,boolean inversa) throws Exception {
+        CompletableFuture<Boolean> alcanzado=new CompletableFuture<>();
+        javafx.beans.value.ChangeListener<Boolean> listener=(o,a,b) -> { if(b) alcanzado.complete(true); };
+        fx(() -> {
+            node(destino).focusedProperty().addListener(listener);
+            var robot=new javafx.scene.robot.Robot();
+            if(inversa)robot.keyPress(javafx.scene.input.KeyCode.SHIFT);
+            robot.keyPress(javafx.scene.input.KeyCode.TAB);robot.keyRelease(javafx.scene.input.KeyCode.TAB);
+            if(inversa)robot.keyRelease(javafx.scene.input.KeyCode.SHIFT);
+            return null;
+        });
+        try { return alcanzado.get(3,TimeUnit.SECONDS); }
+        catch(TimeoutException e) { return false; }
+        finally { fx(() -> {node(destino).focusedProperty().removeListener(listener);return null;}); }
+    }
+
+    private static void configConfirm(String id,boolean confirm,String imageName) throws Exception {
+        tab(5);
+        fx(() -> {
+            Platform.runLater(() -> {
+                for(Window w:new ArrayList<>(Window.getWindows())) if(w.getScene()!=null && w.getScene().getRoot() instanceof DialogPane d) {
+                    if(imageName!=null) {
+                        check("M12 diálogo pausado y cancelar predeterminado "+imageName,!node("automatico-global").isVisible() && ((Button)d.lookupButton(ButtonType.CANCEL)).isDefaultButton());
+                        try {
+                            d.applyCss(); d.layout(); var img=d.snapshot(null,null);
+                            BufferedImage png=new BufferedImage((int)img.getWidth(),(int)img.getHeight(),BufferedImage.TYPE_INT_ARGB);
+                            for(int y=0;y<png.getHeight();y++)for(int x=0;x<png.getWidth();x++)png.setRGB(x,y,img.getPixelReader().getArgb(x,y));
+                            ImageIO.write(png,"png",output.resolve(imageName+".png").toFile());
+                        } catch(Exception e) { throw new RuntimeException(e); }
+                    }
+                    ((Button)d.lookupButton(confirm?ButtonType.OK:ButtonType.CANCEL)).fire(); break;
+                }
+            });
+            ((Button)node(id)).fire(); return null;
+        });
+    }
+    private static void configCapacity(String value,boolean confirm) throws Exception {
+        fx(() -> { field("config-capacidad-entrada").setText(value); return null; });
+        configConfirm("config-aplicar-capacidad",confirm,null);
+    }
+    private static void configSeed(String value) throws Exception {
+        fx(() -> { field("config-semilla-entrada").setText(value); return null; }); click("config-reiniciar-semilla");
+    }
+    @SuppressWarnings("unchecked")
+    private static void m12() throws Exception {
+        fx(() -> { stage.show();stage.setWidth(1366);stage.setHeight(768);return null; });
+        reset(true); tab(5); capture("m12-01-configuracion");
+        check("M12 siete iconos Stage desde classpath",fx(() -> stage.getIcons().size()==7 && stage.getIcons().stream().allMatch(i -> !i.isError() && i.getWidth()==i.getHeight() && i.getUrl().contains("branding/dockflow-icon-"))));
+        check("M12 seis rutas habilitadas",fx(() -> nodes().stream().filter(n -> n.getId()!=null && n.getId().startsWith("nav-")).count()==6
+                && nodes().stream().filter(n -> n.getId()!=null && n.getId().startsWith("nav-")).noneMatch(Node::isDisabled)));
+        fx(() -> { field("config-capacidad-entrada").setText("3");return null; });
+        check("M12 borrador capacidad compartido",fx(() -> field("capacidad-entrada").getText().equals("3")));
+        configCapacity("3",true); check("M12 capacidad aplicada sincronizada",fx(() -> label("config-capacidad-actual").getText().endsWith("3") && label("capacidad-actual").getText().endsWith("3") && label("kpi-capacidad").getText().equals("3")));
+        register("QA-501"); search("QA-501"); tab(2); click("sim-llegada"); search("QA-501");
+        String stable=fx(VerificarInterfaz::snapshot);
+        speed(5); click("sim-iniciar");
+        configConfirm("config-reiniciar-patio",false,"m12-02-confirmacion-patio-cancelada");
+        check("M12 cancelar reinicio patio conserva datos y búsqueda",fx(() -> snapshot().equals(stable) && highlights()==1 && !node("automatico-global").isVisible()));
+        click("sim-llegada"); check("M12 cancelar conserva cursor observado",fx(() -> message().getText().contains("DF-002")));
+        configConfirm("config-reiniciar-patio",true,"m12-03-confirmacion-patio");
+        check("M12 reinicio exclusivo patio conserva capacidad y bitácora",fx(() -> label("kpi-capacidad").getText().equals("3") && fifo().getItems().isEmpty() && table("sim-eventos").getItems().size()==2));
+        click("sim-llegada");check("M12 patio reiniciado conserva cursor",fx(() -> message().getText().contains("DF-003")));
+        String valid=fx(VerificarInterfaz::snapshot); configCapacity("0",true);
+        check("M12 capacidad cero rechazada por contrato",fx(() -> snapshot().equals(valid) && message().getText().contains("CAPACIDAD_INVALIDA")));
+        configCapacity("21",true);check("M12 capacidad superior rechazada por contrato",fx(() -> snapshot().equals(valid) && message().getText().contains("CAPACIDAD_INVALIDA")));
+        fx(() -> { field("config-capacidad-entrada").setText("no");return null; }); click("config-aplicar-capacidad");
+        check("M12 capacidad no entera es error local",fx(() -> snapshot().equals(valid) && message().getText().contains("Entrada no interpretable")));
+        configCapacity("1",true);check("M12 capacidad uno sincronizada",fx(() -> label("capacidad-actual").getText().endsWith("1") && label("kpi-capacidad").getText().equals("1")));
+        configCapacity("20",true);check("M12 capacidad veinte sincronizada",fx(() -> label("config-capacidad-actual").getText().endsWith("20") && field("capacidad-entrada").getText().equals("20")));
+        register("QA-502");tab(4);click("turnos-atender");register("QA-503");
+        String conserved=fx(VerificarInterfaz::snapshot);tab(5);
+        for(String value:new String[]{"12345","-77","-9223372036854775808","9223372036854775807"}) {
+            configSeed(value);check("M12 semilla válida sincronizada "+value,fx(() -> label("sim-semilla-aplicada").getText().endsWith(value) && label("config-semilla-aplicada").getText().endsWith(value) && field("sim-semilla-entrada").getText().equals(value) && snapshot().equals(conserved)));
+        }
+        configSeed("9223372036854775808");check("M12 semilla inválida muestra error local sin mutación",fx(() -> !label("config-semilla-error").getText().isEmpty() && label("sim-semilla-aplicada").getText().endsWith("9223372036854775807") && snapshot().equals(conserved)));
+        capture("m12-04-semilla-invalida"); configSeed("42");
+        int events=fx(() -> table("sim-eventos").getItems().size());
+        for(double v:new double[]{.25,.5,1,2,5}) {
+            fx(() -> { ((ComboBox<Double>)node("config-intervalo")).setValue(v);return null; });
+            check("M12 intervalo Configuración a Simulación "+v,fx(() -> ((ComboBox<?>)node("sim-intervalo")).getValue().equals(v) && table("sim-eventos").getItems().size()==events));
+        }
+        speed(.5); check("M12 intervalo Simulación a Configuración",fx(() -> ((ComboBox<?>)node("config-intervalo")).getValue().equals(.5)));
+        speed(5); click("sim-iniciar");
+        configConfirm("config-reiniciar-sesion",false,"m12-05-confirmacion-sesion-cancelada");
+        check("M12 cancelar sesión conserva cola e historial",fx(() -> snapshot().equals(conserved) && table("sim-eventos").getItems().size()==events));
+        configConfirm("config-reiniciar-sesion",true,"m12-06-confirmacion-sesion");
+        check("M12 sesión completa capacidad ocho semilla42 e historial/bitácora vacíos",fx(() -> label("kpi-capacidad").getText().equals("8") && label("sim-semilla-aplicada").getText().endsWith("42") && fifo().getItems().isEmpty() && table("historial-tabla").getItems().isEmpty() && table("sim-eventos").getItems().isEmpty()));
+        check("M12 sesión completa conserva intervalo y queda pausada",fx(() -> ((ComboBox<?>)node("config-intervalo")).getValue().equals(5.0) && !node("automatico-global").isVisible()));
+        for(int i=0;i<5;i++)for(int view=0;view<6;view++)tab(view);
+        check("M12 navegación repetida no crea eventos ni sesión",fx(() -> table("sim-eventos").getItems().isEmpty() && fifo().getItems().isEmpty()));
+        tab(2);speed(.25);nextTick(true);check("M12 tras treinta navegaciones sólo un tick",fx(() -> table("sim-eventos").getItems().size()==1 && fifo().getItems().size()==1));
+        for(int[] size:new int[][]{{900,620},{1120,720},{1366,768},{1920,1080}}) {
+            fx(() -> { stage.setWidth(size[0]);stage.setHeight(size[1]);return null; });
+            for(int view=0;view<6;view++) {
+                final String[] routes={"registro","arreglo","simulacion","historial","turnos","configuracion"}; final int v=view;
+                tab(view);capture("m12-size-"+size[0]+"-"+routes[view]);
+                check("M12 navegación y ancho "+size[0]+" "+routes[view],fx(() -> {
+                    ScrollPane scroll=(ScrollPane)node("contenido-scroll");
+                    return node("vista-"+routes[v]).isVisible() && ((ToggleButton)node("nav-"+routes[v])).isSelected()
+                            && globalVisible() && scroll.getContent().getBoundsInLocal().getWidth()<=scroll.getViewportBounds().getWidth()+1;
+                }));
+                check("M12 ilustraciones completas "+size[0]+" "+routes[view],fx(() -> {
+                    for(String id:new String[]{"header-ilustracion","sidebar-ilustracion"}) {
+                        var imagen=(javafx.scene.image.ImageView)node(id);
+                        var marco=imagen.getParent();
+                        if(!imagen.isPreserveRatio() || imagen.getViewport()!=null || imagen.getClip()!=null || marco.getClip()!=null) return false;
+                        if(marco.isVisible()) {
+                            var b=imagen.getBoundsInParent();
+                            if(b.getMinX() < -1 || b.getMinY() < -1 || b.getMaxX()>((javafx.scene.layout.Region)marco).getWidth()+1 || b.getMaxY()>((javafx.scene.layout.Region)marco).getHeight()+1) return false;
+                            if(id.startsWith("sidebar")) {
+                                var lateral=(javafx.scene.layout.Region)marco.getParent();
+                                var ib=imagen.localToScene(imagen.getBoundsInLocal());
+                                var lb=lateral.localToScene(lateral.getLayoutBounds());
+                                if(ib.getMinX()-lb.getMinX()<10 || lb.getMaxX()-ib.getMaxX()<10 || Math.abs((ib.getMinX()+ib.getMaxX())-(lb.getMinX()+lb.getMaxX()))>2) return false;
+                            }
+                        }
+                    }
+                    return true;
+                }));
+                if(view!=5) check("M12 encabezados compartidos sin reordenar "+size[0]+" "+routes[view],fx(() ->
+                        node("vista-"+routes[v]).lookupAll(".table-view").stream().map(TableView.class::cast).allMatch(t ->
+                                t.getColumns().stream().allMatch(obj -> {
+                                    var c=(TableColumn<?,?>)obj;
+                                    if(c.isSortable() || c.isReorderable() || !(c.getGraphic() instanceof javafx.scene.layout.HBox h))return false;
+                                    return h.getChildren().size()==2 && h.getChildren().get(1) instanceof Label l && l.getText().equals(c.getText())
+                                            && l.isWrapText() && h.getBoundsInLocal().getWidth()<=c.getWidth()+1;
+                                }))));
+                fx(() -> { ((ScrollPane)node("contenido-scroll")).setVvalue(1);return null; });
+                capture("m12-size-"+size[0]+"-"+routes[view]+"-detalle");
+            }
+        }
+        check("M12 textura permanente classpath cover sin repetición",fx(() -> {
+            var fondo=((javafx.scene.layout.Region)node("sidebar-scroll")).getBackground();
+            return !fondo.getFills().isEmpty() && fondo.getImages().size()==1
+                    && !fondo.getImages().get(0).getImage().isError()
+                    && fondo.getImages().get(0).getImage().getUrl().contains("branding/sidebar-texture.png")
+                    && fondo.getImages().get(0).getSize().isCover()
+                    && fondo.getImages().get(0).getRepeatX()==javafx.scene.layout.BackgroundRepeat.NO_REPEAT
+                    && fondo.getImages().get(0).getRepeatY()==javafx.scene.layout.BackgroundRepeat.NO_REPEAT;
+        }));
+        tab(5);fx(() -> { stage.setAlwaysOnTop(true);stage.toFront();stage.requestFocus();node("nav-registro").requestFocus();return null; });
+        capture("m12-navegacion-foco-y-seleccion");
+        check("M12 foco punteado distinto de selección activa",fx(() -> {
+            var foco=(ToggleButton)node("nav-registro");var activo=(ToggleButton)node("nav-configuracion");
+            return foco.isFocused() && !foco.isSelected() && activo.isSelected()
+                    && !foco.getBorder().getStrokes().get(0).getTopStyle().getDashArray().isEmpty()
+                    && activo.getBorder().getStrokes().get(0).getTopStyle().getDashArray().isEmpty();
+        }));
+        fx(() -> {
+            var campo=field("config-semilla-entrada");var bounds=campo.localToScreen(campo.getBoundsInLocal());
+            var robot=new javafx.scene.robot.Robot();
+            robot.mouseMove(bounds.getCenterX(),bounds.getCenterY());
+            robot.mouseClick(javafx.scene.input.MouseButton.PRIMARY);
+            return null;
+        });
+        capture("m12-07-foco-semilla");
+        check("M12 semilla con etiqueta asociada y foco",fx(() -> field("config-semilla-entrada").isFocused() && nodes().stream().anyMatch(n -> n instanceof Label l && l.getLabelFor()==field("config-semilla-entrada"))));
+        boolean tabAlcanzado=teclaHastaFoco("config-reiniciar-semilla",false);
+        capture("m12-08-teclado-tab");
+        check("M12 Tab alcanza reiniciar semilla",tabAlcanzado && fx(() -> node("config-reiniciar-semilla").isFocused()));
+        boolean inversoAlcanzado=teclaHastaFoco("config-semilla-entrada",true);
+        capture("m12-09-teclado-shift-tab");check("M12 Shift Tab regresa a semilla",inversoAlcanzado && fx(() -> field("config-semilla-entrada").isFocused()));
+        fx(() -> {stage.setAlwaysOnTop(false);return null;});
+        fx(() -> { Platform.runLater(() -> { for(Window w:new ArrayList<>(Window.getWindows()))if(w.getScene()!=null && w.getScene().getRoot() instanceof DialogPane d) {
+            check("M12 Acerca verificable sin etiqueta release",d.getContentText().contains("Java 21") && d.getContentText().contains("Val") && !d.getContentText().contains("backend-v1.0")); ((Button)d.lookupButton(ButtonType.OK)).fire();
+        }}); ((Button)node("config-acerca")).fire();return null; });
+        check("M12 24 imágenes productivas cargadas",fx(() -> nodes().stream().filter(javafx.scene.image.ImageView.class::isInstance).map(javafx.scene.image.ImageView.class::cast).allMatch(i -> i.isPreserveRatio() && !i.getImage().isError())));
+        reset(true);configCapacity("20",true);tab(0);
+        String largo="Transportista de prueba "+"X".repeat(16);
+        fx(() -> {
+            field("PLACA").setText("LONG-123456");field("TRANSPORTISTA").setText(largo);field("MERCANCIA").setText("M".repeat(40));
+            field("HORA_LLEGADA").setText("23:59");field("MUELLE").setText("M-99");button("Registrar vehículo").fire();return null;
+        });
+        check("M12 textos largos válidos conservados",fx(() -> fifo().getItems().size()==1 && fifo().getColumns().get(2).getCellData(0).equals(largo)));
+        fx(() -> { fifo().getSelectionModel().select(0);return null; });
+        check("M12 detalle FIFO permite leer valores completos",fx(() -> label("tabla-fifo-detalle").getText().contains(largo) && label("tabla-fifo-detalle").getText().contains("M".repeat(40))));
+        for(int i=0;i<45;i++) { tab(4);click("turnos-atender");register("QA-888"); }
+        tab(3);fx(() -> { table("historial-tabla").getSelectionModel().select(0);return null; });
+        check("M12 historial extenso conserva reingresos y detalle",fx(() -> table("historial-tabla").getItems().size()==45 && label("historial-tabla-detalle").getText().contains(largo)));
+        fx(() -> { stage.setWidth(900);stage.setHeight(620);return null; });capture("m12-10-historial-extenso-900");
+        fx(() -> { ((ScrollPane)node("contenido-scroll")).setVvalue(1);return null; });capture("m12-11-reporte-extenso-900");
+        tab(2);fx(() -> { for(int i=0;i<201;i++)((Button)node("sim-salida")).fire();table("sim-eventos").getSelectionModel().select(199);return null; });
+        capture("m12-12-bitacora-extensa-900");
+        fx(() -> { ((ScrollPane)node("contenido-scroll")).setVvalue(1);return null; });capture("m12-13-bitacora-detalle-900");
+        check("M12 bitácora extensa conserva límite y detalle textual",fx(() -> table("sim-eventos").getItems().size()==200 && label("sim-eventos-detalle").getText().contains("COLA_VACIA") && globalVisible()));
+        configCapacity("20",true);tab(2);click("sim-demostracion");
+        for(int i=0;i<15;i++)click("sim-llegada");
+        for(int i=1;i<=5;i++)register("MAX-00"+i);
+        tab(1);capture("m12-14-capacidad20-llena-900");
+        check("M12 veinte ocupadas sin desbordamiento global",fx(() -> label("kpi-cantidad").getText().equals("20") && globalVisible()));
+        speed(5);click("sim-iniciar");tab(5);capture("m12-15-automatico-global-900");
+        check("M12 pausa global disponible en configuración pequeña",fx(() -> node("automatico-global-pausa").isVisible() && globalVisible()));
+        click("automatico-global-pausa");
+    }
+
     private static void click(String id) throws Exception { fx(() -> { ((Button)node(id)).fire(); return null; }); }
     private static TableView<?> table(String id) { return (TableView<?>)node(id); }
     private static String report() { return ((TextArea)node("reporte-texto")).getText(); }
@@ -54,7 +250,7 @@ public final class VerificarInterfaz {
         reset(true); tab(2);
         fx(() -> { stage.setWidth(1366); stage.setHeight(768); return null; });
         capture("m11-01-simulacion-inicial");
-        check("M11 Turnos habilitada y Configuración pendiente",fx(() -> !node("nav-turnos").isDisabled() && node("nav-configuracion").isDisabled()));
+        check("M11 Turnos habilitada y Configuración disponible en M12",fx(() -> !node("nav-turnos").isDisabled() && !node("nav-configuracion").isDisabled()));
         click("sim-llegada");
         check("M11 llegada única, candidato real y KPI",fx(() -> table("sim-eventos").getItems().size()==1 && label("kpi-cantidad").getText().equals("1") && message().getText().contains("DF-001")));
         capture("m11-02-llegada"); click("sim-salida");
@@ -189,7 +385,7 @@ public final class VerificarInterfaz {
     }
 
     private static void tab(int index) throws Exception {
-        String[] rutas = {"registro", "arreglo", "simulacion", "historial", "turnos"};
+        String[] rutas = {"registro", "arreglo", "simulacion", "historial", "turnos", "configuracion"};
         fx(() -> {
             ((ToggleButton)nodes().stream().filter(n -> ("nav-" + rutas[index]).equals(n.getId())).findFirst().orElseThrow()).fire();
             return null;
@@ -541,9 +737,9 @@ public final class VerificarInterfaz {
                     && button("Registrar vehículo").getBorder()!=null && !button("Registrar vehículo").getBorder().getStrokes().isEmpty()));
             // M09 añade cobertura sin retirar ninguna de las 35 condiciones de HF01.
             check("M09 navegación única sin pestañas", fx(() -> nodes().stream().noneMatch(TabPane.class::isInstance)));
-            check("M09 rutas aún futuras deshabilitadas explícitamente; Turnos habilitada en M11", fx(() -> nodes().stream()
+            check("M09 rutas completas sin disponibilidades futuras en M12", fx(() -> nodes().stream()
                     .filter(n -> "nav-configuracion".equals(n.getId()))
-                    .allMatch(n -> n.isDisabled() && ((ToggleButton)n).getText().contains("Disponible en"))));
+                    .allMatch(n -> !n.isDisabled() && !((ToggleButton)n).getText().contains("Disponible en"))));
             String persisted = fx(VerificarInterfaz::snapshot);
             fx(() -> { field("PLACA").setText("BORRADOR"); field("TRANSPORTISTA").setText("  Transportista sin enviar  "); return null; });
             String rawInputs = fx(VerificarInterfaz::inputs);
@@ -615,9 +811,9 @@ public final class VerificarInterfaz {
             for (int[] size : new int[][]{{900,620},{1120,720},{1366,768},{1920,1080}}) {
                 fx(() -> { stage.setWidth(size[0]); stage.setHeight(size[1]); return null; });
                 tab(0); capture("m09-ventana-"+size[0]);
-                check("M09 fases pendientes legibles " + size[0], fx(() -> nodes().stream()
+                check("M09 rutas completadas legibles " + size[0], fx(() -> nodes().stream()
                     .filter(n -> "nav-configuracion".equals(n.getId()))
-                    .allMatch(n -> n.lookup(".text") instanceof javafx.scene.text.Text t && t.getText().contains("Disponible en"))));
+                    .allMatch(n -> n.lookup(".text") instanceof javafx.scene.text.Text t && t.getText().equals("Configuración"))));
                 check("M09 sin desbordamiento horizontal " + size[0], fx(() -> {
                     ScrollPane scroll=(ScrollPane)nodes().stream().filter(n -> "contenido-scroll".equals(n.getId())).findFirst().orElseThrow();
                     return scroll.getContent().getBoundsInLocal().getWidth() <= scroll.getViewportBounds().getWidth()+1;
@@ -641,6 +837,7 @@ public final class VerificarInterfaz {
             }));
             m10();
             m11();
+            m12();
         } finally {
             if (stage != null) fx(() -> { stage.close(); return null; });
             Platform.exit();

@@ -919,7 +919,8 @@
         997
       ],
       "alpha_threshold": 8,
-      "derivative_revision": "M09-VP01"
+      "derivative_revision": "M09-VP01",
+      "additional_usage_m12": "Encabezados compartidos de tablas a 18 px; ocultos si el título necesita el ancho disponible"
     },
     {
       "original": "assets/registration/icons/cargo-pallet.png",
@@ -950,7 +951,8 @@
         1088
       ],
       "alpha_threshold": 8,
-      "derivative_revision": "M09-VP01"
+      "derivative_revision": "M09-VP01",
+      "additional_usage_m12": "Encabezados compartidos de tablas a 18 px; ocultos si el título necesita el ancho disponible"
     },
     {
       "original": "assets/registration/icons/carrier-id.png",
@@ -981,7 +983,8 @@
         1009
       ],
       "alpha_threshold": 8,
-      "derivative_revision": "M09-VP01"
+      "derivative_revision": "M09-VP01",
+      "additional_usage_m12": "Encabezados compartidos de tablas a 18 px; ocultos si el título necesita el ancho disponible"
     },
     {
       "original": "assets/registration/icons/license-plate.png",
@@ -1012,7 +1015,8 @@
         919
       ],
       "alpha_threshold": 8,
-      "derivative_revision": "M09-VP01"
+      "derivative_revision": "M09-VP01",
+      "additional_usage_m12": "Encabezados compartidos de tablas a 18 px; ocultos si el título necesita el ancho disponible"
     },
     {
       "original": "assets/registration/icons/loading-dock.png",
@@ -1043,7 +1047,8 @@
         1029
       ],
       "alpha_threshold": 8,
-      "derivative_revision": "M09-VP01"
+      "derivative_revision": "M09-VP01",
+      "additional_usage_m12": "Encabezados compartidos de tablas a 18 px; ocultos si el título necesita el ancho disponible"
     },
     {
       "original": "assets/registration/illustrations/cargo-truck-side.png",
@@ -1270,8 +1275,8 @@
       "sha256": "30b09c0a6fec95eee03ed50fd6951ef9923c30af7a4bfaf2017a6b435cd0cfa3",
       "proposed_destination": "dockflow-ui/src/main/resources/illustrations/shared/sidebar-warehouse-truck.png",
       "display_box": [
-        360,
-        240
+        224,
+        142
       ],
       "phase": "M09",
       "use": "Pie lateral decorativo",
@@ -1283,7 +1288,27 @@
         1002
       ],
       "alpha_threshold": 8,
-      "derivative_revision": "M09-VP01"
+      "derivative_revision": "M09-VP01",
+      "presentation_m12": {
+        "header_box": [
+          220,
+          140
+        ],
+        "sidebar_max_box": [
+          224,
+          142
+        ],
+        "sidebar_side_margin": 12,
+        "preserveRatio": true,
+        "viewport": null,
+        "clip": null,
+        "original_unchanged": true,
+        "header_compact_box": [
+          220,
+          90
+        ],
+        "header_large_threshold": 1500
+      }
     },
     {
       "original": "assets/simulation/icons/random-step.png",
@@ -1460,5 +1485,115 @@
     }
   ],
   "staged_bytes": 945476,
-  "production_bytes": 1499083
+  "production_bytes": 1499083,
+  "application_identity": {
+    "source": "Geometría nativa de AppShell, identidad original de Val",
+    "authorization": "Ampliación explícita de M12: icono oficial",
+    "palette": [
+      "#147c72",
+      "#f4f4f0",
+      "#b86a4c"
+    ],
+    "files": [
+      {
+        "path": "dockflow-ui/src/main/resources/branding/dockflow-icon-512.png",
+        "size": [
+          512,
+          512
+        ],
+        "bytes": 12294,
+        "sha256": "82ee7e73f0c9b3539a993569b80e2ed0cef1cec7eb928932cd6ce6f1184009d5",
+        "usage": "Stage.getIcons desde classpath"
+      },
+      {
+        "path": "dockflow-ui/src/main/resources/branding/dockflow-icon-256.png",
+        "size": [
+          256,
+          256
+        ],
+        "bytes": 6273,
+        "sha256": "c3833042fc0c3e218a6bb954c0a138779aa531d618480e8fea1ffb1060fa50a5",
+        "usage": "Stage.getIcons desde classpath"
+      },
+      {
+        "path": "dockflow-ui/src/main/resources/branding/dockflow-icon-128.png",
+        "size": [
+          128,
+          128
+        ],
+        "bytes": 3486,
+        "sha256": "079b5487dfe122123863b44a4f42e638a5e34f50819d7ed6f2ece89f7ccd8e93",
+        "usage": "Stage.getIcons desde classpath"
+      },
+      {
+        "path": "dockflow-ui/src/main/resources/branding/dockflow-icon-64.png",
+        "size": [
+          64,
+          64
+        ],
+        "bytes": 2004,
+        "sha256": "17ef20bed2910e02a674f579310a9de66b3d628114faf6b380fe282f7c690fd4",
+        "usage": "Stage.getIcons desde classpath"
+      },
+      {
+        "path": "dockflow-ui/src/main/resources/branding/dockflow-icon-48.png",
+        "size": [
+          48,
+          48
+        ],
+        "bytes": 1571,
+        "sha256": "4afa68effed10d5137946cfa8093ab070a4b17c1a5536d6ff1c60ee250b8e50e",
+        "usage": "Stage.getIcons desde classpath"
+      },
+      {
+        "path": "dockflow-ui/src/main/resources/branding/dockflow-icon-32.png",
+        "size": [
+          32,
+          32
+        ],
+        "bytes": 1166,
+        "sha256": "364bc3b40eca40a6bc5987fc38d67c1e955d4e1a91152ad80a471b6d9bb4fce8",
+        "usage": "Stage.getIcons desde classpath"
+      },
+      {
+        "path": "dockflow-ui/src/main/resources/branding/dockflow-icon-16.png",
+        "size": [
+          16,
+          16
+        ],
+        "bytes": 630,
+        "sha256": "c772692b36b02426ba3b8ebc5db8aba9318c8216799fc91364b604328f666040",
+        "usage": "Stage.getIcons desde classpath"
+      },
+      {
+        "path": "dockflow-ui/src/main/resources/branding/dockflow.ico",
+        "sizes": [
+          16,
+          32,
+          48,
+          64,
+          128,
+          256
+        ],
+        "bytes": 15568,
+        "sha256": "4170e4c047768ecb81c8b10f366de07f76f3e499eb31b1fbe380e4669fb46924",
+        "usage": "Reservado para jpackage M15; no implica empaquetado nativo realizado"
+      }
+    ]
+  },
+  "sidebar_texture": {
+    "source": "dark_teal_topographic_waves.png, adjunto autorizado por el director en M12",
+    "source_sha256": "c1546b962ee4f40b9ba57688cb58cdaf9ccdeaffb55339e6132d1f55755222fc",
+    "source_bytes": 2083712,
+    "path": "dockflow-ui/src/main/resources/branding/sidebar-texture.png",
+    "dimensions": [
+      971,
+      1619
+    ],
+    "bytes": 1520918,
+    "sha256": "7049b7898e730c8ea091188d32fe4934082723531c2a132ed769b9fbbf269a43",
+    "optimization": "Recompresión PNG sin pérdida; píxeles RGB idénticos, sin redimensionar",
+    "presentation": "cover centrado sin repetición, bajo overlay rgba(5,47,44,0.28); color base #0b514d",
+    "minimum_text_contrast_cream": 4.63
+  }
 }

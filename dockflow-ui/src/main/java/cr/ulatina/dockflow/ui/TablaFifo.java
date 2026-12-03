@@ -50,7 +50,7 @@ final class TablaFifo extends VBox {
                 columna("Llegada", f -> f.vehiculo().getHoraLlegada().toString(), 90),
                 columna("Muelle", f -> f.vehiculo().getMuelleSolicitado(), 90)));
         tabla.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY_FLEX_LAST_COLUMN);
-        getChildren().addAll(titulo, ayuda, tabla);
+        getChildren().addAll(titulo, ayuda, tabla,ComponentesOperacion.detalleTabla(tabla));
     }
 
     private TableColumn<Fila, String> columna(String nombre, Function<Fila, String> dato, double ancho) {
@@ -59,6 +59,7 @@ final class TablaFifo extends VBox {
         columna.setReorderable(false);
         columna.setMinWidth(nombre.equals("Turno") ? 58 : 80);
         columna.setPrefWidth(ancho);
+        EncabezadoTabla.aplicar(columna);
         columna.setCellValueFactory(c -> new ReadOnlyStringWrapper(dato.apply(c.getValue())));
         columna.setCellFactory(c -> new TableCell<>() {
             @Override protected void updateItem(String texto, boolean vacia) {

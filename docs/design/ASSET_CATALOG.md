@@ -124,3 +124,34 @@ vehicle-arrival y vehicle-departure. Suman 155793 bytes; total 24 PNG y 1499083 
 No se utiliza simulation-speed. Recorte alfa, dimensiones y SHA-256 están en el
 manifiesto; reproducción mediante `tools/ui/preparar_simulacion.py`. Originales y
 mockups permanecen privados. Véase [detalle M11](../planning/ACEPTACION_GRAFICA_M11.md).
+
+## Identidad de aplicación M12
+
+Se mantienen los 24 PNG productivos existentes. Se agregan siete PNG bajo branding:
+dockflow-icon-512/256/128/64/48/32/16.png y dockflow.ico multirresolución (16–256).
+Origen: geometría del isotipo del sidebar, autorizada expresamente por el director;
+no es imagen generada por IA ni recorte de mockup. tools/ui/preparar_icono.py
+rasteriza el maestro y deriva los tamaños menores sin deformar ni ampliar.
+application_identity en asset-manifest.json registra dimensiones, uso, peso y hashes.
+
+Los siete PNG suman 27 424 bytes; ICO 15 568. Total 31 PNG: 1 526 507 bytes.
+PNG + CSS en el checkout probado: 1 541 816 bytes; incluyendo ICO: 1 557 384.
+No se incorpora ZIP V07 ni mockups al runtime. El JAR contiene todos los iconos;
+Stage.getIcons usa classpath. Título, barra de tareas y Alt+Tab comprobados en
+Windows con javafx:run. La identidad del ejecutable jpackage corresponde a M15.
+
+## Textura permanente M12
+
+Nuevo recurso autorizado: branding/sidebar-texture.png, procedente del adjunto
+original dark_teal_topographic_waves.png. 971×1619 RGB, 1 520 918 bytes frente a
+2 083 712 originales; recompresión PNG sin pérdida, píxeles idénticos. Se conserva
+el archivo fuente fuera del repositorio. sidebar_texture en el manifiesto contiene
+hash original/productivo, dimensiones, compresión y política de presentación.
+
+Cover centrado sin repetición en sidebar-scroll, fallback #0b514d y overlay
+rgba(5,47,44,0.28) en el contenido lateral. Contraste mínimo calculado de texto
+crema sobre textura compuesta: 4,63:1. No se fusiona con el almacén ni se genera
+una imagen nueva; el asset adjunto permanece íntegro y proporcional.
+
+Peso final: 32 PNG = 3 047 425 bytes; CSS = 16 145; PNG + CSS = 3 063 570.
+Con ICO de 15 568 bytes: 3 079 138 bytes, debajo de 8 MiB.

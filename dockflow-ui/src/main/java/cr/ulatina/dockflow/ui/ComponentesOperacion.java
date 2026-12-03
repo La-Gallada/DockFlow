@@ -15,6 +15,20 @@ final class ComponentesOperacion {
     static Button boton(String texto,String id,String estilo,Runnable accion) {
         Button b=new Button(texto); b.setId(id); b.getStyleClass().add(estilo); b.setOnAction(e -> accion.run()); return b;
     }
+    static Label detalleTabla(TableView<?> tabla) {
+        Label detalle=ayuda(""); detalle.setId(tabla.getId()+"-detalle");
+        detalle.managedProperty().bind(detalle.textProperty().isNotEmpty());
+        detalle.visibleProperty().bind(detalle.managedProperty()); detalle.setMinWidth(0); detalle.setMaxWidth(Double.MAX_VALUE);
+        tabla.getSelectionModel().selectedIndexProperty().addListener((o,a,b) -> {
+            int fila=b.intValue();
+            if(fila<0 || fila>=tabla.getItems().size()) { detalle.setText(""); return; }
+            StringBuilder texto=new StringBuilder("Fila seleccionada · ");
+            for(var columna:tabla.getColumns()) texto.append(columna.getText()).append(": ").append(columna.getCellData(fila)).append(" · ");
+            detalle.setText(texto.toString()); detalle.setAccessibleText(texto.toString());
+        });
+        tabla.setAccessibleHelp("Selecciona una fila con las flechas para leer sus datos completos debajo de la tabla.");
+        return detalle;
+    }
     static GridPane columnas(Node izquierda,Node derecha,double umbral,double porcentaje) {
         GridPane p=new GridPane(); p.setHgap(14); p.setVgap(14); p.setMinWidth(0);
         ColumnConstraints a=new ColumnConstraints(), b=new ColumnConstraints();
@@ -29,6 +43,7 @@ final class ComponentesOperacion {
     static <T> TableColumn<T,String> columna(String nombre,double ancho,Function<T,String> valor) {
         TableColumn<T,String> c=new TableColumn<>(nombre); c.setPrefWidth(ancho); c.setMinWidth(60);
         c.setSortable(false); c.setReorderable(false);
+        EncabezadoTabla.aplicar(c);
         c.setCellValueFactory(v -> new ReadOnlyStringWrapper(valor.apply(v.getValue())));
         c.setCellFactory(t -> new TableCell<>() {
             @Override protected void updateItem(String s,boolean vacia) { super.updateItem(s,vacia); setText(vacia?null:s); setTooltip(vacia?null:new Tooltip(s)); }

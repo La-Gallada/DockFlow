@@ -51,6 +51,9 @@ public final class DockFlowApplication extends Application {
     private VistaSimulacion vistaSimulacion;
     private VistaTurnosAtencion vistaTurnos;
     private VistaHistorialReporte vistaHistorial;
+    private VistaConfiguracion vistaConfiguracion;
+    private final javafx.beans.property.IntegerProperty capacidadActual = new javafx.beans.property.SimpleIntegerProperty(8);
+    private final javafx.beans.property.StringProperty capacidadBorrador = new javafx.beans.property.SimpleStringProperty("8");
     private int indiceResaltado = -1;
 
     @Override
@@ -73,7 +76,9 @@ public final class DockFlowApplication extends Application {
         raiz.agregarVista("simulacion", "Simulación", "Control manual y automático del simulador determinista.", vistaSimulacion);
         raiz.agregarVista("turnos", "Turnos y atención", "Consulta el frente y completa atenciones en orden FIFO.", vistaTurnos);
         raiz.agregarVista("historial", "Historial y reporte", "Atenciones completadas en el orden contractual.", vistaHistorial);
-        raiz.pendiente("configuracion", "Configuración", "M12");
+        vistaConfiguracion = new VistaConfiguracion(crearControlCapacidad("config-"),controlSimulacion,
+                () -> confirmarCapacidad(patio.obtenerEstado().capacidad()),this::confirmarReinicio,raiz::mostrarAcerca,this::informarPresentacion);
+        raiz.agregarVista("configuracion", "Configuración", "Capacidad, simulación y reinicios de la sesión local.", vistaConfiguracion);
         raiz.completarNavegacion();
         raiz.indicadores(indicadores);
         Label automatico = new Label(); automatico.textProperty().bind(controlSimulacion.estadoProperty());
@@ -87,6 +92,10 @@ public final class DockFlowApplication extends Application {
         Scene escena = new Scene(raiz, 1120, 720);
         escena.getStylesheets().add(getClass().getResource("/dockflow.css").toExternalForm());
         ventana.setTitle("DockFlow Premium | Gestión de patio");
+        for (int tamano : new int[]{16,32,48,64,128,256,512}) {
+            var icono = RecursosUI.imagen("branding/dockflow-icon-"+tamano+".png",tamano,tamano).getImage();
+            ventana.getIcons().add(icono);
+        }
         ventana.setMinWidth(900);
         ventana.setMinHeight(620);
         ventana.setScene(escena);
@@ -124,6 +133,7 @@ public final class DockFlowApplication extends Application {
 
     private VBox crearVistaPatio() {
         campoBusqueda.setPromptText("Buscar por placa");
+        campoBusqueda.setAccessibleText("Buscar vehículo por placa");
         campoBusqueda.getStyleClass().add("field");
         Button buscar = new Button("Buscar");
         buscar.getStyleClass().add("secondary-button");
@@ -174,7 +184,7 @@ public final class DockFlowApplication extends Application {
         detalleCircular.setWrapText(true);
         detalleCircular.getStyleClass().add("front-result");
         VBox lateral = new VBox(16, indicesCirculares, leyenda, detalleCircular,
-                new ControlCapacidad(this::confirmarCapacidad, this::mostrarErrorCapacidad));
+                crearControlCapacidad(""));
         lateral.getStyleClass().add("card");
         lateral.setMinWidth(0);
         javafx.scene.layout.GridPane composicion = new javafx.scene.layout.GridPane();
@@ -267,10 +277,11 @@ public final class DockFlowApplication extends Application {
     private void confirmarReinicio() {
         controlSimulacion.pausar("confirmación de reinicio");
         Alert confirmacion = new Alert(Alert.AlertType.CONFIRMATION,
-                "Se vaciarán la cola y el historial de esta sesión.", ButtonType.OK, ButtonType.CANCEL);
+                "Se eliminarán los vehículos en espera, el historial y la bitácora. Se restauran capacidad 8 y semilla 42. Se conserva el intervalo de simulación; el automático permanece pausado.", ButtonType.OK, ButtonType.CANCEL);
         confirmacion.setTitle("Confirmar reinicio");
         confirmacion.initOwner(mensaje.getScene().getWindow());
         confirmacion.setHeaderText("¿Reiniciar la sesión y restaurar semilla 42?");
+        DialogosUI.preparar(confirmacion,"Confirmar reinicio de sesión");
         confirmacion.showAndWait().filter(ButtonType.OK::equals).ifPresent(ok -> {
             var resultado = patio.reiniciar(PatioLogisticoService.CAPACIDAD_RECOMENDADA);
             if (resultado.exito()) { controlSimulacion.reiniciarSemilla(42L); vistaSimulacion.reiniciarBitacora(); }
@@ -315,15 +326,23 @@ public final class DockFlowApplication extends Application {
         indicadores.mostrar(estado);
 
         resumen.mostrar(estado);
+        if (capacidadActual.get()!=estado.capacidad()) {
+            capacidadActual.set(estado.capacidad()); capacidadBorrador.set(Integer.toString(estado.capacidad()));
+        }
+        vistaConfiguracion.mostrar(estado);
     }
 
+    private ControlCapacidad crearControlCapacidad(String prefijo) {
+        return new ControlCapacidad(prefijo,capacidadBorrador,capacidadActual,this::confirmarCapacidad,this::mostrarErrorCapacidad);
+    }
     private void confirmarCapacidad(int capacidad) {
         controlSimulacion.pausar("confirmación de reinicio");
         Alert dialogo = new Alert(Alert.AlertType.CONFIRMATION,
-                "Se eliminarán la cola y el historial. La semilla y el cursor del simulador se conservan.", ButtonType.OK, ButtonType.CANCEL);
+                "Se eliminarán la cola y el historial. Se conservan semilla, cursor, generador, velocidad y bitácora. El automático permanece pausado.", ButtonType.OK, ButtonType.CANCEL);
         dialogo.setTitle("Cambiar capacidad");
         dialogo.setHeaderText("¿Reiniciar el patio con capacidad " + capacidad + "?");
         dialogo.initOwner(mensaje.getScene().getWindow());
+        DialogosUI.preparar(dialogo,"Confirmar reinicio del patio");
         dialogo.showAndWait().filter(ButtonType.OK::equals).ifPresent(ok -> procesarResultado(patio.reiniciar(capacidad), "Cambio de capacidad"));
     }
 

@@ -151,3 +151,48 @@ El resumen comunica Patio vacío/operativo/lleno desde el snapshot, muestra
 ocupación cantidad/capacidad y conserva FRENTE/FIN/ÚLTIMO. La primera fila FIFO
 usa fondo verde suave, borde izquierdo y negrita; la selección del usuario usa
 fondo #d6e9eb y contorno. El texto de ayuda identifica el significado del frente.
+
+## Consolidación M12
+
+Configuración completa las seis rutas. Reutiliza tarjetas, títulos, ayudas,
+secondary-button y danger-button; el foco de interval-selector, field y report-area
+usa #254b43 de 2 px. Errores de conversión usan local-input-error (#a54f3c, 13 px),
+separados de los errores contractuales del registro. premium-dialog usa Segoe UI
+14 px, crema, encabezado verde suave y Cancelar predeterminado.
+
+El isotipo oficial de aplicación reproduce el emblema geométrico del sidebar:
+verde #147c72, crema #f4f4f0, terracota #b86a4c, sin texto, esquinas redondeadas.
+Maestro 512 y derivados 256/128/64/48/32/16; ICO reservado para M15.
+No hay nuevos recursos generados mediante IA ni cambios de identidad.
+Ver [aceptación M12](../planning/ACEPTACION_GRAFICA_M12.md) para contrastes,
+pruebas, limitaciones de tablas pequeñas y revisión humana pendiente.
+
+### Corrección compartida solicitada por el director en M12
+
+Esta revisión sustituye los encuadres recortados de VP01 descritos arriba.
+El encabezado muestra el asset completo, sin viewport ni clip: caja máxima
+220×140, altura 90 hasta 1500 px de ancho y 140 por encima. Se mantiene oculto
+por debajo del umbral de 1200 px del shell para priorizar la lectura. preserveRatio
+ajusta la imagen dentro de la caja, sin deformación ni aumento de los PNG.
+
+El paisaje del sidebar usa ancho máximo 224 y altura adaptable 76–142, centrado
+con márgenes laterales de 12 px; se oculta si la altura del shell no supera 740.
+No hay clip ni viewport. Aviso académico y Acerca de permanecen después del paisaje.
+
+Navegación: normal transparente; hover #1b7167; activa con degradado verde, borde
+#79b393, sombra y negrita; foco con línea crema punteada interior de 1 px e inset
+4 px. El foco puede estar en otra ruta sin representar selección. Contraste blanco
+sobre hover: 5,83:1; foco #eef5ed sobre #147c72: 4,55:1. No se retira foco accesible.
+
+Los encabezados de tablas comparten iconos de 18 px y separación de 5 px; texto
+Segoe UI 12 px seminegrita/negrita y fondo verde suave existente. En columnas
+estrechas se prioriza el título completo, ocultando la decoración antes de reducir
+texto o espacio de datos. Los títulos pueden ocupar dos líneas dentro de la altura
+existente. La selección y el resaltado del frente conservan sus semánticas distintas.
+
+La textura autorizada del sidebar usa cover centrado sin repetición en el fondo
+del ScrollPane. Su color base es #0b514d; el VBox de contenido aporta overlay
+rgba(5,47,44,0.28). Marca, navegación, almacén y avisos permanecen delante. El
+contraste mínimo analítico de #eef5ed sobre todos los píxeles compuestos es 4,63:1.
+La textura continúa visible cuando la decoración inferior se oculta. No sustituye
+los estados de selección, hover, pressed o foco.

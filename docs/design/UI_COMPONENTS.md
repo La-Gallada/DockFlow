@@ -122,3 +122,44 @@ VistaTurnosAtencion y VistaHistorialReporte se integran en AppShell sin recrear 
 servicio. TablaAtendidos muestra copias del reporte, sin lógica de negocio.
 ComponentesOperacion reúne tarjetas, columnas y composición adaptable.
 Detalles, controles y evidencias: [aceptación M11](../planning/ACEPTACION_GRAFICA_M11.md).
+
+## Componentes compartidos M12
+
+- VistaConfiguracion: capacidad/semilla, ritmo/sesión y administración de reinicios;
+  pares en GridPane desde 1000 px disponibles y apilado por debajo.
+- ControlCapacidad: borrador StringProperty compartido; capacidad aplicada
+  ReadOnlyIntegerProperty. Dos instancias visuales, una sola sesión y operación.
+- ControlSemilla: borrador común del controlador, etiqueta aplicada, conversión
+  Long.parseLong y mensajes locales. IDs sim-* y config-* conservan la sonda.
+- ControlVelocidad: selector bidireccional de cinco intervalos; la igualdad en
+  ControladorSimulacion evita reconfiguración recursiva del mismo Timeline.
+- DialogosUI: CSS compartido, confirmación explícita y Cancelar predeterminado.
+- ComponentesOperacion.detalleTabla: todas las columnas de la fila seleccionada
+  en texto ajustable; no es una estructura de negocio ni fuente del historial.
+- AppShell.mostrarAcerca: acceso lateral y desde Configuración a datos verificables.
+
+Stage.getIcons carga los siete tamaños PNG de branding. El ICO se empaqueta como
+recurso reservado para M15. Cada vista conserva sus controles al navegar; no se
+registran listeners por navegación ni se crean motores adicionales.
+
+### Corrección de ilustraciones y navegación M12
+
+AppShell elimina los clips de ambas ilustraciones compartidas. header-ilustracion
+usa caja 220×90/140 según ancho, sidebar-ilustracion hasta 224×142 con márgenes
+12 px y altura adaptable. Ambos usan el mismo Image cacheado, preserveRatio y
+viewport null. No cambian los PNG. Foco punteado interior distingue navegación
+por teclado de selección activa. El manifiesto registra las cajas de presentación.
+
+### Encabezados compartidos de tablas M12
+
+EncabezadoTabla aplica iconografía a TablaFifo y a las columnas creadas por
+ComponentesOperacion: Registro, Arreglo, Turnos, Atendidos y Eventos. Reutiliza
+license-plate, carrier-id, cargo-pallet, arrival-time y loading-dock a 18×18 px
+con preserveRatio. Turno/orden/intento usan lista numerada vectorial JavaFX;
+evento, código, resultado, mensaje e índice usan trazos nativos verde azulado.
+No se crean PNG ni se repiten ilustraciones en las celdas.
+
+Se conserva texto contractual completo en TableColumn y en la etiqueta accesible,
+con separación 5 px y ajuste de línea. Si no caben icono y título, se oculta sólo
+el icono. No cambia la altura del encabezado, el ancho de columnas, sus datos,
+orden ni selección. Fondo verde suave, separadores y primera fila FIFO se conservan.

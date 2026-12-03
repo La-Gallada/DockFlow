@@ -43,16 +43,17 @@ final class AppShell extends BorderPane {
         encabezado.getChildren().setAll(contexto, titulo, descripcion);
         encabezado.setMinWidth(0);
         HBox.setHgrow(encabezado, Priority.ALWAYS);
-        var ilustracion = RecursosUI.imagen("illustrations/shared/sidebar-warehouse-truck.png", 300, 0);
+        var ilustracion = RecursosUI.imagen("illustrations/shared/sidebar-warehouse-truck.png", 220, 140);
+        ilustracion.setId("header-ilustracion");
+        ilustracion.fitHeightProperty().bind(javafx.beans.binding.Bindings.when(widthProperty().greaterThan(1500)).then(140).otherwise(90));
         StackPane escena = new StackPane(ilustracion);
-        escena.setAlignment(Pos.BOTTOM_RIGHT);
-        escena.setMinSize(300, 0);
-        escena.setPrefSize(300, 90);
-        escena.setMaxSize(300, 90);
-        javafx.scene.shape.Rectangle recorte = new javafx.scene.shape.Rectangle(300, 90);
-        recorte.setArcWidth(20);
-        recorte.setArcHeight(20);
-        escena.setClip(recorte);
+        escena.setAlignment(Pos.CENTER);
+        escena.setMinWidth(220);
+        escena.setPrefWidth(220);
+        escena.setMaxWidth(220);
+        escena.minHeightProperty().bind(ilustracion.fitHeightProperty());
+        escena.prefHeightProperty().bind(ilustracion.fitHeightProperty());
+        escena.maxHeightProperty().bind(ilustracion.fitHeightProperty());
         escena.visibleProperty().bind(widthProperty().greaterThan(1200));
         escena.managedProperty().bind(escena.visibleProperty());
         HBox hero = new HBox(16, encabezado, escena);
@@ -99,6 +100,8 @@ final class AppShell extends BorderPane {
         navegacion.setFitToHeight(true);
         navegacion.setHbarPolicy(ScrollPane.ScrollBarPolicy.NEVER);
         navegacion.getStyleClass().add("sidebar-scroll");
+        navegacion.setId("sidebar-scroll");
+        lateral.setId("sidebar-content");
         navegacion.setMinHeight(0);
         setLeft(navegacion);
         widthProperty().addListener((o, a, b) -> adaptar(b.doubleValue()));
@@ -139,20 +142,6 @@ final class AppShell extends BorderPane {
         lateral.getChildren().add(boton);
     }
 
-    void pendiente(String id, String nombre, String fase) {
-        ToggleButton boton = new ToggleButton(nombre + "\nDisponible en " + fase);
-        boton.setId("nav-" + id);
-        boton.getStyleClass().add("nav-button");
-        boton.setMaxWidth(Double.MAX_VALUE);
-        boton.setAlignment(Pos.CENTER_LEFT);
-        boton.setDisable(true);
-        boton.setWrapText(true);
-        boton.setMinHeight(64);
-        boton.setPrefHeight(64);
-        botones.put(id, boton);
-        lateral.getChildren().add(boton);
-    }
-
     void completarNavegacion() {
         Region espacio = new Region();
         VBox.setVgrow(espacio, Priority.ALWAYS);
@@ -160,16 +149,7 @@ final class AppShell extends BorderPane {
         modo.getStyleClass().add("sidebar-mode");
         Button info = new Button("Acerca de DockFlow");
         info.getStyleClass().add("sidebar-info");
-        info.setOnAction(e -> {
-            Alert dialogo = new Alert(Alert.AlertType.INFORMATION,
-                    "Proyecto académico de Estructuras de Datos. Cola circular estática manual.\n\n"
-                    + "Identidad e implementación gráfica original: Val.\nContinuación Premium: Astra, bajo dirección del equipo.\n\n"
-                    + "Simulación local; sin conexión a infraestructura logística real.", ButtonType.OK);
-            dialogo.initOwner(getScene().getWindow());
-            dialogo.setTitle("Acerca de DockFlow");
-            dialogo.setHeaderText("DockFlow · Gestión de patio");
-            dialogo.showAndWait();
-        });
+        info.setOnAction(e -> mostrarAcerca());
         lateral.getChildren().addAll(espacio, modo, info);
         botones.get("registro").setGraphic(RecursosUI.imagen("icons/navigation/truck-white.png", 24, 24));
         botones.get("turnos").setGraphic(RecursosUI.imagen("icons/navigation/calendar-white.png", 24, 24));
@@ -186,20 +166,34 @@ final class AppShell extends BorderPane {
         paso.setStrokeWidth(2);
         botones.get("simulacion").setGraphic(new StackPane(paso));
         info.setGraphic(RecursosUI.imagen("icons/navigation/about-white.png", 22, 22));
-        var ilustracion = RecursosUI.imagen("illustrations/shared/sidebar-warehouse-truck.png", 320, 0);
+        var ilustracion = RecursosUI.imagen("illustrations/shared/sidebar-warehouse-truck.png", 224, 142);
+        ilustracion.setId("sidebar-ilustracion");
+        ilustracion.fitHeightProperty().bind(javafx.beans.binding.Bindings.min(142,
+                javafx.beans.binding.Bindings.max(76, heightProperty().subtract(700))));
         StackPane paisaje = new StackPane(ilustracion);
-        paisaje.setMinSize(248, 0);
-        paisaje.setPrefSize(248, 170);
-        paisaje.setMaxSize(248, 170);
-        paisaje.setClip(new javafx.scene.shape.Rectangle(248, 170));
+        paisaje.setAlignment(Pos.CENTER);
+        paisaje.setMinSize(224, Region.USE_PREF_SIZE);
+        paisaje.setMaxWidth(224);
+        paisaje.prefHeightProperty().bind(ilustracion.fitHeightProperty());
+        paisaje.setMaxHeight(Region.USE_PREF_SIZE);
         paisaje.getStyleClass().add("sidebar-landscape");
-        VBox.setMargin(paisaje, new Insets(0, -16, 0, -16));
+        VBox.setMargin(paisaje, new Insets(0, -4, 0, -4));
         paisaje.visibleProperty().bind(heightProperty().greaterThan(740));
         paisaje.managedProperty().bind(paisaje.visibleProperty());
         lateral.getChildren().add(lateral.getChildren().size() - 2, paisaje);
         botones.get("registro").fire();
     }
 
+    void mostrarAcerca() {
+        Alert dialogo = new Alert(Alert.AlertType.INFORMATION,
+                "Proyecto académico del curso de Estructuras de Datos. Cola circular estática implementada manualmente mediante arreglos.\n\n"
+                + "Java 21 · JavaFX 21 · arquitectura multimódulo.\n\n"
+                + "Identidad e implementación gráfica original: Val.\nContinuación Premium: Astra, bajo dirección del equipo.\n"
+                + "Créditos nominales adicionales: pendientes de confirmación del equipo.\n\n"
+                + "Simulación local; sin conexión a infraestructura logística real.", ButtonType.OK);
+        dialogo.initOwner(getScene().getWindow()); dialogo.setTitle("Acerca de DockFlow");
+        dialogo.setHeaderText("DockFlow · Gestión de patio"); DialogosUI.preparar(dialogo,"Cerrar"); dialogo.showAndWait();
+    }
     VBox lateral() { return lateral; }
     Map<String, ToggleButton> botones() { return botones; }
     VBox encabezado() { return encabezado; }
