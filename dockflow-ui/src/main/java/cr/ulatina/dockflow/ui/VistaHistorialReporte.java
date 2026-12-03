@@ -31,7 +31,7 @@ final class VistaHistorialReporte extends VBox {
         var exportar=ComponentesOperacion.boton("Exportar TXT","reporte-exportar","primary-button",() -> {
             pausar.run(); exportar(informar);
         });
-        var historial=ComponentesOperacion.tarjeta(ComponentesOperacion.titulo("Historial de atenciones"),total,tabla,
+        var historial=ComponentesOperacion.tarjeta(ComponentesOperacion.titulo("Historial de atenciones"),total,tabla,ComponentesOperacion.detalleTabla(tabla),
                 ComponentesOperacion.ayuda("Orden de atención contractual. Una placa puede aparecer nuevamente después de un reingreso válido."));
         var reporte=ComponentesOperacion.tarjeta(ComponentesOperacion.titulo("Reporte textual"),
                 ComponentesOperacion.ayuda("Contenido íntegro del servicio. Exportación UTF-8, sin añadir fechas ni cabeceras."),texto,
@@ -56,6 +56,7 @@ final class VistaHistorialReporte extends VBox {
             if (existe) {
                 Alert confirmacion=new Alert(Alert.AlertType.CONFIRMATION,"El archivo ya existe. ¿Reemplazar su contenido con el reporte contractual?",ButtonType.OK,ButtonType.CANCEL);
                 confirmacion.initOwner(getScene().getWindow()); confirmacion.setHeaderText("Confirmar reemplazo");
+                DialogosUI.preparar(confirmacion,"Confirmar reemplazo");
                 if (confirmacion.showAndWait().filter(ButtonType.OK::equals).isEmpty()) { informar.accept("Exportación cancelada; archivo conservado."); return; }
             }
             Files.writeString(archivo.toPath(),contenido,StandardCharsets.UTF_8,

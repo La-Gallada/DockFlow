@@ -50,7 +50,7 @@ final class TablaFifo extends VBox {
                 columna("Llegada", f -> f.vehiculo().getHoraLlegada().toString(), 90),
                 columna("Muelle", f -> f.vehiculo().getMuelleSolicitado(), 90)));
         tabla.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY_FLEX_LAST_COLUMN);
-        getChildren().addAll(titulo, ayuda, tabla);
+        getChildren().addAll(titulo, ayuda, tabla,ComponentesOperacion.detalleTabla(tabla));
     }
 
     private TableColumn<Fila, String> columna(String nombre, Function<Fila, String> dato, double ancho) {

@@ -16,7 +16,8 @@ final class ControladorSimulacion {
     private final BooleanProperty activo = new SimpleBooleanProperty(false);
     private final StringProperty estado = new SimpleStringProperty("Detenida · inicio explícito");
     private final LongProperty semilla = new SimpleLongProperty(42);
-    private double segundos = 1;
+    private final ObjectProperty<Double> segundos = new SimpleObjectProperty<>(1.0);
+    private final StringProperty entradaSemilla = new SimpleStringProperty("42");
 
     ControladorSimulacion(SimuladorPatio simulador, Consumer<EventoSimulacion> observar) {
         this.simulador=simulador;
@@ -25,13 +26,13 @@ final class ControladorSimulacion {
         configurar();
     }
     private void configurar() {
-        reloj.getKeyFrames().setAll(new KeyFrame(Duration.seconds(segundos), e -> {
+        reloj.getKeyFrames().setAll(new KeyFrame(Duration.seconds(segundos.get()), e -> {
             if (activo.get()) emitir(simulador.pasoAleatorio());
         }));
     }
     void iniciar() {
         if (activo.get()) return;
-        activo.set(true); estado.set("Activa · " + segundos + " s por paso");
+        activo.set(true); estado.set("Activa · " + segundos.get() + " s por paso");
         reloj.playFromStart();
     }
     void pausar(String motivo) {
@@ -39,9 +40,10 @@ final class ControladorSimulacion {
     }
     void antesDeManual() { if (activo.get()) pausar("operación manual"); }
     void intervalo(double valor) {
+        if (Double.compare(segundos.get(),valor)==0) return;
         boolean continuar=activo.get();
-        reloj.stop(); segundos=valor; configurar();
-        if (continuar) { estado.set("Activa · " + segundos + " s por paso"); reloj.playFromStart(); }
+        reloj.stop(); segundos.set(valor); configurar();
+        if (continuar) { estado.set("Activa · " + segundos.get() + " s por paso"); reloj.playFromStart(); }
     }
     void manual(Supplier<EventoSimulacion> operacion) { antesDeManual(); emitir(operacion.get()); }
     private void emitir(EventoSimulacion evento) {
@@ -53,6 +55,8 @@ final class ControladorSimulacion {
     }
     void reiniciarSemilla(long valor) { antesDeManual(); simulador.reiniciarSemilla(valor); semilla.set(valor); }
     void cerrar() { pausar("aplicación cerrada"); }
+    ReadOnlyObjectProperty<Double> intervaloProperty() { return segundos; }
+    StringProperty entradaSemillaProperty() { return entradaSemilla; }
     ReadOnlyBooleanProperty activoProperty() { return activo; }
     ReadOnlyStringProperty estadoProperty() { return estado; }
     ReadOnlyLongProperty semillaProperty() { return semilla; }

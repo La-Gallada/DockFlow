@@ -15,6 +15,20 @@ final class ComponentesOperacion {
     static Button boton(String texto,String id,String estilo,Runnable accion) {
         Button b=new Button(texto); b.setId(id); b.getStyleClass().add(estilo); b.setOnAction(e -> accion.run()); return b;
     }
+    static Label detalleTabla(TableView<?> tabla) {
+        Label detalle=ayuda(""); detalle.setId(tabla.getId()+"-detalle");
+        detalle.managedProperty().bind(detalle.textProperty().isNotEmpty());
+        detalle.visibleProperty().bind(detalle.managedProperty()); detalle.setMinWidth(0); detalle.setMaxWidth(Double.MAX_VALUE);
+        tabla.getSelectionModel().selectedIndexProperty().addListener((o,a,b) -> {
+            int fila=b.intValue();
+            if(fila<0 || fila>=tabla.getItems().size()) { detalle.setText(""); return; }
+            StringBuilder texto=new StringBuilder("Fila seleccionada · ");
+            for(var columna:tabla.getColumns()) texto.append(columna.getText()).append(": ").append(columna.getCellData(fila)).append(" · ");
+            detalle.setText(texto.toString()); detalle.setAccessibleText(texto.toString());
+        });
+        tabla.setAccessibleHelp("Selecciona una fila con las flechas para leer sus datos completos debajo de la tabla.");
+        return detalle;
+    }
     static GridPane columnas(Node izquierda,Node derecha,double umbral,double porcentaje) {
         GridPane p=new GridPane(); p.setHgap(14); p.setVgap(14); p.setMinWidth(0);
         ColumnConstraints a=new ColumnConstraints(), b=new ColumnConstraints();

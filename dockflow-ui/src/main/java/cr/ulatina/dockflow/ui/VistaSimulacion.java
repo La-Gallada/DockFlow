@@ -24,20 +24,9 @@ final class VistaSimulacion extends VBox {
         pausa.setGraphic(RecursosUI.imagen("icons/actions/simulation-pause.png",28,28));
         pausa.disableProperty().bind(control.activoProperty().not());
         Label estado=new Label(); estado.setId("sim-estado"); estado.getStyleClass().add("yard-state"); estado.textProperty().bind(control.estadoProperty()); estado.setWrapText(true);
-        ComboBox<Double> velocidad=new ComboBox<>(); velocidad.setId("sim-intervalo"); velocidad.getItems().addAll(.25,.5,1.0,2.0,5.0); velocidad.setValue(1.0);
-        velocidad.setOnAction(e -> control.intervalo(velocidad.getValue()));
-        Label intervalo=new Label("Segundos por paso"); intervalo.setLabelFor(velocidad);
-        TextField semilla=new TextField("42"); semilla.setId("sim-semilla-entrada"); semilla.getStyleClass().add("field"); semilla.setPrefColumnCount(10);
-        Label etiqueta=new Label("Nueva semilla (long)"); etiqueta.setLabelFor(semilla);
-        Label aplicada=new Label(); aplicada.setId("sim-semilla-aplicada"); aplicada.textProperty().bind(control.semillaProperty().asString("Semilla aplicada: %d")); aplicada.getStyleClass().add("summary-value");
-        Button reiniciar=boton("Reiniciar semilla","sim-reiniciar-semilla","secondary-button",() -> {
-            control.antesDeManual();
-            try { long valor=Long.parseLong(semilla.getText().strip()); control.reiniciarSemilla(valor); informar.accept("Semilla aplicada: " + valor + ". Cursor y generador restablecidos; patio e historial conservados."); }
-            catch(NumberFormatException ex) { informar.accept("Entrada no interpretable: introduce una semilla long válida."); }
-        });
         VBox automatico=tarjeta(titulo("Control automático"),ayuda("Un paso aleatorio por tick. Inicio y reanudación siempre explícitos."),
-                new FlowPane(10,8,iniciar,pausa),estado,new FlowPane(12,8,new VBox(4,intervalo,velocidad),new VBox(4,etiqueta,semilla)),
-                new FlowPane(10,8,reiniciar,aplicada),ayuda("Para reproducir una secuencia, utiliza la misma semilla, el mismo estado inicial y las mismas operaciones."));
+                new FlowPane(10,8,iniciar,pausa),estado,new ControlVelocidad(control,"sim-intervalo"),
+                new ControlSemilla(control,"sim",informar));
         Button entrar=boton("Paso de llegada","sim-llegada","secondary-button",llegada);
         Button salir=boton("Paso de salida","sim-salida","secondary-button",salida);
         VBox ingreso=tarjeta(ilustracion("vehicle-arrival.png"),entrar);
@@ -59,7 +48,7 @@ final class VistaSimulacion extends VBox {
         eventos.getColumns().add(columna("Mensaje",310,f -> f.evento().resultado().mensaje()));
         eventos.setPlaceholder(ayuda("Aún no se han observado eventos de simulación."));
         contador.setId("sim-intentos");
-        getChildren().addAll(columnas(automatico,manual,1000,52),tarjeta(titulo("Bitácora de simulación"),contador,resultado,eventos,
+        getChildren().addAll(columnas(automatico,manual,1000,52),tarjeta(titulo("Bitácora de simulación"),contador,resultado,eventos,detalleTabla(eventos),
                 ayuda("Estadísticas de presentación. La bitácora se vacía sólo al reiniciar la sesión completa; reiniciar semilla o patio no la borra.")));
     }
     private StackPane ilustracion(String nombre) {

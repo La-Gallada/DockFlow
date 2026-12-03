@@ -143,3 +143,16 @@
 #sim-semilla-entrada:focused { -fx-border-color: #254b43; -fx-border-width: 2px; }
 #sim-eventos .table-cell, #historial-tabla .table-cell, #turnos-recientes .table-cell { -fx-padding: 9px 7px; }
 #sim-estado, #historial-total { -fx-padding: 9px 12px; -fx-background-color: #e0f0e4; -fx-background-radius: 8px; }
+
+/* M12: configuración compartida y diálogos coherentes con el escritorio. */
+.interval-selector { -fx-background-color: #fbfbf8; -fx-border-color: #587568; -fx-border-radius: 8px; -fx-background-radius: 8px; -fx-padding: 4px; }
+.interval-selector:focused, .field:focused, .report-area:focused { -fx-border-color: #254b43; -fx-border-width: 2px; }
+.premium-dialog { -fx-font-family: "Segoe UI"; -fx-font-size: 14px; -fx-background-color: #f4f4f0; -fx-pref-width: 570px; }
+.premium-dialog > .header-panel { -fx-background-color: #e0f0e4; }
+.premium-dialog .label { -fx-text-fill: #254b43; -fx-wrap-text: true; }
+.premium-dialog .button { -fx-min-height: 38px; }
+.premium-dialog .primary-button { -fx-text-fill: white; }
+.danger-button:focused, .sidebar-info:focused { -fx-border-color: #254b43; -fx-border-width: 2px; -fx-border-radius: 8px; }
+.sidebar-info:focused { -fx-border-color: #eef5ed; }
+
+.local-input-error { -fx-text-fill: #a54f3c; -fx-font-size: 13px; }

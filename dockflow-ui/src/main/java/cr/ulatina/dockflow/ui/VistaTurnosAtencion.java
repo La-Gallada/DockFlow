@@ -23,7 +23,7 @@ final class VistaTurnosAtencion extends VBox {
                 ComponentesOperacion.ayuda("Atender extrae el frente y registra una atención completada. La ilustración es decorativa."));
         recientes.setPrefHeight(170);
         getChildren().addAll(ComponentesOperacion.columnas(frente,estado,1000,62),fifo,
-                ComponentesOperacion.tarjeta(ComponentesOperacion.titulo("Últimas tres atenciones de la sesión"),recientes,
+                ComponentesOperacion.tarjeta(ComponentesOperacion.titulo("Últimas tres atenciones de la sesión"),recientes,ComponentesOperacion.detalleTabla(recientes),
                         ComponentesOperacion.boton("Ver historial completo","turnos-historial","secondary-button",historial)));
     }
     void mostrar(EstadoPatio estado,ReporteAtendidos reporte) {

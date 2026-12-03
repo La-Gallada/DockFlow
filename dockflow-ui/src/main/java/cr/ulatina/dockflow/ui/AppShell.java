@@ -139,20 +139,6 @@ final class AppShell extends BorderPane {
         lateral.getChildren().add(boton);
     }
 
-    void pendiente(String id, String nombre, String fase) {
-        ToggleButton boton = new ToggleButton(nombre + "\nDisponible en " + fase);
-        boton.setId("nav-" + id);
-        boton.getStyleClass().add("nav-button");
-        boton.setMaxWidth(Double.MAX_VALUE);
-        boton.setAlignment(Pos.CENTER_LEFT);
-        boton.setDisable(true);
-        boton.setWrapText(true);
-        boton.setMinHeight(64);
-        boton.setPrefHeight(64);
-        botones.put(id, boton);
-        lateral.getChildren().add(boton);
-    }
-
     void completarNavegacion() {
         Region espacio = new Region();
         VBox.setVgrow(espacio, Priority.ALWAYS);
@@ -160,16 +146,7 @@ final class AppShell extends BorderPane {
         modo.getStyleClass().add("sidebar-mode");
         Button info = new Button("Acerca de DockFlow");
         info.getStyleClass().add("sidebar-info");
-        info.setOnAction(e -> {
-            Alert dialogo = new Alert(Alert.AlertType.INFORMATION,
-                    "Proyecto académico de Estructuras de Datos. Cola circular estática manual.\n\n"
-                    + "Identidad e implementación gráfica original: Val.\nContinuación Premium: Astra, bajo dirección del equipo.\n\n"
-                    + "Simulación local; sin conexión a infraestructura logística real.", ButtonType.OK);
-            dialogo.initOwner(getScene().getWindow());
-            dialogo.setTitle("Acerca de DockFlow");
-            dialogo.setHeaderText("DockFlow · Gestión de patio");
-            dialogo.showAndWait();
-        });
+        info.setOnAction(e -> mostrarAcerca());
         lateral.getChildren().addAll(espacio, modo, info);
         botones.get("registro").setGraphic(RecursosUI.imagen("icons/navigation/truck-white.png", 24, 24));
         botones.get("turnos").setGraphic(RecursosUI.imagen("icons/navigation/calendar-white.png", 24, 24));
@@ -200,6 +177,16 @@ final class AppShell extends BorderPane {
         botones.get("registro").fire();
     }
 
+    void mostrarAcerca() {
+        Alert dialogo = new Alert(Alert.AlertType.INFORMATION,
+                "Proyecto académico del curso de Estructuras de Datos. Cola circular estática implementada manualmente mediante arreglos.\n\n"
+                + "Java 21 · JavaFX 21 · arquitectura multimódulo.\n\n"
+                + "Identidad e implementación gráfica original: Val.\nContinuación Premium: Astra, bajo dirección del equipo.\n"
+                + "Créditos nominales adicionales: pendientes de confirmación del equipo.\n\n"
+                + "Simulación local; sin conexión a infraestructura logística real.", ButtonType.OK);
+        dialogo.initOwner(getScene().getWindow()); dialogo.setTitle("Acerca de DockFlow");
+        dialogo.setHeaderText("DockFlow · Gestión de patio"); DialogosUI.preparar(dialogo,"Cerrar"); dialogo.showAndWait();
+    }
     VBox lateral() { return lateral; }
     Map<String, ToggleButton> botones() { return botones; }
     VBox encabezado() { return encabezado; }
