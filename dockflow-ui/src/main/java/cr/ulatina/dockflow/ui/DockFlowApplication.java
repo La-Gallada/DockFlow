@@ -2,15 +2,27 @@ package cr.ulatina.dockflow.ui;
 
 import cr.ulatina.dockflow.servicio.GestorPatioLogistico;
 import cr.ulatina.dockflow.servicio.PatioLogisticoService;
+import cr.ulatina.dockflow.servicio.SimuladorPatio;
+import cr.ulatina.dockflow.servicio.SimuladorPatioDeterminista;
 import cr.ulatina.dockflow.servicio.dto.CampoVehiculo;
 import cr.ulatina.dockflow.servicio.dto.ErrorCampo;
 import cr.ulatina.dockflow.servicio.dto.EstadoPatio;
 import cr.ulatina.dockflow.servicio.dto.SolicitudRegistro;
+import cr.ulatina.dockflow.servicio.dto.EventoSimulacion;
+import cr.ulatina.dockflow.servicio.dto.CeldaArreglo;
+import cr.ulatina.dockflow.modelo.Vehiculo;
 import javafx.application.Application;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
+import javafx.scene.control.TableColumn;
+import javafx.scene.control.TableView;
+import javafx.scene.control.Tab;
+import javafx.scene.control.TabPane;
+import javafx.scene.control.TextArea;
+import javafx.scene.control.Alert;
+import javafx.scene.control.ButtonType;
 import javafx.scene.control.Label;
 import javafx.scene.control.ScrollPane;
 import javafx.scene.control.TextField;
@@ -21,13 +33,17 @@ import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
 import javafx.scene.layout.Region;
 import javafx.scene.layout.VBox;
+import javafx.scene.layout.FlowPane;
 import javafx.stage.Stage;
 
 import java.util.EnumMap;
 import java.util.Map;
+import javafx.beans.property.ReadOnlyStringWrapper;
 
 /** Ventana gráfica de registro para la aceptación M08. */
 public final class DockFlowApplication extends Application {
+    private PatioLogisticoService patio;
+    private SimuladorPatio simulador;
     private final Map<CampoVehiculo, TextField> campos = new EnumMap<>(CampoVehiculo.class);
     private final Map<CampoVehiculo, Label> errores = new EnumMap<>(CampoVehiculo.class);
     private final Label cantidad = new Label("0");
@@ -36,11 +52,18 @@ public final class DockFlowApplication extends Application {
     private final Label ubicacion = new Label();
     private final Label mensaje = new Label("Listo para registrar el próximo vehículo");
     private final Label estadoConexion = new Label("●  Motor conectado");
+    private final TableView<Vehiculo> tablaFifo = new TableView<>();
+    private final FlowPane arregloVisual = new FlowPane(10, 10);
+    private final TextField campoBusqueda = new TextField();
+    private final Label resultadoBusqueda = new Label();
+    private final Label resultadoSimulacion = new Label("Elige un paso para iniciar la simulación.");
+    private final TextArea reporte = new TextArea();
+    private int indiceResaltado = -1;
 
     @Override
     public void start(Stage ventana) {
-        PatioLogisticoService patio = new GestorPatioLogistico(
-                PatioLogisticoService.CAPACIDAD_RECOMENDADA);
+        patio = new GestorPatioLogistico(PatioLogisticoService.CAPACIDAD_RECOMENDADA);
+        simulador = new SimuladorPatioDeterminista(patio, 42L);
         BorderPane raiz = new BorderPane();
         raiz.getStyleClass().add("app-root");
         raiz.setLeft(crearBarraLateral());
@@ -52,6 +75,7 @@ public final class DockFlowApplication extends Application {
         ventana.setMinWidth(900);
         ventana.setMinHeight(620);
         ventana.setScene(escena);
+        refrescarVistas(patio.obtenerEstado());
         mostrarEstado(patio.obtenerEstado());
         ventana.show();
     }
@@ -114,13 +138,118 @@ public final class DockFlowApplication extends Application {
         HBox.setHgrow(formulario, Priority.ALWAYS);
         formulario.setMaxWidth(Double.MAX_VALUE);
 
-        VBox contenido = new VBox(26, hero, indicadores, paneles);
+        TabPane pestañas = new TabPane(
+                pestaña("Registro y espera", new VBox(18, paneles, crearTablaFifo())),
+                pestaña("Arreglo circular", crearVistaPatio()),
+                pestaña("Simulación", crearVistaSimulacion()),
+                pestaña("Historial y reporte", crearVistaHistorial()));
+        pestañas.getStyleClass().add("main-tabs");
+        VBox contenido = new VBox(26, hero, indicadores, pestañas);
         contenido.getStyleClass().add("content");
         contenido.setPadding(new Insets(34, 42, 38, 42));
         ScrollPane desplazamiento = new ScrollPane(contenido);
         desplazamiento.getStyleClass().add("content-scroll");
         desplazamiento.setFitToWidth(true);
         return desplazamiento;
+    }
+
+    private Tab pestaña(String titulo, javafx.scene.Node contenido) {
+        Tab pestaña = new Tab(titulo, contenido);
+        pestaña.setClosable(false);
+        return pestaña;
+    }
+
+    private VBox crearTablaFifo() {
+        configurarTabla();
+        Label titulo = new Label("Vehículos en espera · orden FIFO");
+        titulo.getStyleClass().add("card-title");
+        Label ayuda = new Label("La primera fila representa el próximo vehículo a atender.");
+        ayuda.getStyleClass().add("card-help");
+        VBox tarjeta = new VBox(10, titulo, ayuda, tablaFifo);
+        tarjeta.getStyleClass().add("card");
+        tablaFifo.setPrefHeight(235);
+        return tarjeta;
+    }
+
+    private void configurarTabla() {
+        TableColumn<Vehiculo, String> turno = columna("Turno", v -> "" + (tablaFifo.getItems().indexOf(v) + 1));
+        TableColumn<Vehiculo, String> placa = columna("Placa", Vehiculo::getPlaca);
+        TableColumn<Vehiculo, String> transportista = columna("Transportista", Vehiculo::getTransportista);
+        TableColumn<Vehiculo, String> mercancia = columna("Mercancía", Vehiculo::getMercancia);
+        TableColumn<Vehiculo, String> hora = columna("Llegada", v -> v.getHoraLlegada().toString());
+        TableColumn<Vehiculo, String> muelle = columna("Muelle", Vehiculo::getMuelleSolicitado);
+        tablaFifo.getColumns().setAll(turno, placa, transportista, mercancia, hora, muelle);
+        tablaFifo.getStyleClass().add("vehicle-table");
+        tablaFifo.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY);
+    }
+
+    private TableColumn<Vehiculo, String> columna(String titulo, java.util.function.Function<Vehiculo, String> valor) {
+        TableColumn<Vehiculo, String> columna = new TableColumn<>(titulo);
+        columna.setCellValueFactory(dato -> new ReadOnlyStringWrapper(valor.apply(dato.getValue())));
+        return columna;
+    }
+
+    private VBox crearVistaPatio() {
+        campoBusqueda.setPromptText("Buscar por placa");
+        campoBusqueda.getStyleClass().add("field");
+        Button buscar = new Button("Buscar");
+        buscar.getStyleClass().add("secondary-button");
+        buscar.setOnAction(evento -> buscarVehiculo());
+        resultadoBusqueda.getStyleClass().add("inline-status");
+        HBox busqueda = new HBox(10, campoBusqueda, buscar, resultadoBusqueda);
+        HBox.setHgrow(campoBusqueda, Priority.ALWAYS);
+        arregloVisual.getStyleClass().add("physical-grid");
+        Label titulo = new Label("Vista física del arreglo");
+        titulo.getStyleClass().add("card-title");
+        Label ayuda = new Label("Cada celda conserva su índice físico y sus banderas FRENTE, FIN y ÚLTIMO.");
+        ayuda.getStyleClass().add("card-help");
+        Button atender = new Button("Atender siguiente");
+        atender.getStyleClass().add("secondary-button");
+        atender.setOnAction(evento -> procesarResultado(patio.llamarSiguiente()));
+        VBox tarjeta = new VBox(15, titulo, ayuda, busqueda, arregloVisual, atender);
+        tarjeta.getStyleClass().add("card");
+        return tarjeta;
+    }
+
+    private VBox crearVistaSimulacion() {
+        Label titulo = new Label("Simulación por pasos");
+        titulo.getStyleClass().add("card-title");
+        Label ayuda = new Label("Cada botón ejecuta exactamente un paso del simulador determinista.");
+        ayuda.getStyleClass().add("card-help");
+        Button llegada = new Button("↗  Paso de llegada");
+        Button salida = new Button("↘  Paso de salida");
+        Button aleatorio = new Button("✦  Paso aleatorio");
+        Button carga = new Button("▣  Cargar demostración");
+        llegada.getStyleClass().addAll("secondary-button", "simulation-button");
+        salida.getStyleClass().addAll("secondary-button", "simulation-button");
+        aleatorio.getStyleClass().addAll("secondary-button", "simulation-button");
+        carga.getStyleClass().addAll("secondary-button", "simulation-button");
+        llegada.setOnAction(evento -> procesarEvento(simulador.pasoLlegada()));
+        salida.setOnAction(evento -> procesarEvento(simulador.pasoSalida()));
+        aleatorio.setOnAction(evento -> procesarEvento(simulador.pasoAleatorio()));
+        carga.setOnAction(evento -> procesarResultado(patio.cargarDatosDemostracion()));
+        resultadoSimulacion.getStyleClass().add("simulation-status");
+        FlowPane controles = new FlowPane(10, 10, llegada, salida, aleatorio, carga);
+        VBox tarjeta = new VBox(15, titulo, ayuda, controles, resultadoSimulacion);
+        tarjeta.getStyleClass().add("card");
+        return tarjeta;
+    }
+
+    private VBox crearVistaHistorial() {
+        Label titulo = new Label("Historial y reporte");
+        titulo.getStyleClass().add("card-title");
+        Label ayuda = new Label("Atenciones en orden cronológico, directamente desde generarReporte().");
+        ayuda.getStyleClass().add("card-help");
+        reporte.setEditable(false);
+        reporte.setWrapText(true);
+        reporte.getStyleClass().add("report-area");
+        Button reiniciar = new Button("↻  Reiniciar patio");
+        reiniciar.getStyleClass().add("danger-button");
+        reiniciar.setOnAction(evento -> confirmarReinicio());
+        VBox tarjeta = new VBox(15, titulo, ayuda, reporte, reiniciar);
+        tarjeta.getStyleClass().add("card");
+        VBox.setVgrow(reporte, Priority.ALWAYS);
+        return tarjeta;
     }
 
     private VBox tarjetaIndicador(String titulo, Label valor, String detalle, String color) {
@@ -230,6 +359,69 @@ public final class DockFlowApplication extends Application {
             campos.values().forEach(TextField::clear);
             campos.get(CampoVehiculo.PLACA).requestFocus();
         }
+        refrescarVistas(resultado.estado());
+    }
+
+    private void procesarResultado(cr.ulatina.dockflow.servicio.dto.Resultado<?> resultado) {
+        mensaje.setText((resultado.exito() ? "✓  " : "!  ") + resultado.codigo() + "  ·  " + resultado.mensaje());
+        mensaje.getStyleClass().removeAll("message-success", "message-error");
+        mensaje.getStyleClass().add(resultado.exito() ? "message-success" : "message-error");
+        mostrarEstado(resultado.estado());
+        refrescarVistas(resultado.estado());
+    }
+
+    private void procesarEvento(EventoSimulacion evento) {
+        var resultado = evento.resultado();
+        String candidato = evento.candidato() == null ? "sin candidato" : evento.candidato().placa();
+        resultadoSimulacion.setText(evento.tipo() + " · " + resultado.codigo()
+                + " · candidato: " + candidato + " · " + resultado.mensaje());
+        procesarResultado(resultado);
+    }
+
+    private void buscarVehiculo() {
+        var resultado = patio.buscarPorPlaca(campoBusqueda.getText());
+        indiceResaltado = resultado.exito() ? resultado.valor().indiceFisico() : -1;
+        resultadoBusqueda.setText(resultado.exito()
+                ? "Encontrado en índice físico " + resultado.valor().indiceFisico()
+                + " · turno " + (resultado.valor().posicionLogica() + 1)
+                : resultado.codigo() + " · " + resultado.mensaje());
+        refrescarVistas(resultado.estado());
+    }
+
+    private void confirmarReinicio() {
+        Alert confirmacion = new Alert(Alert.AlertType.CONFIRMATION,
+                "Se vaciarán la cola y el historial de esta sesión.", ButtonType.OK, ButtonType.CANCEL);
+        confirmacion.setTitle("Confirmar reinicio");
+        confirmacion.setHeaderText("¿Reiniciar el patio?");
+        confirmacion.showAndWait().filter(ButtonType.OK::equals).ifPresent(ok -> {
+            var resultado = patio.reiniciar(PatioLogisticoService.CAPACIDAD_RECOMENDADA);
+            if (resultado.exito()) simulador.reiniciarSemilla(42L);
+            procesarResultado(resultado);
+            resultadoSimulacion.setText("Sesión reiniciada. Semilla restaurada a 42.");
+        });
+    }
+
+    private void refrescarVistas(EstadoPatio estado) {
+        tablaFifo.getItems().setAll(estado.ordenFifo());
+        arregloVisual.getChildren().clear();
+        CeldaArreglo[] celdas = estado.celdas();
+        for (CeldaArreglo celda : celdas) arregloVisual.getChildren().add(crearCelda(celda));
+        var reporteActual = patio.generarReporte();
+        reporte.setText(reporteActual.total() == 0 ? "Aún no hay atenciones registradas." : reporteActual.textoPlano());
+    }
+
+    private VBox crearCelda(CeldaArreglo celda) {
+        Label indice = new Label("ÍNDICE " + celda.indice());
+        indice.getStyleClass().add("cell-index");
+        Label contenido = new Label(celda.ocupada() ? celda.vehiculo().getPlaca() : "LIBRE");
+        contenido.getStyleClass().add("cell-value");
+        Label banderas = new Label((celda.esFrente() ? "FRENTE  " : "")
+                + (celda.esFin() ? "FIN  " : "") + (celda.esUltimo() ? "ÚLTIMO" : ""));
+        banderas.getStyleClass().add("cell-flags");
+        VBox caja = new VBox(5, indice, contenido, banderas);
+        caja.getStyleClass().addAll("physical-cell", celda.ocupada() ? "physical-cell-filled" : "physical-cell-free");
+        if (celda.indice() == indiceResaltado) caja.getStyleClass().add("physical-cell-highlight");
+        return caja;
     }
 
     private void mostrarEstado(EstadoPatio estado) {
