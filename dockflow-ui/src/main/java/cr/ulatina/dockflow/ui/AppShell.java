@@ -54,7 +54,20 @@ final class AppShell extends BorderPane {
         marca.getStyleClass().add("brand-name");
         Label subtitulo = new Label("Gestión de patio");
         subtitulo.getStyleClass().add("brand-subtitle");
-        lateral.getChildren().addAll(new VBox(3, marca, subtitulo), new Separator(), new Label("OPERACIÓN"));
+                javafx.scene.shape.Rectangle diamante = new javafx.scene.shape.Rectangle(24, 24, javafx.scene.paint.Color.WHITE);
+        diamante.setRotate(45);
+        javafx.scene.shape.Rectangle acento = new javafx.scene.shape.Rectangle(12, 12, javafx.scene.paint.Color.web("#b86a4c"));
+        acento.setRotate(45);
+        acento.setTranslateX(9);
+        acento.setTranslateY(9);
+        StackPane simbolo = new StackPane(diamante, acento);
+        simbolo.setMinSize(38, 38);
+        HBox identidad = new HBox(12, simbolo, new VBox(3, marca, subtitulo));
+        identidad.setAlignment(Pos.CENTER_LEFT);
+        identidad.getStyleClass().add("brand");
+        Label seccion = new Label("OPERACIÓN");
+        seccion.getStyleClass().add("sidebar-caption");
+        lateral.getChildren().addAll(identidad, seccion);
         setLeft(lateral);
         widthProperty().addListener((o, a, b) -> adaptar(b.doubleValue()));
         adaptar(1120);
@@ -121,6 +134,26 @@ final class AppShell extends BorderPane {
             dialogo.showAndWait();
         });
         lateral.getChildren().addAll(espacio, modo, info);
+        botones.get("registro").setGraphic(RecursosUI.imagen("icons/navigation/truck-white.png", 24, 24));
+        botones.get("turnos").setGraphic(RecursosUI.imagen("icons/navigation/calendar-white.png", 24, 24));
+        botones.get("historial").setGraphic(RecursosUI.imagen("icons/navigation/reports-white.png", 24, 24));
+        botones.get("configuracion").setGraphic(RecursosUI.imagen("icons/navigation/settings-white.png", 24, 24));
+        javafx.scene.shape.Circle circulo = new javafx.scene.shape.Circle(9);
+        circulo.setFill(javafx.scene.paint.Color.TRANSPARENT);
+        circulo.setStroke(javafx.scene.paint.Color.WHITE);
+        circulo.setStrokeWidth(2);
+        botones.get("arreglo").setGraphic(new StackPane(circulo));
+        javafx.scene.shape.Polygon paso = new javafx.scene.shape.Polygon(0, 0, 0, 18, 15, 9);
+        paso.setFill(javafx.scene.paint.Color.TRANSPARENT);
+        paso.setStroke(javafx.scene.paint.Color.WHITE);
+        paso.setStrokeWidth(2);
+        botones.get("simulacion").setGraphic(new StackPane(paso));
+        info.setGraphic(RecursosUI.imagen("icons/navigation/about-white.png", 22, 22));
+        var ilustracion = RecursosUI.imagen("illustrations/shared/sidebar-warehouse-truck.png", 216, 150);
+        ilustracion.fitWidthProperty().bind(lateral.widthProperty().subtract(24));
+        ilustracion.visibleProperty().bind(heightProperty().greaterThan(700));
+        ilustracion.managedProperty().bind(ilustracion.visibleProperty());
+        lateral.getChildren().add(lateral.getChildren().size() - 2, ilustracion);
         botones.get("registro").fire();
     }
 
