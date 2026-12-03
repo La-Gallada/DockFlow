@@ -124,3 +124,18 @@ vehicle-arrival y vehicle-departure. Suman 155793 bytes; total 24 PNG y 1499083 
 No se utiliza simulation-speed. Recorte alfa, dimensiones y SHA-256 están en el
 manifiesto; reproducción mediante `tools/ui/preparar_simulacion.py`. Originales y
 mockups permanecen privados. Véase [detalle M11](../planning/ACEPTACION_GRAFICA_M11.md).
+
+## Identidad de aplicación M12
+
+Se mantienen los 24 PNG productivos existentes. Se agregan siete PNG bajo branding:
+dockflow-icon-512/256/128/64/48/32/16.png y dockflow.ico multirresolución (16–256).
+Origen: geometría del isotipo del sidebar, autorizada expresamente por el director;
+no es imagen generada por IA ni recorte de mockup. tools/ui/preparar_icono.py
+rasteriza el maestro y deriva los tamaños menores sin deformar ni ampliar.
+application_identity en asset-manifest.json registra dimensiones, uso, peso y hashes.
+
+Los siete PNG suman 27 424 bytes; ICO 15 568. Total 31 PNG: 1 526 507 bytes.
+PNG + CSS en el checkout probado: 1 541 816 bytes; incluyendo ICO: 1 557 384.
+No se incorpora ZIP V07 ni mockups al runtime. El JAR contiene todos los iconos;
+Stage.getIcons usa classpath. Título, barra de tareas y Alt+Tab comprobados en
+Windows con javafx:run. La identidad del ejecutable jpackage corresponde a M15.

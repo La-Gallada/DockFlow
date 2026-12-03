@@ -122,3 +122,22 @@ VistaTurnosAtencion y VistaHistorialReporte se integran en AppShell sin recrear 
 servicio. TablaAtendidos muestra copias del reporte, sin lógica de negocio.
 ComponentesOperacion reúne tarjetas, columnas y composición adaptable.
 Detalles, controles y evidencias: [aceptación M11](../planning/ACEPTACION_GRAFICA_M11.md).
+
+## Componentes compartidos M12
+
+- VistaConfiguracion: capacidad/semilla, ritmo/sesión y administración de reinicios;
+  pares en GridPane desde 1000 px disponibles y apilado por debajo.
+- ControlCapacidad: borrador StringProperty compartido; capacidad aplicada
+  ReadOnlyIntegerProperty. Dos instancias visuales, una sola sesión y operación.
+- ControlSemilla: borrador común del controlador, etiqueta aplicada, conversión
+  Long.parseLong y mensajes locales. IDs sim-* y config-* conservan la sonda.
+- ControlVelocidad: selector bidireccional de cinco intervalos; la igualdad en
+  ControladorSimulacion evita reconfiguración recursiva del mismo Timeline.
+- DialogosUI: CSS compartido, confirmación explícita y Cancelar predeterminado.
+- ComponentesOperacion.detalleTabla: todas las columnas de la fila seleccionada
+  en texto ajustable; no es una estructura de negocio ni fuente del historial.
+- AppShell.mostrarAcerca: acceso lateral y desde Configuración a datos verificables.
+
+Stage.getIcons carga los siete tamaños PNG de branding. El ICO se empaqueta como
+recurso reservado para M15. Cada vista conserva sus controles al navegar; no se
+registran listeners por navegación ni se crean motores adicionales.

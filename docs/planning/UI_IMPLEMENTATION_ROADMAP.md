@@ -79,3 +79,13 @@ base `fa8d1e9`, rama `ui/astra-m11-operacion-simulacion`. Implementadas Simulaci
 Turnos e Historial/reportes. Ver [matriz M11](ACEPTACION_GRAFICA_M11.md).
 Pendientes revisión humana y merge autorizado. M12 no iniciado; M08 conserva su
 condición de aceptación humana pendiente. Este registro no cierra milestones.
+
+## Registro M12 — 2026-12-03
+
+Autorizado por el director, incluida identidad de icono. PR #13 fusionado externamente;
+base 9f42b9c, rama ui/astra-m12-configuracion-aceptacion. Implementadas Configuración,
+sincronización, reinicios, seis rutas, accesibilidad localizada e icono oficial.
+251 comprobaciones gráficas Windows y 429 JUnit aprobadas localmente.
+Ver [aceptación y matriz M12](ACEPTACION_GRAFICA_M12.md) y
+[brief de auditoría futura](M14_AUDIT_BRIEF.md). M12 queda sujeto a revisión humana;
+M08 no cerrado, R-12/R-13 pendientes, M13–M15 no iniciados. No se hizo merge.

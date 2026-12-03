@@ -131,3 +131,18 @@ Simulación usa cinco derivados seleccionados; Turnos reutiliza el camión later
 Historial prioriza tabla y texto contractual. No se incorporan métricas ni etapas
 ficticias de los mockups. La configuración definitiva permanece en M12.
 Véase [comparación y límites M11](../planning/ACEPTACION_GRAFICA_M11.md).
+
+## Continuidad M12
+
+Las seis rutas son funcionales. Configuración interpreta el mockup 06 con tarjetas
+claras y jerarquía compartida: sólo preferencias con efecto real y confirmaciones
+obligatorias. Se descartan rango ilustrativo 4–100, tema decorativo e interruptores
+para omitir confirmaciones. Contrato: capacidad 1–20; recomendada 8.
+
+Registro, Arreglo, Simulación, Turnos e Historial conservan sus composiciones
+aprobadas. La mejora transversal es foco/diálogos y detalle completo de filas largas.
+El isotipo de aplicación deriva de la marca geométrica existente y conserva la
+paleta de Val. No se reemplazó su identidad ni se eliminaron sus contribuciones.
+
+Las capturas M12 son privadas; revisión humana y riesgos docentes siguen pendientes.
+Ver ACEPTACION_GRAFICA_M12 y M14_AUDIT_BRIEF; su preparación no ejecuta M14.
