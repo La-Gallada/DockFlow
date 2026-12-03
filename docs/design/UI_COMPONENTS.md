@@ -1,0 +1,56 @@
+# DockFlow · Componentes e integración gradual
+
+Base: contribución gráfica de Val, `cb844885`; continuación HF01. Las ubicaciones
+siguientes son métodos de `DockFlowApplication` en el módulo UI; CSS actual en
+`dockflow-ui/src/main/resources/dockflow.css`.
+
+| Componente | Ubicación Java | Clases CSS | Decisión |
+|---|---|---|---|
+| Escena y superficie | start, crearContenido | app-root, content, content-scroll | Preservar paleta; futuro AppShell |
+| Sidebar y marca | crearBarraLateral | sidebar, brand-mark/name/subtitle, sidebar-caption/item/item-active/item-muted/mode/version | Preservar identidad; convertir opciones a navegación real M09 |
+| Encabezado | crearContenido | eyebrow, page-title, page-description, connection-pill | Futuro título por ruta y decoración moderada |
+| KPI | tarjetaIndicador, mostrarEstado | stat-card/label/value/detail, stat-cyan/violet/orange | Mantener datos snapshot; añadir capacidad M09–M10 |
+| Tarjeta | múltiples vistas | card, card-title/help/icon/footnote | Reutilizar contenedor y ritmo |
+| Formulario | crearFormulario, agregarCampo, registrar | form-grid, field, field-label, field-error | Entrada cruda al servicio; preservar errores y labelFor |
+| Acciones | vistas y formulario | primary-button, secondary-button, danger-button, simulation-button | Controles reales; foco HF01, diseño final M09–M12 |
+| Estado global | start, mostrarResultado | global-status, message, message-success/error; id resultado | Fuera del desplazamiento; reutilizar en AppShell |
+| Resumen | crearResumen, mostrarEstado | summary-card, location-box/label/value | Layout adaptable HF01; reemplazar placeholder en M09–M10 |
+| Pestañas | pestaña, crearContenido | main-tabs | Mantener HF01; sustituir por navegación lateral única M09 |
+| Tabla FIFO | crearTablaFifo, configurarTabla, columna | vehicle-table | Conservar fuente snapshot; mejorar columnas/estados vacíos en M09 |
+| Arreglo | crearVistaPatio, crearCelda | physical-grid, physical-cell/filled/free/highlight, cell-index/value/flags | Conservar semántica; círculo y vista lineal M10 |
+| Búsqueda | buscarVehiculo, invalidarBusqueda | field, secondary-button, inline-status | HF01 corrige vigencia; marcador textual adicional futuro |
+| Simulación | crearVistaSimulacion, procesarEvento | simulation-button/status | Un paso por botón; futuro Timeline M11 |
+| Historial | crearVistaHistorial, refrescarVistas | report-area | Texto contractual; tabla estructurada futura M11 |
+| Confirmación | confirmarReinicio | Alert nativo | Owner HF01; estilos compartidos futuros, cancelar conserva estado |
+
+## Estado y límites actuales
+
+Una pareja PatioLogisticoService/SimuladorPatio por sesión, construida en start.
+Los manejadores JavaFX llaman al servicio y refrescan desde Resultado.estado().
+Las colecciones de controles y TableView son presentación, no un segundo motor.
+Capacidad8 y semilla42 siguen siendo valores iniciales de esta fase.
+
+Vacío: celdas LIBRE y reporte «Aún no hay atenciones registradas».
+Lleno: rechazo contractual y8 celdas ocupadas, sin indicador LLENA dedicado aún.
+La tabla conserva su placeholder predeterminado: pendiente M09.
+Los indicadores frente/fin se muestran juntos y existe el texto fijo «listo»:
+pendiente UI-04, no describirlo como resultado contractual.
+
+El reinicio existente vacía cola/historial y restaura semilla42. Se conserva en
+HF01, con confirmación. La independencia patio/semilla se implementará en M12;
+el diálogo deberá distinguir reiniciar patio, semilla y sesión completa.
+
+## Arquitectura prevista, no implementada
+
+- AppShell: sidebar, encabezado, zona central desplazable, estado global fijo.
+- Navegación: una selección entre Registro, Arreglo, Simulación, Historial,
+  Turnos y Configuración; Información abre un diálogo académico.
+- Coordinador de UI: posee la pareja contractual y distribuye snapshots/resultados.
+- Vistas pequeñas: construir controles y mostrar DTO; sin reglas de negocio propias.
+- Controlador de simulación: un Timeline, un paso por tick, mismo hilo JavaFX.
+- Compartidos: tarjeta, KPI, estado de operación, confirmación, ImageView con
+  preserveRatio y caché limitada de recursos utilizados.
+
+Extraer a medida que una responsabilidad lo necesite, sin framework adicional,
+bus de eventos, repositorios paralelos ni reescritura completa de golpe.
+HF01 mantiene la clase original y prepara puntos claros de extracción.
