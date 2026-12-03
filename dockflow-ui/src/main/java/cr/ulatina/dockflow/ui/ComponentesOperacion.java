@@ -43,6 +43,7 @@ final class ComponentesOperacion {
     static <T> TableColumn<T,String> columna(String nombre,double ancho,Function<T,String> valor) {
         TableColumn<T,String> c=new TableColumn<>(nombre); c.setPrefWidth(ancho); c.setMinWidth(60);
         c.setSortable(false); c.setReorderable(false);
+        EncabezadoTabla.aplicar(c);
         c.setCellValueFactory(v -> new ReadOnlyStringWrapper(valor.apply(v.getValue())));
         c.setCellFactory(t -> new TableCell<>() {
             @Override protected void updateItem(String s,boolean vacia) { super.updateItem(s,vacia); setText(vacia?null:s); setTooltip(vacia?null:new Tooltip(s)); }

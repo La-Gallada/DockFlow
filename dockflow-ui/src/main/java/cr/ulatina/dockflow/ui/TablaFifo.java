@@ -59,6 +59,7 @@ final class TablaFifo extends VBox {
         columna.setReorderable(false);
         columna.setMinWidth(nombre.equals("Turno") ? 58 : 80);
         columna.setPrefWidth(ancho);
+        EncabezadoTabla.aplicar(columna);
         columna.setCellValueFactory(c -> new ReadOnlyStringWrapper(dato.apply(c.getValue())));
         columna.setCellFactory(c -> new TableCell<>() {
             @Override protected void updateItem(String texto, boolean vacia) {

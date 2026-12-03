@@ -919,7 +919,8 @@
         997
       ],
       "alpha_threshold": 8,
-      "derivative_revision": "M09-VP01"
+      "derivative_revision": "M09-VP01",
+      "additional_usage_m12": "Encabezados compartidos de tablas a 18 px; ocultos si el título necesita el ancho disponible"
     },
     {
       "original": "assets/registration/icons/cargo-pallet.png",
@@ -950,7 +951,8 @@
         1088
       ],
       "alpha_threshold": 8,
-      "derivative_revision": "M09-VP01"
+      "derivative_revision": "M09-VP01",
+      "additional_usage_m12": "Encabezados compartidos de tablas a 18 px; ocultos si el título necesita el ancho disponible"
     },
     {
       "original": "assets/registration/icons/carrier-id.png",
@@ -981,7 +983,8 @@
         1009
       ],
       "alpha_threshold": 8,
-      "derivative_revision": "M09-VP01"
+      "derivative_revision": "M09-VP01",
+      "additional_usage_m12": "Encabezados compartidos de tablas a 18 px; ocultos si el título necesita el ancho disponible"
     },
     {
       "original": "assets/registration/icons/license-plate.png",
@@ -1012,7 +1015,8 @@
         919
       ],
       "alpha_threshold": 8,
-      "derivative_revision": "M09-VP01"
+      "derivative_revision": "M09-VP01",
+      "additional_usage_m12": "Encabezados compartidos de tablas a 18 px; ocultos si el título necesita el ancho disponible"
     },
     {
       "original": "assets/registration/icons/loading-dock.png",
@@ -1043,7 +1047,8 @@
         1029
       ],
       "alpha_threshold": 8,
-      "derivative_revision": "M09-VP01"
+      "derivative_revision": "M09-VP01",
+      "additional_usage_m12": "Encabezados compartidos de tablas a 18 px; ocultos si el título necesita el ancho disponible"
     },
     {
       "original": "assets/registration/illustrations/cargo-truck-side.png",
@@ -1270,8 +1275,8 @@
       "sha256": "30b09c0a6fec95eee03ed50fd6951ef9923c30af7a4bfaf2017a6b435cd0cfa3",
       "proposed_destination": "dockflow-ui/src/main/resources/illustrations/shared/sidebar-warehouse-truck.png",
       "display_box": [
-        360,
-        240
+        224,
+        142
       ],
       "phase": "M09",
       "use": "Pie lateral decorativo",
@@ -1283,7 +1288,27 @@
         1002
       ],
       "alpha_threshold": 8,
-      "derivative_revision": "M09-VP01"
+      "derivative_revision": "M09-VP01",
+      "presentation_m12": {
+        "header_box": [
+          220,
+          140
+        ],
+        "sidebar_max_box": [
+          224,
+          142
+        ],
+        "sidebar_side_margin": 12,
+        "preserveRatio": true,
+        "viewport": null,
+        "clip": null,
+        "original_unchanged": true,
+        "header_compact_box": [
+          220,
+          90
+        ],
+        "header_large_threshold": 1500
+      }
     },
     {
       "original": "assets/simulation/icons/random-step.png",
@@ -1555,5 +1580,20 @@
         "usage": "Reservado para jpackage M15; no implica empaquetado nativo realizado"
       }
     ]
+  },
+  "sidebar_texture": {
+    "source": "dark_teal_topographic_waves.png, adjunto autorizado por el director en M12",
+    "source_sha256": "c1546b962ee4f40b9ba57688cb58cdaf9ccdeaffb55339e6132d1f55755222fc",
+    "source_bytes": 2083712,
+    "path": "dockflow-ui/src/main/resources/branding/sidebar-texture.png",
+    "dimensions": [
+      971,
+      1619
+    ],
+    "bytes": 1520918,
+    "sha256": "7049b7898e730c8ea091188d32fe4934082723531c2a132ed769b9fbbf269a43",
+    "optimization": "Recompresión PNG sin pérdida; píxeles RGB idénticos, sin redimensionar",
+    "presentation": "cover centrado sin repetición, bajo overlay rgba(5,47,44,0.28); color base #0b514d",
+    "minimum_text_contrast_cream": 4.63
   }
 }
