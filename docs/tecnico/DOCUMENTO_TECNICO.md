@@ -2,7 +2,7 @@
 
 Documento técnico universitario. Universidad Latina de Costa Rica, curso Estructuras de Datos. Proyecto práctico 03. Fecha de revisión: 3 de diciembre de 2026.
 
-Estudiantes: [completar nombres autorizados]. Docente: [completar]. Grupo y periodo: [completar]. Identidad e implementación gráfica original: Val. La atribución nominal del código inicial y los créditos completos del equipo permanecen pendientes de confirmación en CREDITOS.md.
+Equipo: tres integrantes confirmados; nombres autorizados en CREDITOS.md. Docente: [completar]. Grupo y periodo: [completar]. Identidad e implementación gráfica original: Val. Continuación Premium con Astra bajo dirección de E1; atribución individual adicional pendiente de confirmación.
 
 ## 1. Introducción y arquitectura
 
@@ -126,6 +126,6 @@ Resultados registrados del candidato M12 d9f4c79, integrado en main 46fd630: 429
 
 ![Figura 3. Captura real de CP-02: D en índice cero; B y C conservan sus posiciones.](../evidencias/capturas/04-cp02-reutilizacion.png)
 
-También se probaron vacío, inexistentes, duplicados, capacidades 1/3/8/20, reinicios, agotamiento y exportación. AST, autopruebas y Enforcer aprobados; JavaDoc público/protegido sin advertencias. El ensayo adicional -private produjo 57 advertencias documentales, no una regresión funcional. Estos resultados se trazan en MATRIZ_PRUEBAS.md; no son nuevas ejecuciones de M13 ni una auditoría M14.
+M12 verificó vacío, duplicados, búsqueda, capacidades 1/3/8/20, reinicios, agotamiento y exportación. AST, autopruebas y Enforcer aprobados. JavaDoc pública/protegida: core sin advertencias; UI no incluida. El ensayo -private de core produjo 57 avisos documentales, sin regresión funcional. MATRIZ_PRUEBAS.md conserva estos resultados históricos; no son ejecuciones de M13/M14.
 
-La evidencia confirma reutilización modular sin desplazamientos y separación entre almacenamiento y presentación. Quedan pendientes R-12/R-13, créditos nominales y aceptación humana.
+La evidencia confirma reutilización modular sin desplazamientos y separación entre almacenamiento y presentación. Quedan pendientes R-12/R-13, datos docentes, atribución detallada y aceptación humana.

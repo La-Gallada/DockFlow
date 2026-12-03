@@ -188,8 +188,9 @@ final class AppShell extends BorderPane {
         Alert dialogo = new Alert(Alert.AlertType.INFORMATION,
                 "Proyecto académico del curso de Estructuras de Datos. Cola circular estática implementada manualmente mediante arreglos.\n\n"
                 + "Java 21 · JavaFX 21 · arquitectura multimódulo.\n\n"
-                + "Identidad e implementación gráfica original: Val.\nContinuación Premium: Astra, bajo dirección del equipo.\n"
-                + "Créditos nominales adicionales: pendientes de confirmación del equipo.\n\n"
+                + "Integrantes: Alejandro Marin; Christopher Phillips; Allison Valeria Sancho.\n\n"
+                + "Identidad e implementación gráfica original: Val.\nContinuación Premium: Astra, bajo dirección de E1.\n"
+                + "La distribución nominal de contribuciones adicionales permanece pendiente de confirmación.\n\n"
                 + "Simulación local; sin conexión a infraestructura logística real.", ButtonType.OK);
         dialogo.initOwner(getScene().getWindow()); dialogo.setTitle("Acerca de DockFlow");
         dialogo.setHeaderText("DockFlow · Gestión de patio"); DialogosUI.preparar(dialogo,"Cerrar"); dialogo.showAndWait();

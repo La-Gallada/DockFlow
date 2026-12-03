@@ -10,7 +10,7 @@
 .nav-button:selected { -fx-background-color: #147c72; -fx-border-color: #79b393; -fx-font-weight: bold; }
 .nav-button:hover { -fx-background-color: #1b7167; }
 .nav-button:pressed { -fx-background-color: #254b43; }
-.nav-button:focused { -fx-border-color: #eef5ed; -fx-border-width: 1px; -fx-border-style: segments(2, 3); -fx-border-insets: 4px; }
+.nav-button:focused { -fx-border-color: #eef5ed; -fx-border-width: 1px; -fx-border-style: segments(2, 3); -fx-border-insets: 4px; -fx-padding: 8px 10px; }
 .sidebar-info:focused { -fx-border-color: #eef5ed; -fx-border-width: 2px; }
 .nav-button:disabled { -fx-opacity: 0.65; -fx-font-size: 12px; -fx-cursor: default; }
 .sidebar-mode { -fx-text-fill: #eef5ed; -fx-font-size: 12px; -fx-padding: 8px 0; }

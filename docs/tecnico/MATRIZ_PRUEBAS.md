@@ -58,7 +58,7 @@ existente; no incrementan los 297 checks.
 | Oráculo del motor | 180 000 operaciones deterministas | TESTING.md y pruebas M05: 18 escenarios × 10 000; no conteo JUnit adicional |
 | Oráculo de simulación | 6 000 intentos | TESTING.md y pruebas M07: 20 escenarios × 300; no pruebas GUI |
 | AST / autopruebas / Enforcer | Aprobados | 25 fuentes productivas core; seis fixtures negativos y dos positivos; aislamiento de dependencias |
-| JavaDoc API pública/protegida | Sin advertencias con doclint y Werror | M12; el ensayo -private adicional produjo 57 advertencias y falló Werror |
+| JavaDoc API pública/protegida de core | Sin advertencias con doclint y Werror; no incluía UI | M12; el ensayo -private adicional produjo 57 advertencias y falló Werror |
 | CI del candidato | Windows/Linux aprobados | [Run 47180922414](https://github.com/La-Gallada/DockFlow/actions/runs/47180922414); reintento de descarga Linux, no resultado GUI |
 | CI del merge | Windows/Linux aprobados, verificado en M13 | [Run 47185196613](https://github.com/La-Gallada/DockFlow/actions/runs/47185196613), commit M |
 | Auditorías independientes previas | Informes históricos con alcance propio | No equivalen a M14 ni se suman a JUnit/GUI; M13 no inventa una nueva aprobación |
@@ -78,3 +78,13 @@ existente; no incrementan los 297 checks.
 
 No se asigna calificación ni se certifica WCAG, lector de pantalla o GUI Linux.
 La aceptación técnica no reemplaza revisión visual humana ni aceptación propia de E2.
+
+## Revisión M14-HF01
+
+Esta matriz preserva los resultados históricos C/M de M12. La nueva ejecución de
+los mismos escenarios, JavaDoc de ambos módulos y foco estabilizado se registran
+separadamente en [AUDITORIA_FINAL](../planning/AUDITORIA_FINAL.md). M14-AUD01 de
+Claude reportó 429 JUnit, 294/297 y después 297/297 GUI, y arnés independiente
+18/18 con 1 800 operaciones contrastadas y 1 510 atenciones; no sumar categorías.
+El informe declaró NOT VERIFIED los DOCX/PDF, ZIP privados, enunciado y mockups
+que no tenía disponibles. No atribuirle nuestras verificaciones documentales.

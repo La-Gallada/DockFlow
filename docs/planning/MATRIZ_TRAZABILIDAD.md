@@ -154,3 +154,18 @@ La matriz vigente de implementación, esperado/obtenido, pruebas y límites est�
 completo de cinco páginas y selección de capturas. No sustituye aceptación docente
 ni humana: R-12/R-13 y créditos nominales siguen abiertos. No se declara M08 cerrado
 ni M14/M15 ejecutados. Los estados anteriores se conservan como registro histórico.
+
+## M14-HF01 — trazabilidad de correcciones
+
+| Hallazgo | Implementación/evidencia | Estado de aceptación |
+|---|---|---|
+| M14-01 | CREDITOS.md, Acerca y DOCX/PDF privados con tres integrantes | Datos docentes y atribución detallada pendientes; no cierre académico |
+| M14-02 | Constructor y main documentados; JavaDoc -protected de core/UI | Resultado local en AUDITORIA_FINAL; histórico M12 corregido a core |
+| M14-03 | Preparación de ventana, pulsos, clic Robot y evento de foco, dos intentos máximo | Tres corridas completas registradas separadamente |
+| M14-04 | Padding del botón enfocado compensado; contorno punteado preservado | Capturas antes/después en cuatro tamaños |
+| M14-06 | tools/ui/README: 297 comprobaciones, reflexión y límites nativos | Documentación acorde a la sonda |
+| M14-05/07/08 | Dígitos Unicode, círculo compacto y contienePlaca heredado | Observaciones aceptadas sin modificar motor/contrato |
+
+Los RF y CP conservan su trazabilidad histórica M12. Las nuevas ejecuciones se
+identifican en AUDITORIA_FINAL; no se reetiquetan las capturas antiguas. E1/E2 son
+roles históricos, no una afirmación de que el equipo tenga sólo dos integrantes.

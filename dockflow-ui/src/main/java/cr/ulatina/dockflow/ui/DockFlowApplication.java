@@ -30,6 +30,9 @@ import javafx.stage.Stage;
 
 /** Coordinación de la sesión JavaFX. Continúa la implementación original de Val. */
 public final class DockFlowApplication extends Application {
+    /** Crea la aplicación para su inicialización por el lanzador de JavaFX. */
+    public DockFlowApplication() { }
+
     private PatioLogisticoService patio;
     private SimuladorPatio simulador;
     private final FormularioRegistro formulario = new FormularioRegistro(this::registrar);
@@ -365,5 +368,9 @@ public final class DockFlowApplication extends Application {
     }
     @Override public void stop() { if (controlSimulacion != null) controlSimulacion.cerrar(); }
 
+    /**
+     * Inicia el ciclo de vida de la aplicación JavaFX.
+     * @param args argumentos recibidos por el lanzador
+     */
     public static void main(String[] args) { launch(args); }
 }
