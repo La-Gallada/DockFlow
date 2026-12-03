@@ -154,3 +154,15 @@ El producto tiene las correcciones técnicas de alcance implementadas y verifica
 La preparación sigue condicionada por esos asuntos; no se simulan aprobaciones.
 M15 requiere autorización posterior. No hay empaquetado, defensa, release ni merge
 realizados por esta intervención.
+
+
+## Actualización académica confirmada durante M15-A
+
+El director suministró universidad, carrera, curso, profesor, periodo y nombre del
+proyecto. Se incorporan al documento técnico, créditos, Acerca y entrega privada.
+M14-01: datos académicos completados; el grupo se omite al no ser requisito explícito
+del enunciado. Se eliminan los marcadores correspondientes del documento vigente.
+La atribución individual detallada y las aceptaciones humanas/docentes siguen
+pendientes: esta actualización no confirma responsabilidades ni aprobaciones.
+Los resultados de paginación nuevos se registran en la evidencia M15-A; el texto
+anterior conserva el estado histórico de M14-HF01.

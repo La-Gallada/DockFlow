@@ -187,6 +187,9 @@ final class AppShell extends BorderPane {
     void mostrarAcerca() {
         Alert dialogo = new Alert(Alert.AlertType.INFORMATION,
                 "Proyecto académico del curso de Estructuras de Datos. Cola circular estática implementada manualmente mediante arreglos.\n\n"
+                + "Universidad Latina de Costa Rica · Ingeniería en Sistemas.\n"
+                + "Profesor: Leandro Arturo Castillo Rivera. III cuatrimestre de 2026.\n"
+                + "Proyecto Práctico 03: DockFlow Premium.\n\n"
                 + "Java 21 · JavaFX 21 · arquitectura multimódulo.\n\n"
                 + "Integrantes: Alejandro Marin; Christopher Phillips; Allison Valeria Sancho.\n\n"
                 + "Identidad e implementación gráfica original: Val.\nContinuación Premium: Astra, bajo dirección de E1.\n"

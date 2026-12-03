@@ -1,5 +1,22 @@
 # Entrega documental M13
 
+## Actualización confirmada durante M15-A
+
+El director confirmó Universidad Latina de Costa Rica, Ingeniería en Sistemas,
+Estructuras de Datos, profesor Leandro Arturo Castillo Rivera, III cuatrimestre
+de 2026 y Proyecto Práctico 03: DockFlow Premium. Los integrantes son Alejandro
+Marin, Christopher Phillips y Allison Valeria Sancho, en ese orden por apellido.
+La fuente Markdown, los créditos y Acerca de DockFlow incorporan estos datos.
+Se omite el grupo: no está confirmado y el enunciado no lo exige.
+
+La nueva versión privada se abrió y exportó mediante Word: DOCX y PDF conservan
+exactamente cinco páginas. Se renderizaron y revisaron las cinco páginas, sin
+recortes, tablas incompletas ni imágenes deformadas; no quedan marcadores
+`[completar]` en el documento técnico. Se preservan las evidencias históricas M12.
+La atribución individual detallada y las aceptaciones humanas siguen pendientes.
+Los apartados siguientes conservan el estado histórico de M13/M14 y no sustituyen
+esta actualización de datos confirmados.
+
 Fecha de revisión: 2026-12-03. **M13 READY WITH CONDITIONS**: documentos preparados
 para revisión humana; no constituye aceptación docente, cierre de M08 ni auditoría M14.
 
