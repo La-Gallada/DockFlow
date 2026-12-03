@@ -205,5 +205,6 @@ final class AppShell extends BorderPane {
     VBox encabezado() { return encabezado; }
     Label titulo() { return titulo; }
     Label descripcion() { return descripcion; }
+    void estadoAutomatico(Node nodo) { ((VBox)((BorderPane)getCenter()).getBottom()).getChildren().add(0,nodo); }
     void indicadores(Node nodo) { contenido.getChildren().add(1, nodo); }
 }

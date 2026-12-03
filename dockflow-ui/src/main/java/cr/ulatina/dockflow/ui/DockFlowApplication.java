@@ -15,7 +15,6 @@ import javafx.application.Application;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
 
-import javafx.scene.control.TextArea;
 import javafx.scene.control.Alert;
 import javafx.scene.control.ButtonType;
 import javafx.scene.control.Label;
@@ -48,24 +47,43 @@ public final class DockFlowApplication extends Application {
     private final VistaArregloCircular circulo = new VistaArregloCircular(detalleCircular);
     private final TablaFifo fifoCircular = new TablaFifo("tabla-fifo-circular");
     private AppShell shell;
-    private final Label resultadoSimulacion = new Label("Elige un paso para iniciar la simulación.");
-    private final TextArea reporte = new TextArea();
+    private ControladorSimulacion controlSimulacion;
+    private VistaSimulacion vistaSimulacion;
+    private VistaTurnosAtencion vistaTurnos;
+    private VistaHistorialReporte vistaHistorial;
     private int indiceResaltado = -1;
 
     @Override
     public void start(Stage ventana) {
         patio = new GestorPatioLogistico(PatioLogisticoService.CAPACIDAD_RECOMENDADA);
         simulador = new SimuladorPatioDeterminista(patio, 42L);
+        controlSimulacion = new ControladorSimulacion(simulador, this::procesarEvento);
+        vistaSimulacion = new VistaSimulacion(controlSimulacion,
+                () -> controlSimulacion.manual(simulador::pasoLlegada),
+                () -> controlSimulacion.manual(simulador::pasoSalida),
+                () -> controlSimulacion.manual(simulador::pasoAleatorio),
+                () -> { controlSimulacion.antesDeManual(); procesarResultado(patio.cargarDatosDemostracion(), "Carga de demostración"); }, this::informarPresentacion);
+        vistaTurnos = new VistaTurnosAtencion(this::consultarFrente,this::atenderSiguiente,
+                () -> shell.botones().get("historial").fire());
+        vistaHistorial = new VistaHistorialReporte(this::confirmarReinicio,controlSimulacion::antesDeManual,this::informarPresentacion);
         AppShell raiz = new AppShell(mensaje);
         shell = raiz;
         raiz.agregarVista("registro", "Registro y espera", "Añade un vehículo a la cola de espera del patio logístico.", crearContenido(patio));
         raiz.agregarVista("arreglo", "Arreglo circular", "Posiciones físicas e índices del snapshot actual.", crearVistaPatio());
-        raiz.agregarVista("simulacion", "Simulación", "Ejecuta un paso del simulador determinista.", crearVistaSimulacion());
-        raiz.pendiente("turnos", "Turnos y atención", "M11");
-        raiz.agregarVista("historial", "Historial y reporte", "Atenciones completadas en el orden contractual.", crearVistaHistorial());
+        raiz.agregarVista("simulacion", "Simulación", "Control manual y automático del simulador determinista.", vistaSimulacion);
+        raiz.agregarVista("turnos", "Turnos y atención", "Consulta el frente y completa atenciones en orden FIFO.", vistaTurnos);
+        raiz.agregarVista("historial", "Historial y reporte", "Atenciones completadas en el orden contractual.", vistaHistorial);
         raiz.pendiente("configuracion", "Configuración", "M12");
         raiz.completarNavegacion();
         raiz.indicadores(indicadores);
+        Label automatico = new Label(); automatico.textProperty().bind(controlSimulacion.estadoProperty());
+        automatico.setId("automatico-global-estado"); automatico.getStyleClass().add("summary-value");
+        FlowPane barraAutomatica = new FlowPane(12,6,automatico,
+                ComponentesOperacion.boton("Pausar simulación","automatico-global-pausa","secondary-button",() -> controlSimulacion.pausar("solicitada desde navegación global")));
+        barraAutomatica.setId("automatico-global");
+        barraAutomatica.visibleProperty().bind(controlSimulacion.activoProperty());
+        barraAutomatica.managedProperty().bind(barraAutomatica.visibleProperty());
+        raiz.estadoAutomatico(barraAutomatica);
         Scene escena = new Scene(raiz, 1120, 720);
         escena.getStylesheets().add(getClass().getResource("/dockflow.css").toExternalForm());
         ventana.setTitle("DockFlow Premium | Gestión de patio");
@@ -74,6 +92,7 @@ public final class DockFlowApplication extends Application {
         ventana.setScene(escena);
         refrescarVistas(patio.obtenerEstado());
         mostrarEstado(patio.obtenerEstado());
+        ventana.setOnHidden(e -> controlSimulacion.cerrar());
         ventana.show();
         raiz.requestFocus();
     }
@@ -123,7 +142,7 @@ public final class DockFlowApplication extends Application {
         ayuda.setMinHeight(Region.USE_PREF_SIZE);
         Button atender = new Button("Atender siguiente");
         atender.getStyleClass().add("secondary-button");
-        atender.setOnAction(evento -> procesarResultado(patio.llamarSiguiente(), "Atención"));
+        atender.setOnAction(evento -> atenderSiguiente());
         atender.setId("circular-atender");
         Button consultar = new Button("Consultar frente");
         consultar.setId("circular-consultar");
@@ -177,54 +196,8 @@ public final class DockFlowApplication extends Application {
         return new VBox(12, barra, composicion, fisico, fifoCircular);
     }
 
-    private VBox crearVistaSimulacion() {
-        Label titulo = new Label("Simulación por pasos");
-        titulo.getStyleClass().add("card-title");
-        Label ayuda = new Label("Cada botón ejecuta exactamente un paso del simulador determinista.");
-        ayuda.getStyleClass().add("card-help");
-        ayuda.setWrapText(true);
-        ayuda.setMinHeight(Region.USE_PREF_SIZE);
-        Button llegada = new Button("↗  Paso de llegada");
-        Button salida = new Button("↘  Paso de salida");
-        Button aleatorio = new Button("✦  Paso aleatorio");
-        Button carga = new Button("▣  Cargar demostración");
-        llegada.getStyleClass().addAll("secondary-button", "simulation-button");
-        salida.getStyleClass().addAll("secondary-button", "simulation-button");
-        aleatorio.getStyleClass().addAll("secondary-button", "simulation-button");
-        carga.getStyleClass().addAll("secondary-button", "simulation-button");
-        llegada.setOnAction(evento -> procesarEvento(simulador.pasoLlegada()));
-        salida.setOnAction(evento -> procesarEvento(simulador.pasoSalida()));
-        aleatorio.setOnAction(evento -> procesarEvento(simulador.pasoAleatorio()));
-        carga.setOnAction(evento -> procesarResultado(patio.cargarDatosDemostracion(), "Carga de demostración"));
-        resultadoSimulacion.setWrapText(true);
-        resultadoSimulacion.getStyleClass().add("simulation-status");
-        FlowPane controles = new FlowPane(10, 10, llegada, salida, aleatorio, carga);
-        VBox tarjeta = new VBox(15, titulo, ayuda, controles, resultadoSimulacion);
-        tarjeta.getStyleClass().add("card");
-        return tarjeta;
-    }
-
-    private VBox crearVistaHistorial() {
-        Label titulo = new Label("Historial y reporte");
-        titulo.getStyleClass().add("card-title");
-        Label ayuda = new Label("Atenciones en orden cronológico, directamente desde generarReporte().");
-        ayuda.getStyleClass().add("card-help");
-        ayuda.setWrapText(true);
-        ayuda.setMinHeight(Region.USE_PREF_SIZE);
-        reporte.setEditable(false);
-        reporte.setPrefHeight(300);
-        reporte.setWrapText(true);
-        reporte.getStyleClass().add("report-area");
-        Button reiniciar = new Button("↻  Reiniciar sesión");
-        reiniciar.getStyleClass().add("danger-button");
-        reiniciar.setOnAction(evento -> confirmarReinicio());
-        VBox tarjeta = new VBox(15, titulo, ayuda, reporte, reiniciar);
-        tarjeta.getStyleClass().add("card");
-        VBox.setVgrow(reporte, Priority.ALWAYS);
-        return tarjeta;
-    }
-
     private void consultarFrente() {
+        controlSimulacion.antesDeManual();
         var resultado = patio.consultarFrente();
         mostrarResultado(resultado, "Consulta del frente");
         resumen.mostrarConsulta(resultado);
@@ -235,6 +208,7 @@ public final class DockFlowApplication extends Application {
         mostrarEstado(resultado.estado());
     }
     private void registrar() {
+        controlSimulacion.antesDeManual();
         var resultado = patio.registrarVehiculo(formulario.solicitud());
         mostrarEstado(resultado.estado());
         formulario.mostrarErrores(resultado.errores());
@@ -258,12 +232,12 @@ public final class DockFlowApplication extends Application {
     private void procesarEvento(EventoSimulacion evento) {
         var resultado = evento.resultado();
         String candidato = evento.candidato() == null ? "sin candidato" : evento.candidato().placa();
-        resultadoSimulacion.setText(evento.tipo() + " · " + resultado.codigo()
-                + " · candidato: " + candidato + " · " + resultado.mensaje());
+        vistaSimulacion.observar(evento);
         procesarResultado(resultado, "Simulación · " + evento.tipo() + " · candidato: " + candidato);
     }
 
     private void buscarVehiculo() {
+        controlSimulacion.antesDeManual();
         var resultado = patio.buscarPorPlaca(campoBusqueda.getText());
         mostrarResultado(resultado, "Búsqueda");
         indiceResaltado = resultado.exito() ? resultado.valor().indiceFisico() : -1;
@@ -291,6 +265,7 @@ public final class DockFlowApplication extends Application {
     }
 
     private void confirmarReinicio() {
+        controlSimulacion.pausar("confirmación de reinicio");
         Alert confirmacion = new Alert(Alert.AlertType.CONFIRMATION,
                 "Se vaciarán la cola y el historial de esta sesión.", ButtonType.OK, ButtonType.CANCEL);
         confirmacion.setTitle("Confirmar reinicio");
@@ -298,9 +273,8 @@ public final class DockFlowApplication extends Application {
         confirmacion.setHeaderText("¿Reiniciar la sesión y restaurar semilla 42?");
         confirmacion.showAndWait().filter(ButtonType.OK::equals).ifPresent(ok -> {
             var resultado = patio.reiniciar(PatioLogisticoService.CAPACIDAD_RECOMENDADA);
-            if (resultado.exito()) simulador.reiniciarSemilla(42L);
+            if (resultado.exito()) { controlSimulacion.reiniciarSemilla(42L); vistaSimulacion.reiniciarBitacora(); }
             procesarResultado(resultado, "Reinicio de sesión");
-            resultadoSimulacion.setText("Sesión reiniciada. Semilla restaurada a 42.");
         });
     }
 
@@ -315,7 +289,9 @@ public final class DockFlowApplication extends Application {
         CeldaArreglo[] celdas = estado.celdas();
         for (CeldaArreglo celda : celdas) arregloVisual.getChildren().add(crearCelda(celda));
         var reporteActual = patio.generarReporte();
-        reporte.setText(reporteActual.total() == 0 ? "Aún no hay atenciones registradas." : reporteActual.textoPlano());
+        vistaHistorial.mostrar(reporteActual);
+        vistaTurnos.mostrar(estado,reporteActual);
+        vistaSimulacion.mostrar(estado);
     }
 
     private VBox crearCelda(CeldaArreglo celda) {
@@ -342,6 +318,7 @@ public final class DockFlowApplication extends Application {
     }
 
     private void confirmarCapacidad(int capacidad) {
+        controlSimulacion.pausar("confirmación de reinicio");
         Alert dialogo = new Alert(Alert.AlertType.CONFIRMATION,
                 "Se eliminarán la cola y el historial. La semilla y el cursor del simulador se conservan.", ButtonType.OK, ButtonType.CANCEL);
         dialogo.setTitle("Cambiar capacidad");
@@ -351,11 +328,23 @@ public final class DockFlowApplication extends Application {
     }
 
     private void mostrarErrorCapacidad(String texto) {
+        controlSimulacion.antesDeManual();
         mensaje.setText("Capacidad · Entrada no interpretable · " + texto);
         mensaje.setAccessibleText(mensaje.getText());
         mensaje.getStyleClass().removeAll("message-success", "message-error");
         mensaje.getStyleClass().add("message-error");
     }
+
+    private void atenderSiguiente() {
+        controlSimulacion.antesDeManual();
+        procesarResultado(patio.llamarSiguiente(), "Atención");
+    }
+    private void informarPresentacion(String texto) {
+        mensaje.setText(texto); mensaje.setAccessibleText(texto);
+        mensaje.getStyleClass().removeAll("message-success","message-error");
+        mensaje.getStyleClass().add(texto.startsWith("Entrada") || texto.startsWith("Error") ? "message-error" : "message-success");
+    }
+    @Override public void stop() { if (controlSimulacion != null) controlSimulacion.cerrar(); }
 
     public static void main(String[] args) { launch(args); }
 }
