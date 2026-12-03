@@ -14,6 +14,10 @@ final class TablaFifo extends VBox {
     private final TableView<Fila> tabla = new TableView<>();
 
     TablaFifo() {
+        this("tabla-fifo");
+    }
+
+    TablaFifo(String id) {
         super(8);
         getStyleClass().add("card");
         setMinWidth(0);
@@ -27,7 +31,7 @@ final class TablaFifo extends VBox {
         vacio.getStyleClass().add("card-help");
         vacio.setWrapText(true);
         tabla.setPlaceholder(vacio);
-        tabla.setId("tabla-fifo");
+        tabla.setId(id);
         tabla.setMinWidth(0);
         tabla.getStyleClass().add("vehicle-table");
         tabla.setRowFactory(t -> new TableRow<>() {
