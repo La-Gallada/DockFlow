@@ -18,8 +18,8 @@ import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
-import javafx.scene.control.Tab;
-import javafx.scene.control.TabPane;
+
+
 import javafx.scene.control.TextArea;
 import javafx.scene.control.Alert;
 import javafx.scene.control.ButtonType;
@@ -64,20 +64,14 @@ public final class DockFlowApplication extends Application {
     public void start(Stage ventana) {
         patio = new GestorPatioLogistico(PatioLogisticoService.CAPACIDAD_RECOMENDADA);
         simulador = new SimuladorPatioDeterminista(patio, 42L);
-        BorderPane raiz = new BorderPane();
-        raiz.getStyleClass().add("app-root");
-        raiz.setLeft(crearBarraLateral());
-        BorderPane trabajo = new BorderPane(crearContenido(patio));
-        mensaje.setId("resultado");
-        mensaje.getStyleClass().add("message");
-        mensaje.setWrapText(true);
-        mensaje.setMaxWidth(Double.MAX_VALUE);
-        VBox estadoGlobal = new VBox(mensaje);
-        estadoGlobal.getStyleClass().add("global-status");
-        trabajo.setBottom(estadoGlobal);
-        raiz.setCenter(trabajo);
-        raiz.setFocusTraversable(true);
-
+        AppShell raiz = new AppShell(mensaje);
+        raiz.agregarVista("registro", "Registro y espera", "Añade un vehículo a la cola de espera del patio logístico.", crearContenido(patio));
+        raiz.agregarVista("arreglo", "Arreglo circular", "Posiciones físicas e índices del snapshot actual.", crearVistaPatio());
+        raiz.agregarVista("simulacion", "Simulación", "Ejecuta un paso del simulador determinista.", crearVistaSimulacion());
+        raiz.pendiente("turnos", "Turnos y atención", "M11");
+        raiz.agregarVista("historial", "Historial y reporte", "Atenciones completadas en el orden contractual.", crearVistaHistorial());
+        raiz.pendiente("configuracion", "Configuración", "M12");
+        raiz.completarNavegacion();
         Scene escena = new Scene(raiz, 1120, 720);
         escena.getStylesheets().add(getClass().getResource("/dockflow.css").toExternalForm());
         ventana.setTitle("DockFlow | Centro de registro");
@@ -90,58 +84,7 @@ public final class DockFlowApplication extends Application {
         raiz.requestFocus();
     }
 
-    private VBox crearBarraLateral() {
-        Label simbolo = new Label("◆");
-        simbolo.getStyleClass().add("brand-mark");
-        Label marca = new Label("DockFlow");
-        marca.getStyleClass().add("brand-name");
-        Label subtitulo = new Label("Gestión de patio");
-        subtitulo.getStyleClass().add("brand-subtitle");
-        VBox identidad = new VBox(2, marca, subtitulo);
-        HBox encabezado = new HBox(10, simbolo, identidad);
-        encabezado.setAlignment(Pos.CENTER_LEFT);
-
-        Label seccion = new Label("OPERACIÓN");
-        seccion.getStyleClass().add("sidebar-caption");
-        Label activo = new Label("▣  Registro de vehículos");
-        activo.getStyleClass().addAll("sidebar-item", "sidebar-item-active");
-        Label futuro = new Label("◷  Turnos y atención");
-        futuro.getStyleClass().add("sidebar-item-muted");
-
-        Region espacio = new Region();
-        VBox.setVgrow(espacio, Priority.ALWAYS);
-        Label entorno = new Label("ENTORNO");
-        entorno.getStyleClass().add("sidebar-caption");
-        Label modo = new Label("●  Simulación académica");
-        modo.getStyleClass().add("sidebar-mode");
-        Label version = new Label("M08 · Vista de aceptación");
-        version.getStyleClass().add("sidebar-version");
-        VBox barra = new VBox(26, encabezado, seccion, activo, futuro, espacio, entorno, modo, version);
-        barra.getStyleClass().add("sidebar");
-        barra.setPadding(new Insets(30, 22, 24, 22));
-        barra.setPrefWidth(240);
-        return barra;
-    }
-
-    private ScrollPane crearContenido(PatioLogisticoService patio) {
-        Label ruta = new Label("CENTRO DE CONTROL  /  REGISTRO");
-        ruta.getStyleClass().add("eyebrow");
-        Label titulo = new Label("Registrar vehículo");
-        titulo.getStyleClass().add("page-title");
-        Label descripcion = new Label("Añade un vehículo a la cola de espera del patio logístico.");
-        descripcion.getStyleClass().add("page-description");
-        estadoConexion.getStyleClass().add("connection-pill");
-        VBox copy = new VBox(7, ruta, titulo, descripcion);
-        HBox hero = new HBox(18, copy, estadoConexion);
-        hero.setAlignment(Pos.CENTER_LEFT);
-        HBox.setHgrow(copy, Priority.ALWAYS);
-
-        HBox indicadores = new HBox(14,
-                tarjetaIndicador("EN ESPERA", cantidad, "vehículos en cola", "stat-cyan"),
-                tarjetaIndicador("ESPACIOS LIBRES", libres, "disponibles ahora", "stat-violet"),
-                tarjetaIndicador("ATENDIDOS", atendidos, "total de la sesión", "stat-orange"));
-        indicadores.setFillHeight(true);
-
+    private VBox crearContenido(PatioLogisticoService patio) {
         VBox formulario = crearFormulario(patio);
         VBox resumen = crearResumen();
         FlowPane paneles = new FlowPane(18, 18, formulario, resumen);
@@ -154,25 +97,7 @@ public final class DockFlowApplication extends Application {
         HBox.setHgrow(formulario, Priority.ALWAYS);
         formulario.setMaxWidth(Double.MAX_VALUE);
 
-        TabPane pestañas = new TabPane(
-                pestaña("Registro y espera", new VBox(18, paneles, crearTablaFifo())),
-                pestaña("Arreglo circular", crearVistaPatio()),
-                pestaña("Simulación", crearVistaSimulacion()),
-                pestaña("Historial y reporte", crearVistaHistorial()));
-        pestañas.getStyleClass().add("main-tabs");
-        VBox contenido = new VBox(26, hero, indicadores, pestañas);
-        contenido.getStyleClass().add("content");
-        contenido.setPadding(new Insets(34, 42, 38, 42));
-        ScrollPane desplazamiento = new ScrollPane(contenido);
-        desplazamiento.getStyleClass().add("content-scroll");
-        desplazamiento.setFitToWidth(true);
-        return desplazamiento;
-    }
-
-    private Tab pestaña(String titulo, javafx.scene.Node contenido) {
-        Tab pestaña = new Tab(titulo, contenido);
-        pestaña.setClosable(false);
-        return pestaña;
+        return new VBox(20, paneles, crearTablaFifo());
     }
 
     private VBox crearTablaFifo() {
