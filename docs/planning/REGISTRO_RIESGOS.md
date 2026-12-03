@@ -144,3 +144,18 @@ académica. R-12/R-13 permanecen abiertos. R-05 conserva créditos nominales y
 consentimiento pendientes; se mantiene la contribución gráfica original de Val.
 El documento completo ocupa cinco páginas; confirmar admisión de complementos
 y volver a paginar después de completar los datos nominales. M14/M15 no iniciados.
+
+## M14-HF01 — equipo y riesgos vigentes
+
+El equipo consta de tres integrantes confirmados; el director autorizó los nombres
+públicos en CREDITOS.md y Acerca de DockFlow. Esto no confirma la distribución
+nominal de todas las contribuciones ni equivale a aceptación personal de Val.
+Los roles históricos E1/E2 no limitan el tamaño del equipo a dos personas.
+
+M14-01 permanece parcialmente abierto: docente, grupo y periodo no suministrados,
+atribución detallada y aceptaciones pendientes. M14-02/03/04/06 y los resultados
+reproducidos se registran en AUDITORIA_FINAL.md. M14-05/07/08 se aceptan explícitamente
+sin cambios de comportamiento. Siguen abiertos R-12, R-13, cierre formal M08,
+aceptación personal de Val, DT-33, admisión docente de complementos y aceptación
+visual humana. La autorización nominal recibida no es un consentimiento general
+para publicar otros datos personales ni los informes privados.

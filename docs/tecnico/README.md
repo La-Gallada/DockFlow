@@ -84,3 +84,11 @@ exportar a PDF y revisar todas las páginas. No contiene rutas personales fijas.
 
 La rama documental no modifica funcionalidades, contrato, dependencias ni etiquetas.
 El PR se deja abierto para revisión; no se autoriza ni ejecuta merge desde M13.
+
+## Continuidad M14-HF01
+
+Las 15 capturas, sus hashes y el candidato M12 se conservan intactos. Las nuevas
+capturas del foco y corridas M14-HF01 forman un paquete privado independiente;
+véase AUDITORIA_FINAL.md en planning. El documento nominal privado se regenera
+con los tres nombres confirmados; docente, grupo y periodo permanecen pendientes.
+La autorización pública de nombres se limita a CREDITOS.md y Acerca de DockFlow.

@@ -21,7 +21,7 @@ no publicar sus rutas personales ni incorporarlos automáticamente a GitHub.
 3. Ejecutar control AST y autopruebas según TESTING. Revisar que core, contrato y
    POM no cambien y que las colecciones UI sean exclusivamente de presentación.
 4. Generar JavaDoc API con `-Xdoclint:all -Werror`; indicar visibilidad. M12 aprobó
-   API pública/protegida; el ensayo adicional `-private` reportó 57 advertencias.
+   API pública/protegida de core, no de UI; el ensayo adicional `-private` reportó 57 advertencias.
 5. Ejecutar ConsolaDemo. Instalar core con Maven y arrancar UI con javafx:run.
 6. En Windows ejecutar `tools/ui/verificar_interfaz.ps1 -EvidenceDirectory <directorio-privado> -JavaHome <JDK21>`.
    Comparar las 297 comprobaciones actuales (183 previas + 114 M12), sin quitar
@@ -77,3 +77,11 @@ merge, etiquetas ni inicio de otros milestones por sí sola.
 Revisar también los refinamientos del director: ilustraciones completas sin clips,
 foco punteado distinto de selección, EncabezadoTabla compartido y textura cover
 con overlay. Repetir 24 encuadres y comprobar hashes/contraste del adjunto sin pérdida.
+
+## M14-HF01 — actualización posterior a la auditoría
+
+M14-AUD01 fue suministrada íntegramente por el director. Este brief se conserva
+como instrucción histórica de M12, no como afirmación de que la auditoría siga
+pendiente. Su alcance real, limitaciones y correcciones constan en
+[AUDITORIA_FINAL](AUDITORIA_FINAL.md). No se atribuye a Claude verificación de los
+adjuntos privados que su informe declaró NOT VERIFIED.

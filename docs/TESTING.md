@@ -98,7 +98,21 @@ reinicios independientes, pausa antes de diálogo, navegación repetida sin even
 24 combinaciones de vista/resolución, Tab/Shift+Tab con Robot, tablas extensas y
 los siete iconos cargados. CP-01..04 se repiten en el mismo candidato.
 
-JavaDoc API pública/protegida aprobado con -Xdoclint:all -Werror; el ensayo adicional
+JavaDoc API pública/protegida de core aprobado con -Xdoclint:all -Werror (M12; no incluía UI); el ensayo adicional
 -private produjo 57 advertencias preexistentes. Registrar la visibilidad al repetirlo.
 CI Windows/Linux no ejecuta ni certifica la GUI Linux. Detalle, matriz académica,
 limitaciones y evidencias privadas en planning/ACEPTACION_GRAFICA_M12.md.
+
+## M14-HF01 — precisión del alcance de verificación
+
+La afirmación histórica de JavaDoc M12 se corrige a **core**: no incluía UI.
+M14-AUD01 reprodujo dos avisos públicos de UI y ensayos adicionales -private de
+57 avisos core y 100 UI. El alcance exigido es -protected -Xdoclint:all -Werror;
+los miembros privados no se corrigen ni se confunden con una regresión funcional.
+La corrección documenta constructor y main sin lógica nueva. Las corridas y sus
+resultados actuales se registran en [AUDITORIA_FINAL](planning/AUDITORIA_FINAL.md).
+
+La sonda conserva 297 comprobaciones, con preparación acotada y diagnóstico del
+foco nativo; véase [guía gráfica](../tools/ui/README.md). Exportación utiliza una
+inyección reflectiva de destino: no certifica el FileChooser nativo. Los resultados
+históricos no se sustituyen por hashes nuevos ni se suman a JUnit.

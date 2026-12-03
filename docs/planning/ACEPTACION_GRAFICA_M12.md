@@ -134,13 +134,13 @@ de botón sustituye controles ni se incluye un mockup como recurso de ejecución
 | Core independiente clean verify | 429 JUnit, cero fallos/errores/omitidas |
 | Reactor completo clean verify | 429 JUnit, cero fallos/errores/omitidas; Enforcer aprobado |
 | AST y autopruebas | Control aprobado; seis negativos detectados y dos positivos aceptados |
-| JavaDoc API pública/protegida | `-Xdoclint:all -Werror`, aprobado sin advertencias |
+| JavaDoc API pública/protegida de core (no UI) | `-Xdoclint:all -Werror`, aprobado sin advertencias |
 | ConsolaDemo | Salida normal; demostración y reporte de 15 candidatos |
 | Sonda gráfica Windows | **297 PASS / 0 FAIL**: conserva 183 anteriores y añade 114 |
 | CP-01 a CP-04 | Repetidos por controles JavaFX, aprobados |
 | javafx:run y cierre normal | Arranque real, icono nativo; cierre Alt+F4, Maven BUILD SUCCESS |
 
-Un ensayo adicional de JavaDoc con `-private` produjo 57 advertencias de miembros
+Un ensayo adicional de JavaDoc de core con `-private` produjo 57 advertencias de miembros
 privados y falló por Werror. Esa visibilidad adicional no es el alcance de la
 verificación API anterior. No se alteró el core para ocultarlas; revisar separadamente
 si se exige documentar miembros privados.

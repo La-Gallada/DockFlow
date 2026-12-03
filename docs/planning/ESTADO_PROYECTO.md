@@ -637,3 +637,15 @@ dos constructores públicos vacíos de consola, equivalentes a los implícitos.
 Comparación léxica con sólo esa excepción y 26 clases idénticas con -g:none.
 Criterios 1–8 PASS; 9 revisión de notas pendiente, 10 aceptación real E2 pendiente.
 Evidencias y CI final en TRASPASO_BACKEND y PR #8. Sin cierre de M08 ni etiqueta.
+## Estado vigente M14-HF01 (2026-12-03)
+
+Prevalece sobre los estados históricos de este archivo. M12 integrado; M13 PR #15
+abierto al iniciar esta corrección. M14-AUD01 emitió FINAL AUDIT APPROVED WITH
+CONDITIONS sobre 530ac9b; no es aceptación académica. Rama de corrección desde ese
+candidato, sin merge propio. Alcance: JavaDoc UI, preparación nativa del foco,
+recorte lateral, guía de pruebas, auditoría y equipo de tres integrantes.
+
+Consultar AUDITORIA_FINAL.md para resultados actuales y límites. Se conservan
+core, contrato, dependencias, recursos e historia de Val. M15 no iniciado; no hay
+release ni cierre humano de M08. Los créditos públicos nominales fueron autorizados
+expresamente para CREDITOS.md y Acerca; documentos universitarios nominales privados.
