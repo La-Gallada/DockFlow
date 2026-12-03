@@ -14,6 +14,7 @@ final class AppShell extends BorderPane {
     private final VBox contenido = new VBox(22);
     private final ScrollPane scroll = new ScrollPane(contenido);
     private final VBox lateral = new VBox(10);
+    private final ScrollPane navegacion = new ScrollPane(lateral);
     private final Map<String, Node> paginas = new LinkedHashMap<>();
     private final Map<String, ToggleButton> botones = new LinkedHashMap<>();
     private final ToggleGroup grupo = new ToggleGroup();
@@ -24,6 +25,7 @@ final class AppShell extends BorderPane {
     AppShell(Label mensaje) {
         getStyleClass().add("app-root");
         setFocusTraversable(true);
+        setMinSize(0, 0);
         titulo.getStyleClass().add("page-title");
         titulo.setId("titulo-vista");
         descripcion.getStyleClass().add("page-description");
@@ -48,6 +50,7 @@ final class AppShell extends BorderPane {
         contenido.getChildren().addAll(hero, vistas);
         vistas.setMinWidth(0);
         scroll.setFitToWidth(true);
+        scroll.setMinHeight(0);
         scroll.setHbarPolicy(ScrollPane.ScrollBarPolicy.NEVER);
         scroll.getStyleClass().add("content-scroll");
         scroll.setId("contenido-scroll");
@@ -60,7 +63,7 @@ final class AppShell extends BorderPane {
         estado.getStyleClass().add("global-status");
         BorderPane trabajo = new BorderPane(scroll);
         trabajo.setBottom(estado);
-        trabajo.setMinWidth(0);
+        trabajo.setMinSize(0, 0);
         setCenter(trabajo);
         lateral.getStyleClass().add("sidebar");
         Label marca = new Label("DockFlow");
@@ -81,13 +84,20 @@ final class AppShell extends BorderPane {
         Label seccion = new Label("OPERACIÓN");
         seccion.getStyleClass().add("sidebar-caption");
         lateral.getChildren().addAll(identidad, seccion);
-        setLeft(lateral);
+        navegacion.setFitToWidth(true);
+        navegacion.setFitToHeight(true);
+        navegacion.setHbarPolicy(ScrollPane.ScrollBarPolicy.NEVER);
+        navegacion.getStyleClass().add("sidebar-scroll");
+        navegacion.setMinHeight(0);
+        setLeft(navegacion);
         widthProperty().addListener((o, a, b) -> adaptar(b.doubleValue()));
         adaptar(1120);
     }
 
     private void adaptar(double ancho) {
-        lateral.setPrefWidth(ancho < 1050 ? 220 : 248);
+        navegacion.setPrefWidth(248);
+        navegacion.setMinWidth(248);
+        navegacion.setMaxWidth(248);
         lateral.setPadding(new Insets(26, 16, 20, 16));
         contenido.setPadding(new Insets(ancho < 1050 ? 18 : 28));
     }
@@ -125,6 +135,9 @@ final class AppShell extends BorderPane {
         boton.setMaxWidth(Double.MAX_VALUE);
         boton.setAlignment(Pos.CENTER_LEFT);
         boton.setDisable(true);
+        boton.setWrapText(true);
+        boton.setMinHeight(64);
+        boton.setPrefHeight(64);
         botones.put(id, boton);
         lateral.getChildren().add(boton);
     }
@@ -164,7 +177,7 @@ final class AppShell extends BorderPane {
         info.setGraphic(RecursosUI.imagen("icons/navigation/about-white.png", 22, 22));
         var ilustracion = RecursosUI.imagen("illustrations/shared/sidebar-warehouse-truck.png", 216, 150);
         ilustracion.fitWidthProperty().bind(lateral.widthProperty().subtract(24));
-        ilustracion.visibleProperty().bind(heightProperty().greaterThan(700));
+        ilustracion.visibleProperty().bind(heightProperty().greaterThan(800));
         ilustracion.managedProperty().bind(ilustracion.visibleProperty());
         lateral.getChildren().add(lateral.getChildren().size() - 2, ilustracion);
         botones.get("registro").fire();

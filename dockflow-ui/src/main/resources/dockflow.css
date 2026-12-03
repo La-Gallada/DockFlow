@@ -1,5 +1,5 @@
 /* DockFlow: identidad original de Val; continuidad Premium M09. */
-.app-root { -fx-background-color: #f4f4f0; -fx-font-family: 'Segoe UI', sans-serif; -fx-font-size: 14px; -fx-text-fill: #254b43; }
+.app-root { -fx-background-color: #f4f4f0; -fx-font-family: 'Segoe UI'; -fx-font-size: 14px; -fx-text-fill: #254b43; }
 .label { -fx-text-fill: #254b43; }
 .sidebar { -fx-background-color: #0f6a62; -fx-spacing: 8px; }
 .brand { -fx-padding: 8px 0 28px 0; }
@@ -32,7 +32,7 @@
 .card { -fx-background-color: white; -fx-background-radius: 16px; -fx-border-color: #e0e6df; -fx-border-radius: 16px; -fx-border-width: 1px; -fx-padding: 22px; -fx-effect: dropshadow(gaussian, #5c6b5c18, 16, 0, 0, 4); }
 .card-icon { -fx-text-fill: #0f6a62; -fx-background-color: #e0f0e4; -fx-background-radius: 10px; -fx-padding: 3px 10px; -fx-font-size: 26px; }
 .card-title { -fx-text-fill: #254b43; -fx-font-size: 20px; -fx-font-weight: bold; }
-.card-help, .card-footnote { -fx-text-fill: #587568; -fx-font-size: 12px; }
+.card-help, .card-footnote { -fx-text-fill: #587568; -fx-font-size: 13px; }
 .field-label { -fx-text-fill: #254b43; -fx-font-size: 13px; -fx-font-weight: bold; }
 .field { -fx-background-color: #fbfbf8; -fx-text-fill: #254b43; -fx-prompt-text-fill: #587568; -fx-border-color: #d8ded6; -fx-border-radius: 8px; -fx-background-radius: 8px; -fx-padding: 10px 12px; -fx-font-size: 14px; }
 .field:focused { -fx-border-color: #147c72; -fx-background-color: white; }
@@ -81,4 +81,5 @@
 .cell-index { -fx-text-fill: #4e6a5f; -fx-font-size: 12px; -fx-font-weight: bold; }
 .cell-value { -fx-text-fill: #254b43; -fx-font-size: 16px; -fx-font-weight: bold; }
 .cell-flags { -fx-text-fill: #0f6a62; -fx-font-size: 11px; -fx-font-weight: bold; }
-.report-area { -fx-control-inner-background: #fbfbf8; -fx-border-color: #d8ded6; -fx-border-radius: 8px; -fx-font-family: 'Consolas', monospace; -fx-font-size: 13px; }
+.report-area { -fx-control-inner-background: #fbfbf8; -fx-border-color: #d8ded6; -fx-border-radius: 8px; -fx-font-family: 'Consolas'; -fx-font-size: 13px; }
+.sidebar-scroll, .sidebar-scroll > .viewport { -fx-background-color: #0f6a62; -fx-padding: 0; -fx-background-insets: 0; -fx-border-width: 0; }

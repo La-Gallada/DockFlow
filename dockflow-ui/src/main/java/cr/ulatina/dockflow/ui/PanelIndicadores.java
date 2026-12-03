@@ -6,7 +6,7 @@ import javafx.scene.control.Label;
 import javafx.scene.layout.*;
 
 /** Cuatro lecturas del mismo snapshot; ninguna métrica histórica inventada. */
-final class PanelIndicadores extends TilePane {
+final class PanelIndicadores extends GridPane {
     private final Label cantidad = valor("kpi-cantidad");
     private final Label libres = valor("kpi-libres");
     private final Label atendidos = valor("kpi-atendidos");
@@ -15,20 +15,32 @@ final class PanelIndicadores extends TilePane {
     PanelIndicadores() {
         setHgap(14);
         setVgap(14);
-        setPrefTileHeight(108);
+
         setMinWidth(0);
         getChildren().addAll(
                 tarjeta("En espera", cantidad, "vehículos en cola", "vehicles-waiting", "stat-cyan"),
                 tarjeta("Espacios libres", libres, "disponibles ahora", "free-spaces", "stat-violet"),
                 tarjeta("Atendidos", atendidos, "total de la sesión", "vehicles-served", "stat-orange"),
                 tarjeta("Capacidad", capacidad, "espacios del patio", "yard-capacity", "stat-teal"));
-        widthProperty().addListener((o, a, b) -> {
-            int columnas = b.doubleValue() >= 900 ? 4 : 2;
-            setPrefColumns(columnas);
-            setPrefTileWidth(Math.max(0, (b.doubleValue() - (columnas - 1) * getHgap()) / columnas));
-        });
+        adaptar(2);
+        widthProperty().addListener((o, a, b) -> adaptar(b.doubleValue() >= 900 ? 4 : 2));
     }
 
+    private int columnasActuales;
+    private void adaptar(int columnas) {
+        if (columnasActuales == columnas) return;
+        columnasActuales = columnas;
+        getColumnConstraints().clear();
+        for (int i = 0; i < columnas; i++) {
+            ColumnConstraints columna = new ColumnConstraints();
+            columna.setPercentWidth(100.0 / columnas);
+            getColumnConstraints().add(columna);
+        }
+        for (int i = 0; i < getChildren().size(); i++) {
+            setColumnIndex(getChildren().get(i), i % columnas);
+            setRowIndex(getChildren().get(i), i / columnas);
+        }
+    }
     private static Label valor(String id) {
         Label valor = new Label();
         valor.setId(id);
@@ -47,6 +59,8 @@ final class PanelIndicadores extends TilePane {
         tarjeta.getStyleClass().addAll("stat-card", clase);
         tarjeta.setAlignment(Pos.CENTER_LEFT);
         tarjeta.setMaxSize(Double.MAX_VALUE, Double.MAX_VALUE);
+        tarjeta.setMinWidth(0);
+        tarjeta.setPrefHeight(108);
         return tarjeta;
     }
 
