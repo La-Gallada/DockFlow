@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 600"><rect width="100%" height="100%" fill="white"/>
+<text x="20" y="10" dominant-baseline="text-before-edge" font-family="Segoe UI, sans-serif" font-size="35" font-weight="700" fill="#254b43">N = 3: los índices físicos no cambian</text>
+<text x="20" y="75" dominant-baseline="text-before-edge" font-family="Segoe UI, sans-serif" font-size="31" font-weight="700" fill="#254b43">1. Encolar A, B, C</text>
+<text x="470" y="65" dominant-baseline="text-before-edge" font-family="Segoe UI, sans-serif" font-size="26" font-weight="400" fill="#254b43">0</text>
+<rect x="410" y="100" width="170" height="75" rx="14" fill="#e0f0e4" stroke="#147c72" stroke-width="3"/>
+<text x="445" y="115" dominant-baseline="text-before-edge" font-family="Segoe UI, sans-serif" font-size="35" font-weight="700" fill="#254b43">A</text>
+<text x="660" y="65" dominant-baseline="text-before-edge" font-family="Segoe UI, sans-serif" font-size="26" font-weight="400" fill="#254b43">1</text>
+<rect x="600" y="100" width="170" height="75" rx="14" fill="#e0f0e4" stroke="#147c72" stroke-width="3"/>
+<text x="635" y="115" dominant-baseline="text-before-edge" font-family="Segoe UI, sans-serif" font-size="35" font-weight="700" fill="#254b43">B</text>
+<text x="850" y="65" dominant-baseline="text-before-edge" font-family="Segoe UI, sans-serif" font-size="26" font-weight="400" fill="#254b43">2</text>
+<rect x="790" y="100" width="170" height="75" rx="14" fill="#e0f0e4" stroke="#147c72" stroke-width="3"/>
+<text x="825" y="115" dominant-baseline="text-before-edge" font-family="Segoe UI, sans-serif" font-size="35" font-weight="700" fill="#254b43">C</text>
+<text x="1040" y="97" dominant-baseline="text-before-edge" font-family="Segoe UI, sans-serif" font-size="29" font-weight="700" fill="#254b43">F = 0, FIN = 0, n = 3</text>
+<text x="1040" y="142" dominant-baseline="text-before-edge" font-family="Segoe UI, sans-serif" font-size="29" font-weight="400" fill="#254b43">FIFO: A → B → C</text>
+<text x="20" y="230" dominant-baseline="text-before-edge" font-family="Segoe UI, sans-serif" font-size="31" font-weight="700" fill="#254b43">2. Atender A</text>
+<text x="470" y="220" dominant-baseline="text-before-edge" font-family="Segoe UI, sans-serif" font-size="26" font-weight="400" fill="#254b43">0</text>
+<rect x="410" y="255" width="170" height="75" rx="14" fill="#f4f4f0" stroke="#147c72" stroke-width="3"/>
+<text x="445" y="270" dominant-baseline="text-before-edge" font-family="Segoe UI, sans-serif" font-size="35" font-weight="700" fill="#254b43">libre</text>
+<text x="660" y="220" dominant-baseline="text-before-edge" font-family="Segoe UI, sans-serif" font-size="26" font-weight="400" fill="#254b43">1</text>
+<rect x="600" y="255" width="170" height="75" rx="14" fill="#e0f0e4" stroke="#147c72" stroke-width="3"/>
+<text x="635" y="270" dominant-baseline="text-before-edge" font-family="Segoe UI, sans-serif" font-size="35" font-weight="700" fill="#254b43">B</text>
+<text x="850" y="220" dominant-baseline="text-before-edge" font-family="Segoe UI, sans-serif" font-size="26" font-weight="400" fill="#254b43">2</text>
+<rect x="790" y="255" width="170" height="75" rx="14" fill="#e0f0e4" stroke="#147c72" stroke-width="3"/>
+<text x="825" y="270" dominant-baseline="text-before-edge" font-family="Segoe UI, sans-serif" font-size="35" font-weight="700" fill="#254b43">C</text>
+<text x="1040" y="252" dominant-baseline="text-before-edge" font-family="Segoe UI, sans-serif" font-size="29" font-weight="700" fill="#254b43">F = 1, FIN = 0, n = 2</text>
+<text x="1040" y="297" dominant-baseline="text-before-edge" font-family="Segoe UI, sans-serif" font-size="29" font-weight="400" fill="#254b43">FIFO: B → C</text>
+<text x="20" y="385" dominant-baseline="text-before-edge" font-family="Segoe UI, sans-serif" font-size="31" font-weight="700" fill="#254b43">3. Encolar D</text>
+<text x="470" y="375" dominant-baseline="text-before-edge" font-family="Segoe UI, sans-serif" font-size="26" font-weight="400" fill="#254b43">0</text>
+<rect x="410" y="410" width="170" height="75" rx="14" fill="#e0f0e4" stroke="#b86a4c" stroke-width="3"/>
+<text x="445" y="425" dominant-baseline="text-before-edge" font-family="Segoe UI, sans-serif" font-size="35" font-weight="700" fill="#254b43">D</text>
+<text x="660" y="375" dominant-baseline="text-before-edge" font-family="Segoe UI, sans-serif" font-size="26" font-weight="400" fill="#254b43">1</text>
+<rect x="600" y="410" width="170" height="75" rx="14" fill="#e0f0e4" stroke="#147c72" stroke-width="3"/>
+<text x="635" y="425" dominant-baseline="text-before-edge" font-family="Segoe UI, sans-serif" font-size="35" font-weight="700" fill="#254b43">B</text>
+<text x="850" y="375" dominant-baseline="text-before-edge" font-family="Segoe UI, sans-serif" font-size="26" font-weight="400" fill="#254b43">2</text>
+<rect x="790" y="410" width="170" height="75" rx="14" fill="#e0f0e4" stroke="#147c72" stroke-width="3"/>
+<text x="825" y="425" dominant-baseline="text-before-edge" font-family="Segoe UI, sans-serif" font-size="35" font-weight="700" fill="#254b43">C</text>
+<text x="1040" y="407" dominant-baseline="text-before-edge" font-family="Segoe UI, sans-serif" font-size="29" font-weight="700" fill="#254b43">F = 1, FIN = 1, n = 3</text>
+<text x="1040" y="452" dominant-baseline="text-before-edge" font-family="Segoe UI, sans-serif" font-size="29" font-weight="400" fill="#254b43">FIFO: B → C → D</text>
+<path d="M905,540 L490,540" stroke="#b86a4c" stroke-width="5"/><polygon points="490,540 504.9189035521363,531.8497658437285 504.9189035521363,548.1502341562715" fill="#b86a4c"/>
+<text x="500" y="556" dominant-baseline="text-before-edge" font-family="Segoe UI, sans-serif" font-size="28" font-weight="400" fill="#254b43">Siguiente índice: (i + 1) mod 3; de 2 vuelve a 0</text>
+</svg>

@@ -145,3 +145,12 @@ Interfaz §5 todavía NO CUMPLE como producto; especificación verificable en
 Criterios M08: 1–6 y 8 con evidencia técnica; 7 PASS tras M08-HF01 con doclint completo y -Werror sin advertencias; 9 notas preparadas para
 revisión;10 aceptación E2 PENDIENTE. Ver TRASPASO_BACKEND.md para estados exactos.
 No confundir la sonda temporal externa con interfaz productiva ni aceptación gráfica.
+
+## 12. Estado documental M13 (prevalece sobre §11)
+
+M12 integrado implementa las seis vistas y RF-01 a RF-06 con evidencia técnica.
+La matriz vigente de implementación, esperado/obtenido, pruebas y límites está en
+[docs/tecnico/MATRIZ_PRUEBAS](../tecnico/MATRIZ_PRUEBAS.md). M13 prepara documento
+completo de cinco páginas y selección de capturas. No sustituye aceptación docente
+ni humana: R-12/R-13 y créditos nominales siguen abiertos. No se declara M08 cerrado
+ni M14/M15 ejecutados. Los estados anteriores se conservan como registro histórico.

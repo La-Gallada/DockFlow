@@ -1,5 +1,20 @@
 # Compilación reproducible — evidencia histórica y actualización M06
 
+## Estado vigente de arranque
+
+La UI está implementada; las referencias a ausencia de clase gráfica en M03 son
+históricas. M12 verificó arranque real y cierre normal mediante `javafx:run`.
+Desde la raíz, instalar core y luego ejecutar UI:
+
+```powershell
+.\mvnw.cmd -B -ntp -pl dockflow-core -am install
+.\mvnw.cmd -pl dockflow-ui javafx:run
+```
+
+No añadir `-am` al segundo comando. Resultados actuales y límites en
+[ACEPTACION_GRAFICA_M12](planning/ACEPTACION_GRAFICA_M12.md); documentación
+académica en [M13](tecnico/README.md).
+
 Validación local: 2026-12-02. M02 está integrado mediante PR #2, merge
 `9c3468a8bbbba0fcf573fc28cde751bb3f53eac3`. La versión M02 de este documento
 permanece en ese commit. M03 conserva el wrapper y la política de finales de línea.

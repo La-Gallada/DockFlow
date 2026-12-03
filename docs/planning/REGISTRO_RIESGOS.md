@@ -134,3 +134,13 @@ M08-HF01 resuelve el pendiente de 52 advertencias: JavaDoc completo con -Werror
 PASS, cero advertencias. Criterio 7 PASS; dos constructores equivalentes autorizados
 expresamente, sin cambios de comportamiento (26 clases idénticas con -g:none).
 Los riesgos docentes, administrativos y la aceptación propia de E2 siguen abiertos.
+## 9. Revisión documental M13
+
+La implementación gráfica M12 está integrada y documentada; los hallazgos que
+afirmaban ausencia de UI describen antecedentes, no el producto actual. Véanse
+ACEPTACION_GRAFICA_M12 y [matriz M13](../tecnico/MATRIZ_PRUEBAS.md). H-08 dispone
+de documento, matriz y selección de evidencias para revisión; no implica aceptación
+académica. R-12/R-13 permanecen abiertos. R-05 conserva créditos nominales y
+consentimiento pendientes; se mantiene la contribución gráfica original de Val.
+El documento completo ocupa cinco páginas; confirmar admisión de complementos
+y volver a paginar después de completar los datos nominales. M14/M15 no iniciados.
