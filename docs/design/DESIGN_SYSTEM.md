@@ -102,3 +102,24 @@ la consulta. Un rechazo de simulación no invalida por consumir un candidato.
 Mantener tarjetas blancas, verde lateral, crema, terracota y sombras discretas.
 No introducir modo oscuro, glassmorphism, neones, tipografía externa ni decoración
 que sustituya datos o dificulte la explicación de la cola circular.
+
+## Aplicación en M09
+
+Sidebar248 px en todos los tamaños, con desplazamiento propio sólo cuando la
+altura lo exige. Header contextual y contenido con ancho máximo1480; padding18
+en ventana estrecha y28 en amplia. KPI en4 columnas desde900 px de contenido,
+en2 por debajo; formulario/resumen en57%/43% desde840 px, apilados por debajo.
+La ilustración superior se oculta hasta superar1200 px de ventana; la inferior
+requiere más de800 px de altura. Mensaje global independiente de ambos scrolls.
+
+Segoe UI declarada como familia única compatible con CSS JavaFX; si no existe,
+JavaFX resolverá su fuente de sistema. La sonda Windows verifica Segoe UI real.
+Títulos30/20, KPI32, cuerpo/campos14, ayuda13, etiquetas13. Mensajes y errores13/12.
+Sidebar usa verde profundo y selección verde principal, forma geométrica nativa
+blanca/terracota, iconos blancos y textos. Se preserva el fondo crema y el botón
+terracota accesible; foco explícito en navegación, campos, tabla y acciones.
+
+Los estilos input-frame/input-focused/invalid visualizan foco o errores emitidos
+por el servicio. No se muestra un éxito de validación antes de registrar. La
+revisión de contraste usa pares de texto definidos; no acredita lector de pantalla
+ni todos los entornos gráficos. No se han generado imágenes nuevas.

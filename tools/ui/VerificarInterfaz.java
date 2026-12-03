@@ -57,14 +57,26 @@ public final class VerificarInterfaz {
         return (TextField) nodes().stream().filter(n -> id.equals(n.getId())).findFirst().orElseThrow();
     }
 
-    private static TabPane tabs() {
-        return nodes().stream().filter(TabPane.class::isInstance).map(TabPane.class::cast).findFirst().orElseThrow();
-    }
-
     private static void tab(int index) throws Exception {
-        fx(() -> { tabs().getSelectionModel().select(index); return null; });
+        String[] rutas = {"registro", "arreglo", "simulacion", "historial"};
+        fx(() -> {
+            ((ToggleButton)nodes().stream().filter(n -> ("nav-" + rutas[index]).equals(n.getId())).findFirst().orElseThrow()).fire();
+            return null;
+        });
     }
 
+    private static Label label(String id) {
+        return (Label)nodes().stream().filter(n -> id.equals(n.getId())).findFirst().orElseThrow();
+    }
+
+    private static TableView<?> fifo() {
+        return (TableView<?>)nodes().stream().filter(n -> "tabla-fifo".equals(n.getId())).findFirst().orElseThrow();
+    }
+
+    private static String inputs() {
+        return String.join("|", field("PLACA").getText(), field("TRANSPORTISTA").getText(),
+                field("MERCANCIA").getText(), field("HORA_LLEGADA").getText(), field("MUELLE").getText());
+    }
     private static void press(String text) throws Exception {
         fx(() -> { button(text).fire(); return null; });
     }
@@ -222,13 +234,95 @@ public final class VerificarInterfaz {
                 fx(() -> { stage.setWidth(size[0]); stage.setHeight(size[1]); return null; });
                 for (int index=0;index<4;index++) {
                     tab(index); capture("size-"+size[0]+"-tab-"+index);
-                    check("estado global visible "+size[0]+"x"+size[1]+" pestaña "+index,fx(VerificarInterfaz::globalVisible));
+                    check("estado global visible "+size[0]+"x"+size[1]+" vista "+index,fx(VerificarInterfaz::globalVisible));
                 }
             }
             tab(0); fx(() -> { button("Registrar vehículo").requestFocus(); return null; });
             capture("08-foco");
             check("botón con borde de foco explícito",fx(() -> button("Registrar vehículo").isFocused()
                     && button("Registrar vehículo").getBorder()!=null && !button("Registrar vehículo").getBorder().getStrokes().isEmpty()));
+            // M09 añade cobertura sin retirar ninguna de las 35 condiciones de HF01.
+            check("M09 navegación única sin pestañas", fx(() -> nodes().stream().noneMatch(TabPane.class::isInstance)));
+            check("M09 rutas futuras deshabilitadas explícitamente", fx(() -> nodes().stream()
+                    .filter(n -> "nav-turnos".equals(n.getId()) || "nav-configuracion".equals(n.getId()))
+                    .allMatch(n -> n.isDisabled() && ((ToggleButton)n).getText().contains("Disponible en"))));
+            String persisted = fx(VerificarInterfaz::snapshot);
+            fx(() -> { field("PLACA").setText("BORRADOR"); field("TRANSPORTISTA").setText("  Transportista sin enviar  "); return null; });
+            String rawInputs = fx(VerificarInterfaz::inputs);
+            for (int index : new int[]{1,2,3,0}) {
+                tab(index);
+                check("M09 navegación conserva snapshot vista " + index, fx(() -> snapshot().equals(persisted)));
+            }
+            check("M09 formulario rechazado y errores persisten al navegar", fx(() -> inputs().equals(rawInputs)
+                    && nodes().stream().filter(n -> n instanceof Label l && n.getStyleClass().contains("field-error") && !l.getText().isEmpty()).count()==5));
+            check("M09 FIFO sin ordenación ni reordenación", fx(() -> fifo().getColumns().stream().allMatch(c -> !c.isSortable() && !c.isReorderable())));
+            check("M09 filas FIFO y turnos del snapshot", fx(() -> fifo().getItems().size()==2
+                    && fifo().getColumns().get(0).getCellData(0).equals("1") && fifo().getColumns().get(0).getCellData(1).equals("2")
+                    && fifo().getColumns().get(1).getCellData(0).equals("DF-001") && fifo().getColumns().get(1).getCellData(1).equals("DF-002")));
+            search("DF-001"); tab(0); press("Consultar frente");
+            check("M09 consultar frente conserva patio y búsqueda", fx(() -> snapshot().equals(persisted) && highlights()==1
+                    && label("consulta-frente").getText().contains("DF-001") && message().getText().contains("OK")));
+            capture("m09-06-consulta-frente");
+            register("QA-090");
+            check("M09 cuatro KPI simultáneos", fx(() -> label("kpi-cantidad").getText().equals("3") && label("kpi-libres").getText().equals("5")
+                    && label("kpi-atendidos").getText().equals("0") && label("kpi-capacidad").getText().equals("8")));
+            check("M09 éxito limpia entrada, errores y consulta y enfoca placa", fx(() -> inputs().equals("||||") && field("PLACA").isFocused()
+                    && label("consulta-frente").getText().isEmpty() && nodes().stream().filter(n -> n instanceof Label && n.getStyleClass().contains("field-error"))
+                    .allMatch(n -> ((Label)n).getText().isEmpty())));
+            check("M09 todas las imágenes cargadas y proporcionadas", fx(() -> nodes().stream().filter(javafx.scene.image.ImageView.class::isInstance)
+                    .map(javafx.scene.image.ImageView.class::cast).allMatch(i -> i.isPreserveRatio() && i.getImage()!=null && !i.getImage().isError() && i.getImage().getWidth()>0)));
+            check("M09 caché comparte imagen del almacén", fx(() -> {
+                var images=nodes().stream().filter(javafx.scene.image.ImageView.class::isInstance).map(javafx.scene.image.ImageView.class::cast)
+                    .filter(i -> i.getImage().getUrl().contains("sidebar-warehouse-truck")).map(javafx.scene.image.ImageView::getImage).toList();
+                return images.size()==2 && images.get(0)==images.get(1);
+            }));
+            fx(() -> { stage.setWidth(1366); stage.setHeight(768); return null; });
+            tab(0); capture("m09-02-registro-con-vehiculos");
+            register("QA-090"); capture("m09-04-placa-duplicada");
+            reset(true); tab(0); press("Consultar frente");
+            check("M09 consulta vacía contractual", fx(() -> message().getText().contains("COLA_VACIA") && label("consulta-frente").getText().contains("COLA_VACIA")));
+            check("M09 resumen vacío y último menos uno", fx(() -> label("resumen-estado").getText().equals("LLENA: No   ·   VACÍA: Sí")
+                    && label("resumen-ultimo").getText().contains("−1") && fifo().getItems().isEmpty()));
+            check("M09 placeholder FIFO claro", fx(() -> ((Label)fifo().getPlaceholder()).getText().contains("No hay vehículos en espera")));
+            capture("m09-01-registro-inicial");
+            tab(2); press("Cargar demostración"); tab(0);
+            check("M09 resumen lleno frente igual fin sin confusión", fx(() -> label("resumen-estado").getText().equals("LLENA: Sí   ·   VACÍA: No")
+                    && label("resumen-frente").getText().equals(label("resumen-fin").getText()) && label("kpi-cantidad").getText().equals("8")));
+            register("QA-099"); capture("m09-05-cola-llena");
+            search("DF-001");
+            fx(() -> { stage.setWidth(1366); stage.setHeight(768); return null; });
+            capture("m09-07-sidebar-navegacion");
+            tab(0); press("Consultar frente"); capture("m09-08-estado-global");
+            fx(() -> { field("PLACA").clear(); field("TRANSPORTISTA").clear(); field("MERCANCIA").clear(); field("HORA_LLEGADA").clear();
+                field("MUELLE").clear(); button("Registrar vehículo").fire(); return null; });
+            capture("m09-03-formulario-errores");
+            for (int[] size : new int[][]{{900,620},{1120,720},{1366,768},{1920,1080}}) {
+                fx(() -> { stage.setWidth(size[0]); stage.setHeight(size[1]); return null; });
+                tab(0); capture("m09-ventana-"+size[0]);
+                check("M09 fases pendientes legibles " + size[0], fx(() -> nodes().stream()
+                    .filter(n -> "nav-turnos".equals(n.getId()) || "nav-configuracion".equals(n.getId()))
+                    .allMatch(n -> n.lookup(".text") instanceof javafx.scene.text.Text t && t.getText().contains("Disponible en"))));
+                check("M09 sin desbordamiento horizontal " + size[0], fx(() -> {
+                    ScrollPane scroll=(ScrollPane)nodes().stream().filter(n -> "contenido-scroll".equals(n.getId())).findFirst().orElseThrow();
+                    return scroll.getContent().getBoundsInLocal().getWidth() <= scroll.getViewportBounds().getWidth()+1;
+                }));
+                check("M09 errores sin recorte vertical " + size[0], fx(() -> nodes().stream()
+                    .filter(n -> n instanceof Label && n.getStyleClass().contains("field-error"))
+                    .map(Label.class::cast).allMatch(l -> l.getHeight()+1>=l.prefHeight(l.getWidth()))));
+            }
+            check("M09 tipografía de sistema Segoe UI resuelta", fx(() -> label("titulo-vista").getFont().getFamily().equals("Segoe UI")));
+            reset(true); register("QA-101"); register("QA-102"); register("QA-103");
+            press("Consultar frente");
+            fx(() -> { stage.setWidth(1448); stage.setHeight(1086); return null; });
+            tab(0); capture("m09-comparacion-mockup-1448");
+            fx(() -> { stage.setWidth(1920); stage.setHeight(1080); return null; });
+            tab(0); capture("m09-registro-1920-con-vehiculos");
+            fx(() -> { ((ScrollPane)nodes().stream().filter(n -> "contenido-scroll".equals(n.getId())).findFirst().orElseThrow()).setVvalue(1); return null; });
+            capture("m09-tabla-fifo-detalle");
+            check("M09 tabla y mensaje accesibles al desplazar", fx(() -> {
+                Bounds b=fifo().localToScene(fifo().getBoundsInLocal());
+                return b.getMaxY()<=stage.getScene().getHeight() && globalVisible();
+            }));
         } finally {
             if (stage != null) fx(() -> { stage.close(); return null; });
             Platform.exit();

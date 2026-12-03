@@ -45,3 +45,19 @@ No introducir hilos que muten el servicio, validaciones paralelas, datos fictici
 presentados como reales ni nuevas dependencias gráficas innecesarias. No merge,
 tags ni publicación de adjuntos privados sin autorización. El PR de HF01 sirve
 para revisión e integración futura, no acredita por sí solo cierre M08.
+
+## Autorización paralela M09
+
+El 2026-12-03 el director confirmó explícitamente: «Sí, autorizo M09 en paralelo».
+Se autorizó partir de `fc6025201d1719595127fe9ad9c38164a7c86011`, crear una rama
+separada y mantener PR #9 limitado a HF01 y M08 abierto. Rama resultante:
+`ui/astra-m09-shell-registro`. La revisión técnica de M08 no sustituye aceptación
+personal de E2 ni autorización de cierre. No se autoriza M10 por esta decisión.
+
+M09 materializa shell, recursos utilizados, header/KPI, registro, resumen/FIFO
+y consulta del frente según el alcance específico aprobado para esta fase.
+El PR de continuación apunta a main para ejecutar el workflow existente, que
+sólo admite PR hacia main. Durante el trabajo, el PR #9 fue fusionado externamente
+a main (ced9bd4,2026-12-03 a09:28 hora de Costa Rica). Astra no ejecutó esa
+fusión. El PR #10 de M09 presenta ahora sólo su continuación frente a main.
+Esta observación no sustituye aceptación humana ni declara cerrado M08.
