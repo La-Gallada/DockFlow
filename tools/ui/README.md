@@ -3,7 +3,7 @@
 Estas herramientas no forman parte del runtime ni de las429 pruebas JUnit.
 No sustituyen aceptación humana ni implementan otra interfaz.
 
-## Regresión gráfica HF01 (Windows)
+## Regresión gráfica HF01 + M09 (Windows)
 
 Requiere escritorio disponible, JDK21 y caché/dependencias Maven normales.
 Desde la raíz, usando rutas elegidas por el ejecutor:
@@ -13,15 +13,16 @@ Desde la raíz, usando rutas elegidas por el ejecutor:
 ```
 
 Opcional: `-MavenRepository RUTA_CACHE`. La sonda compila y arranca la aplicación
-real; acciona Button.fire(), escribe TextField y selecciona Tab en el hilo FX.
+real; acciona Button.fire(), escribe TextField y navega mediante ToggleButton en el hilo FX.
 No usa reflexión ni muta el servicio directamente. Cierra la ventana al terminar.
-Comprueba35 condiciones: búsqueda y vuelta física, mutaciones/rechazos,
-cancelación/confirmación, mensajes globales en4 pestañas×4 tamaños, errores y foco.
-Captura24 escenas PNG y escribe resultados y logs externos. Las dimensiones de
+Comprueba67 condiciones: preserva las35 semánticas de HF01 adaptadas a4 vistas,
+y añade32 sobre navegación persistente, formulario/errores, KPI, consulta del
+frente, orden FIFO, imágenes/caché, tipografía, rutas pendientes y dimensiones.
+Captura39 escenas PNG y escribe resultados y logs externos. Las dimensiones de
 ventana incluyen decoraciones del sistema; PNG representa el área de escena.
 
 La sonda automatizada no demuestra navegación manual completa, compatibilidad
-gráfica Linux, lector de pantalla ni CP-01..04 a capacidad3. Los35 resultados se
+gráfica Linux, lector de pantalla ni CP-01..04 a capacidad3. Los67 resultados se
 reportan aparte de JUnit. El runner propaga errores, no convierte FAIL en PASS.
 
 ## Recursos V07
