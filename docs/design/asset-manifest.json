@@ -1460,5 +1460,100 @@
     }
   ],
   "staged_bytes": 945476,
-  "production_bytes": 1499083
+  "production_bytes": 1499083,
+  "application_identity": {
+    "source": "Geometría nativa de AppShell, identidad original de Val",
+    "authorization": "Ampliación explícita de M12: icono oficial",
+    "palette": [
+      "#147c72",
+      "#f4f4f0",
+      "#b86a4c"
+    ],
+    "files": [
+      {
+        "path": "dockflow-ui/src/main/resources/branding/dockflow-icon-512.png",
+        "size": [
+          512,
+          512
+        ],
+        "bytes": 12294,
+        "sha256": "82ee7e73f0c9b3539a993569b80e2ed0cef1cec7eb928932cd6ce6f1184009d5",
+        "usage": "Stage.getIcons desde classpath"
+      },
+      {
+        "path": "dockflow-ui/src/main/resources/branding/dockflow-icon-256.png",
+        "size": [
+          256,
+          256
+        ],
+        "bytes": 6273,
+        "sha256": "c3833042fc0c3e218a6bb954c0a138779aa531d618480e8fea1ffb1060fa50a5",
+        "usage": "Stage.getIcons desde classpath"
+      },
+      {
+        "path": "dockflow-ui/src/main/resources/branding/dockflow-icon-128.png",
+        "size": [
+          128,
+          128
+        ],
+        "bytes": 3486,
+        "sha256": "079b5487dfe122123863b44a4f42e638a5e34f50819d7ed6f2ece89f7ccd8e93",
+        "usage": "Stage.getIcons desde classpath"
+      },
+      {
+        "path": "dockflow-ui/src/main/resources/branding/dockflow-icon-64.png",
+        "size": [
+          64,
+          64
+        ],
+        "bytes": 2004,
+        "sha256": "17ef20bed2910e02a674f579310a9de66b3d628114faf6b380fe282f7c690fd4",
+        "usage": "Stage.getIcons desde classpath"
+      },
+      {
+        "path": "dockflow-ui/src/main/resources/branding/dockflow-icon-48.png",
+        "size": [
+          48,
+          48
+        ],
+        "bytes": 1571,
+        "sha256": "4afa68effed10d5137946cfa8093ab070a4b17c1a5536d6ff1c60ee250b8e50e",
+        "usage": "Stage.getIcons desde classpath"
+      },
+      {
+        "path": "dockflow-ui/src/main/resources/branding/dockflow-icon-32.png",
+        "size": [
+          32,
+          32
+        ],
+        "bytes": 1166,
+        "sha256": "364bc3b40eca40a6bc5987fc38d67c1e955d4e1a91152ad80a471b6d9bb4fce8",
+        "usage": "Stage.getIcons desde classpath"
+      },
+      {
+        "path": "dockflow-ui/src/main/resources/branding/dockflow-icon-16.png",
+        "size": [
+          16,
+          16
+        ],
+        "bytes": 630,
+        "sha256": "c772692b36b02426ba3b8ebc5db8aba9318c8216799fc91364b604328f666040",
+        "usage": "Stage.getIcons desde classpath"
+      },
+      {
+        "path": "dockflow-ui/src/main/resources/branding/dockflow.ico",
+        "sizes": [
+          16,
+          32,
+          48,
+          64,
+          128,
+          256
+        ],
+        "bytes": 15568,
+        "sha256": "4170e4c047768ecb81c8b10f366de07f76f3e499eb31b1fbe380e4669fb46924",
+        "usage": "Reservado para jpackage M15; no implica empaquetado nativo realizado"
+      }
+    ]
+  }
 }
