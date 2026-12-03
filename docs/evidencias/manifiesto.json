@@ -1,0 +1,242 @@
+{
+  "candidato": "d9f4c79b85beed0761495eb25a9f5f4d483d750b",
+  "main_integrado": "46fd63064e2fd6a9267f5d227778b7778d11d57b",
+  "sha256_zip_privado": "56803e0ee7a265c1d6d79f0c9a36ffe17c70d91e7568b5e1a81b66c5eea8a50c",
+  "total_capturas_revisadas": 212,
+  "metodo_revision": "Inspección del conjunto en nueve hojas de contacto privadas y revisión individual de la selección a resolución original.",
+  "seleccion": [
+    {
+      "commit": "d9f4c79b85beed0761495eb25a9f5f4d483d750b",
+      "tipo": "captura real JavaFX del árbol candidato registrado en commit",
+      "escenario": "m09 registro 1920 con vehiculos",
+      "sha256": "d15c29581f27309f67008055d7d9c42a92d0ff1def6ea77ab8ba371b236ace97",
+      "bytes": 567576,
+      "capturada_utc": "2026-12-03T19:01:56.816119+00:00",
+      "resolucion_real_png": [
+        1904,
+        1041
+      ],
+      "origen_zip": "despues/m09-registro-1920-con-vehiculos.png",
+      "archivo": "capturas/01-registro.png",
+      "revision_privacidad": "Escena o diálogo JavaFX sin escritorio, rutas, cuentas ni datos personales visibles; datos ficticios."
+    },
+    {
+      "commit": "d9f4c79b85beed0761495eb25a9f5f4d483d750b",
+      "tipo": "captura real JavaFX del árbol candidato registrado en commit",
+      "escenario": "m10 capacidad8 premium",
+      "sha256": "c7efc27c234463a36ff187ef2be52c10dacf260355439dff4b8d09be67b82cd4",
+      "bytes": 549793,
+      "capturada_utc": "2026-12-03T19:02:04.882338+00:00",
+      "resolucion_real_png": [
+        1432,
+        1047
+      ],
+      "origen_zip": "despues/m10-capacidad8-premium.png",
+      "archivo": "capturas/02-arreglo.png",
+      "revision_privacidad": "Escena o diálogo JavaFX sin escritorio, rutas, cuentas ni datos personales visibles; datos ficticios."
+    },
+    {
+      "commit": "d9f4c79b85beed0761495eb25a9f5f4d483d750b",
+      "tipo": "captura real JavaFX del árbol candidato registrado en commit",
+      "escenario": "m10 cp01 llena",
+      "sha256": "246262d3ef7edc99a15b7beb9445a231a81fdfb988d32c62ef095d0bc1cc2366",
+      "bytes": 634301,
+      "capturada_utc": "2026-12-03T19:01:57.950966+00:00",
+      "resolucion_real_png": [
+        1432,
+        1047
+      ],
+      "origen_zip": "despues/m10-cp01-llena.png",
+      "archivo": "capturas/03-cp01-llena.png",
+      "revision_privacidad": "Escena o diálogo JavaFX sin escritorio, rutas, cuentas ni datos personales visibles; datos ficticios."
+    },
+    {
+      "commit": "d9f4c79b85beed0761495eb25a9f5f4d483d750b",
+      "tipo": "captura real JavaFX del árbol candidato registrado en commit",
+      "escenario": "m10 cp02 reutilizacion",
+      "sha256": "ab62ad550b93f992eced3dc9ffa4197b1dc05e3b8ce1ea184ab58a1d5085c617",
+      "bytes": 634368,
+      "capturada_utc": "2026-12-03T19:01:58.284659+00:00",
+      "resolucion_real_png": [
+        1432,
+        1047
+      ],
+      "origen_zip": "despues/m10-cp02-reutilizacion.png",
+      "archivo": "capturas/04-cp02-reutilizacion.png",
+      "revision_privacidad": "Escena o diálogo JavaFX sin escritorio, rutas, cuentas ni datos personales visibles; datos ficticios."
+    },
+    {
+      "commit": "d9f4c79b85beed0761495eb25a9f5f4d483d750b",
+      "tipo": "captura real JavaFX del árbol candidato registrado en commit",
+      "escenario": "m10 cp02 fifo",
+      "sha256": "5f330a11fffca955a3fe805c2865c2ad124ad8ed6e34314e486677d1f216ad99",
+      "bytes": 611883,
+      "capturada_utc": "2026-12-03T19:01:58.579253+00:00",
+      "resolucion_real_png": [
+        1432,
+        1047
+      ],
+      "origen_zip": "despues/m10-cp02-fifo.png",
+      "archivo": "capturas/05-cp02-fifo.png",
+      "revision_privacidad": "Escena o diálogo JavaFX sin escritorio, rutas, cuentas ni datos personales visibles; datos ficticios."
+    },
+    {
+      "commit": "d9f4c79b85beed0761495eb25a9f5f4d483d750b",
+      "tipo": "captura real JavaFX del árbol candidato registrado en commit",
+      "escenario": "m10 cp03 historial",
+      "sha256": "e1d899691dbaabe93efaa2b16ddaa05b3d9ac22d1f72cb8d2e8b2f88a17f0b9d",
+      "bytes": 500267,
+      "capturada_utc": "2026-12-03T19:02:00.188516+00:00",
+      "resolucion_real_png": [
+        1432,
+        1047
+      ],
+      "origen_zip": "despues/m10-cp03-historial.png",
+      "archivo": "capturas/06-cp03-historial.png",
+      "revision_privacidad": "Escena o diálogo JavaFX sin escritorio, rutas, cuentas ni datos personales visibles; datos ficticios."
+    },
+    {
+      "commit": "d9f4c79b85beed0761495eb25a9f5f4d483d750b",
+      "tipo": "captura real JavaFX del árbol candidato registrado en commit",
+      "escenario": "m10 cp04 cinco vueltas",
+      "sha256": "c98aa8fc7c7e68f262fa76572c414aef778d46764f706fa1c1e49ef9b781bad9",
+      "bytes": 624576,
+      "capturada_utc": "2026-12-03T19:02:01.126865+00:00",
+      "resolucion_real_png": [
+        1432,
+        1047
+      ],
+      "origen_zip": "despues/m10-cp04-cinco-vueltas.png",
+      "archivo": "capturas/07-cp04-vueltas.png",
+      "revision_privacidad": "Escena o diálogo JavaFX sin escritorio, rutas, cuentas ni datos personales visibles; datos ficticios."
+    },
+    {
+      "commit": "d9f4c79b85beed0761495eb25a9f5f4d483d750b",
+      "tipo": "captura real JavaFX del árbol candidato registrado en commit",
+      "escenario": "m12 size 1920 simulacion",
+      "sha256": "1ca8755a97850ccda85c2f6db5d96f1e1a00d6b48b6cb8a27610e69f7059555a",
+      "bytes": 600667,
+      "capturada_utc": "2026-12-03T19:02:31.837599+00:00",
+      "resolucion_real_png": [
+        1904,
+        1041
+      ],
+      "ventana_solicitada": [
+        1920,
+        1080
+      ],
+      "origen_zip": "despues/m12-size-1920-simulacion.png",
+      "archivo": "capturas/08-simulacion.png",
+      "revision_privacidad": "Escena o diálogo JavaFX sin escritorio, rutas, cuentas ni datos personales visibles; datos ficticios."
+    },
+    {
+      "commit": "d9f4c79b85beed0761495eb25a9f5f4d483d750b",
+      "tipo": "captura real JavaFX del árbol candidato registrado en commit",
+      "escenario": "m11 09 turnos frente",
+      "sha256": "285ba70b874fb1970f3c0e516b2a14f56c68e810f412ae20b3e4b0af82b47825",
+      "bytes": 404125,
+      "capturada_utc": "2026-12-03T19:02:11.165339+00:00",
+      "resolucion_real_png": [
+        1350,
+        729
+      ],
+      "origen_zip": "despues/m11-09-turnos-frente.png",
+      "archivo": "capturas/09-turnos.png",
+      "revision_privacidad": "Escena o diálogo JavaFX sin escritorio, rutas, cuentas ni datos personales visibles; datos ficticios."
+    },
+    {
+      "commit": "d9f4c79b85beed0761495eb25a9f5f4d483d750b",
+      "tipo": "captura real JavaFX del árbol candidato registrado en commit",
+      "escenario": "m12 size 1920 configuracion",
+      "sha256": "dbb19f999f183eec24b3c896dbb9174ae3c7b54e98226a8d39bf076662c3e738",
+      "bytes": 560542,
+      "capturada_utc": "2026-12-03T19:02:33.707433+00:00",
+      "resolucion_real_png": [
+        1904,
+        1041
+      ],
+      "ventana_solicitada": [
+        1920,
+        1080
+      ],
+      "origen_zip": "despues/m12-size-1920-configuracion.png",
+      "archivo": "capturas/10-configuracion.png",
+      "revision_privacidad": "Escena o diálogo JavaFX sin escritorio, rutas, cuentas ni datos personales visibles; datos ficticios."
+    },
+    {
+      "commit": "d9f4c79b85beed0761495eb25a9f5f4d483d750b",
+      "tipo": "captura real JavaFX del árbol candidato registrado en commit",
+      "escenario": "m10 capacidad1 coincidencia",
+      "sha256": "29a9a009225c438e5a2b9abc330c55f8ea3114608a6369c9fa919e2d6e8df46d",
+      "bytes": 634926,
+      "capturada_utc": "2026-12-03T19:02:01.498912+00:00",
+      "resolucion_real_png": [
+        1432,
+        1047
+      ],
+      "origen_zip": "despues/m10-capacidad1-coincidencia.png",
+      "archivo": "capturas/11-capacidad-uno.png",
+      "revision_privacidad": "Escena o diálogo JavaFX sin escritorio, rutas, cuentas ni datos personales visibles; datos ficticios."
+    },
+    {
+      "commit": "d9f4c79b85beed0761495eb25a9f5f4d483d750b",
+      "tipo": "captura real JavaFX del árbol candidato registrado en commit",
+      "escenario": "m10 capacidad20",
+      "sha256": "a42ac4682f44168a0f819b08ddec6822b0c762c04c4de023b460c294c93aa0d1",
+      "bytes": 705753,
+      "capturada_utc": "2026-12-03T19:02:02.585047+00:00",
+      "resolucion_real_png": [
+        1432,
+        1047
+      ],
+      "origen_zip": "despues/m10-capacidad20.png",
+      "archivo": "capturas/12-capacidad-veinte.png",
+      "revision_privacidad": "Escena o diálogo JavaFX sin escritorio, rutas, cuentas ni datos personales visibles; datos ficticios."
+    },
+    {
+      "commit": "d9f4c79b85beed0761495eb25a9f5f4d483d750b",
+      "tipo": "captura real JavaFX del árbol candidato registrado en commit",
+      "escenario": "m09 03 formulario errores",
+      "sha256": "283349ed43a572b1d8dc426f1882a8f31cf2d76c68e8dbebf421a7eb23ec76a5",
+      "bytes": 392519,
+      "capturada_utc": "2026-12-03T19:01:54.910865+00:00",
+      "resolucion_real_png": [
+        1350,
+        729
+      ],
+      "origen_zip": "despues/m09-03-formulario-errores.png",
+      "archivo": "capturas/13-validacion.png",
+      "revision_privacidad": "Escena o diálogo JavaFX sin escritorio, rutas, cuentas ni datos personales visibles; datos ficticios."
+    },
+    {
+      "commit": "d9f4c79b85beed0761495eb25a9f5f4d483d750b",
+      "tipo": "captura real JavaFX del árbol candidato registrado en commit",
+      "escenario": "m11 06 dataset agotado",
+      "sha256": "14096ca4489a67de62e7587a44e2b8862d1ede2f91da4bd596e7abcd7d19a26e",
+      "bytes": 415409,
+      "capturada_utc": "2026-12-03T19:02:07.926319+00:00",
+      "resolucion_real_png": [
+        1350,
+        729
+      ],
+      "origen_zip": "despues/m11-06-dataset-agotado.png",
+      "archivo": "capturas/14-agotamiento.png",
+      "revision_privacidad": "Escena o diálogo JavaFX sin escritorio, rutas, cuentas ni datos personales visibles; datos ficticios."
+    },
+    {
+      "commit": "d9f4c79b85beed0761495eb25a9f5f4d483d750b",
+      "tipo": "captura real JavaFX del árbol candidato registrado en commit",
+      "escenario": "m12 05 confirmacion sesion cancelada",
+      "sha256": "be09a39709fa90742d706bd8cdff8358ef201502ef73eedd6c97e6df851c2772",
+      "bytes": 14458,
+      "capturada_utc": "2026-12-03T19:02:20.996941+00:00",
+      "resolucion_real_png": [
+        570,
+        189
+      ],
+      "origen_zip": "despues/m12-05-confirmacion-sesion-cancelada.png",
+      "archivo": "capturas/15-confirmacion.png",
+      "revision_privacidad": "Escena o diálogo JavaFX sin escritorio, rutas, cuentas ni datos personales visibles; datos ficticios."
+    }
+  ]
+}

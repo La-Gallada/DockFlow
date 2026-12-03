@@ -1,0 +1,232 @@
+Extracto literal de resultados.txt del paquete privado M12. No es una nueva ejecución.
+Candidato: d9f4c79b85beed0761495eb25a9f5f4d483d750b
+SHA-256 del registro original: f61a75689ef96a72b4fbec7fef074a65c737ecfe178f2675c3b06614b3518801
+
+PASS duplicado conserva entrada, patio y búsqueda
+PASS cinco errores locales conservados
+PASS M10 ocho posiciones vacías y sin último
+PASS CP-01 cuarto rechazado sin mutación
+PASS CP-02 extracción libera sólo índice cero
+PASS CP-02 reutiliza físico cero y FIFO B C D
+PASS CP-02 posiciones gráficas estables
+PASS M10 búsqueda placa índice lógica y turno
+PASS M10 selección foco frente y búsqueda distintos
+PASS M10 consulta circular no muta ni borra búsqueda
+PASS M10 duplicado preserva búsqueda circular
+PASS M10 ausencia limpia ambas vistas
+PASS CP-03 próximo exacto QA-002
+PASS M10 atención invalida búsqueda circular
+PASS CP-03 próximo exacto QA-003
+PASS CP-03 próximo exacto QA-004
+PASS CP-03 todas libres e historial cuatro atenciones
+PASS M10 cancelar capacidad conserva historial no vacío
+PASS CP-04 FIFO vuelta 0
+PASS CP-04 sin desbordamiento vuelta 0
+PASS CP-04 FIFO vuelta 1
+PASS CP-04 sin desbordamiento vuelta 1
+PASS CP-04 FIFO vuelta 2
+PASS CP-04 sin desbordamiento vuelta 2
+PASS CP-04 FIFO vuelta 3
+PASS CP-04 sin desbordamiento vuelta 3
+PASS CP-04 FIFO vuelta 4
+PASS CP-04 sin desbordamiento vuelta 4
+PASS M10 cambio confirmado limpia historial
+PASS M10 capacidad uno tres banderas simultáneas
+PASS M10 tres banderas visibles sin elipsis
+PASS M10 vacío contractual y dos banderas
+PASS M10 veinte posiciones reales con vehículos
+PASS M10 marcadores sin solapamiento 900
+PASS M10 estado global visible 900
+PASS M10 marcadores sin solapamiento 1120
+PASS M10 estado global visible 1120
+PASS M10 marcadores sin solapamiento 1366
+PASS M10 estado global visible 1366
+PASS M10 marcadores sin solapamiento 1920
+PASS M10 estado global visible 1920
+PASS M10 cancelar preserva estado historial y búsqueda
+PASS M10 capacidad inválida contractual sin mutación
+PASS M10 máximo contractual rechazado sin mutación
+PASS M10 entrada no entera accesible sin operación destructiva
+PASS M10 reinicio patio conserva cursor del simulador
+PASS M10 cancelación conserva cursor
+PASS M10 registro comparte FIFO y capacidad con simulación
+PASS M10 reinicio patio preserva secuencia aleatoria paso 2
+PASS M10 reinicio patio preserva secuencia aleatoria paso 3
+PASS M11 Turnos habilitada y Configuración disponible en M12
+PASS M11 llegada única, candidato real y KPI
+PASS M11 salida e historial actualizados
+PASS M11 aleatorio produce un evento observado
+PASS M11 semilla long negativa conserva patio e historial
+PASS M11 conversión local fuera de rango sin código inventado
+PASS M11 misma semilla, estado y secuencia reproducen evento
+PASS M11 candidato duplicado es rechazo y consume candidato
+PASS M11 candidato siguiente tras rechazo
+PASS M11 quince candidatos y agotamiento contractual
+PASS M11 salidas disponibles tras agotamiento
+PASS M11 pausa automática por dataset agotado
+PASS M11 pausa automática COLA_LLENA
+PASS M11 pausa automática COLA_VACIA
+PASS M11 inicio sin paso inmediato y control global
+PASS M11 navegación mantiene ejecución sin pasos extra
+PASS M11 cambio intervalo conserva estado sin evento
+PASS M11 un evento por tick y reanudación explícita
+PASS M11 ausencia de eventos mientras pausado
+PASS M11 inicio repetido no duplica reloj y manual pausa
+PASS M11 diálogo pausa y cancelar preserva snapshot, semilla y búsqueda
+PASS M11 cancelar conserva cursor
+PASS M11 cambio capacidad cancelado pausa automático
+PASS M11 reinicio patio conserva cursor y bitácora
+PASS M11 consulta Turnos sin mutación y datos completos
+PASS M11 atención FIFO libera índice cero y actualiza recientes
+PASS M11 reingreso y dos atenciones legítimas misma placa
+PASS M11 atender vacío resultado contractual
+PASS M11 acceso real al historial completo
+PASS M11 historial siete columnas cronológicas sin ordenación
+PASS M11 copia exacta al portapapeles real
+PASS M11 exportación UTF-8 exacta sin cabeceras añadidas
+PASS M11 cancelar selector conserva reporte y archivo
+PASS M11 error de escritura visible sin mutación
+PASS M11 sobrescritura requiere confirmación y cancelar conserva archivo
+PASS M11 estado global y ancho accesibles 900 vista 2
+PASS M11 desplazamiento conserva acciones y estado 900 vista 2
+PASS M11 estado global y ancho accesibles 900 vista 4
+PASS M11 desplazamiento conserva acciones y estado 900 vista 4
+PASS M11 estado global y ancho accesibles 900 vista 3
+PASS M11 desplazamiento conserva acciones y estado 900 vista 3
+PASS M11 estado global y ancho accesibles 1120 vista 2
+PASS M11 desplazamiento conserva acciones y estado 1120 vista 2
+PASS M11 estado global y ancho accesibles 1120 vista 4
+PASS M11 desplazamiento conserva acciones y estado 1120 vista 4
+PASS M11 estado global y ancho accesibles 1120 vista 3
+PASS M11 desplazamiento conserva acciones y estado 1120 vista 3
+PASS M11 estado global y ancho accesibles 1366 vista 2
+PASS M11 desplazamiento conserva acciones y estado 1366 vista 2
+PASS M11 estado global y ancho accesibles 1366 vista 4
+PASS M11 desplazamiento conserva acciones y estado 1366 vista 4
+PASS M11 estado global y ancho accesibles 1366 vista 3
+PASS M11 desplazamiento conserva acciones y estado 1366 vista 3
+PASS M11 estado global y ancho accesibles 1920 vista 2
+PASS M11 desplazamiento conserva acciones y estado 1920 vista 2
+PASS M11 estado global y ancho accesibles 1920 vista 4
+PASS M11 desplazamiento conserva acciones y estado 1920 vista 4
+PASS M11 estado global y ancho accesibles 1920 vista 3
+PASS M11 desplazamiento conserva acciones y estado 1920 vista 3
+PASS M11 foco visible en control automático
+PASS M11 reinicio completo limpia historial, bitácora y restaura semilla
+PASS M11 bitácora acotada con intentos explícitos
+PASS M11 cierre detiene Timeline activo
+PASS M12 siete iconos Stage desde classpath
+PASS M12 seis rutas habilitadas
+PASS M12 borrador capacidad compartido
+PASS M12 capacidad aplicada sincronizada
+PASS M12 diálogo pausado y cancelar predeterminado m12-02-confirmacion-patio-cancelada
+PASS M12 cancelar reinicio patio conserva datos y búsqueda
+PASS M12 cancelar conserva cursor observado
+PASS M12 diálogo pausado y cancelar predeterminado m12-03-confirmacion-patio
+PASS M12 reinicio exclusivo patio conserva capacidad y bitácora
+PASS M12 patio reiniciado conserva cursor
+PASS M12 capacidad cero rechazada por contrato
+PASS M12 capacidad superior rechazada por contrato
+PASS M12 capacidad no entera es error local
+PASS M12 capacidad uno sincronizada
+PASS M12 capacidad veinte sincronizada
+PASS M12 semilla válida sincronizada 12345
+PASS M12 semilla válida sincronizada -77
+PASS M12 semilla válida sincronizada -9223372036854775808
+PASS M12 semilla válida sincronizada 9223372036854775807
+PASS M12 semilla inválida muestra error local sin mutación
+PASS M12 intervalo Configuración a Simulación 0.25
+PASS M12 intervalo Configuración a Simulación 0.5
+PASS M12 intervalo Configuración a Simulación 1.0
+PASS M12 intervalo Configuración a Simulación 2.0
+PASS M12 intervalo Configuración a Simulación 5.0
+PASS M12 intervalo Simulación a Configuración
+PASS M12 diálogo pausado y cancelar predeterminado m12-05-confirmacion-sesion-cancelada
+PASS M12 cancelar sesión conserva cola e historial
+PASS M12 diálogo pausado y cancelar predeterminado m12-06-confirmacion-sesion
+PASS M12 sesión completa capacidad ocho semilla42 e historial/bitácora vacíos
+PASS M12 sesión completa conserva intervalo y queda pausada
+PASS M12 navegación repetida no crea eventos ni sesión
+PASS M12 tras treinta navegaciones sólo un tick
+PASS M12 navegación y ancho 900 registro
+PASS M12 ilustraciones completas 900 registro
+PASS M12 encabezados compartidos sin reordenar 900 registro
+PASS M12 navegación y ancho 900 arreglo
+PASS M12 ilustraciones completas 900 arreglo
+PASS M12 encabezados compartidos sin reordenar 900 arreglo
+PASS M12 navegación y ancho 900 simulacion
+PASS M12 ilustraciones completas 900 simulacion
+PASS M12 encabezados compartidos sin reordenar 900 simulacion
+PASS M12 navegación y ancho 900 historial
+PASS M12 ilustraciones completas 900 historial
+PASS M12 encabezados compartidos sin reordenar 900 historial
+PASS M12 navegación y ancho 900 turnos
+PASS M12 ilustraciones completas 900 turnos
+PASS M12 encabezados compartidos sin reordenar 900 turnos
+PASS M12 navegación y ancho 900 configuracion
+PASS M12 ilustraciones completas 900 configuracion
+PASS M12 navegación y ancho 1120 registro
+PASS M12 ilustraciones completas 1120 registro
+PASS M12 encabezados compartidos sin reordenar 1120 registro
+PASS M12 navegación y ancho 1120 arreglo
+PASS M12 ilustraciones completas 1120 arreglo
+PASS M12 encabezados compartidos sin reordenar 1120 arreglo
+PASS M12 navegación y ancho 1120 simulacion
+PASS M12 ilustraciones completas 1120 simulacion
+PASS M12 encabezados compartidos sin reordenar 1120 simulacion
+PASS M12 navegación y ancho 1120 historial
+PASS M12 ilustraciones completas 1120 historial
+PASS M12 encabezados compartidos sin reordenar 1120 historial
+PASS M12 navegación y ancho 1120 turnos
+PASS M12 ilustraciones completas 1120 turnos
+PASS M12 encabezados compartidos sin reordenar 1120 turnos
+PASS M12 navegación y ancho 1120 configuracion
+PASS M12 ilustraciones completas 1120 configuracion
+PASS M12 navegación y ancho 1366 registro
+PASS M12 ilustraciones completas 1366 registro
+PASS M12 encabezados compartidos sin reordenar 1366 registro
+PASS M12 navegación y ancho 1366 arreglo
+PASS M12 ilustraciones completas 1366 arreglo
+PASS M12 encabezados compartidos sin reordenar 1366 arreglo
+PASS M12 navegación y ancho 1366 simulacion
+PASS M12 ilustraciones completas 1366 simulacion
+PASS M12 encabezados compartidos sin reordenar 1366 simulacion
+PASS M12 navegación y ancho 1366 historial
+PASS M12 ilustraciones completas 1366 historial
+PASS M12 encabezados compartidos sin reordenar 1366 historial
+PASS M12 navegación y ancho 1366 turnos
+PASS M12 ilustraciones completas 1366 turnos
+PASS M12 encabezados compartidos sin reordenar 1366 turnos
+PASS M12 navegación y ancho 1366 configuracion
+PASS M12 ilustraciones completas 1366 configuracion
+PASS M12 navegación y ancho 1920 registro
+PASS M12 ilustraciones completas 1920 registro
+PASS M12 encabezados compartidos sin reordenar 1920 registro
+PASS M12 navegación y ancho 1920 arreglo
+PASS M12 ilustraciones completas 1920 arreglo
+PASS M12 encabezados compartidos sin reordenar 1920 arreglo
+PASS M12 navegación y ancho 1920 simulacion
+PASS M12 ilustraciones completas 1920 simulacion
+PASS M12 encabezados compartidos sin reordenar 1920 simulacion
+PASS M12 navegación y ancho 1920 historial
+PASS M12 ilustraciones completas 1920 historial
+PASS M12 encabezados compartidos sin reordenar 1920 historial
+PASS M12 navegación y ancho 1920 turnos
+PASS M12 ilustraciones completas 1920 turnos
+PASS M12 encabezados compartidos sin reordenar 1920 turnos
+PASS M12 navegación y ancho 1920 configuracion
+PASS M12 ilustraciones completas 1920 configuracion
+PASS M12 textura permanente classpath cover sin repetición
+PASS M12 foco punteado distinto de selección activa
+PASS M12 semilla con etiqueta asociada y foco
+PASS M12 Tab alcanza reiniciar semilla
+PASS M12 Shift Tab regresa a semilla
+PASS M12 Acerca verificable sin etiqueta release
+PASS M12 24 imágenes productivas cargadas
+PASS M12 textos largos válidos conservados
+PASS M12 detalle FIFO permite leer valores completos
+PASS M12 historial extenso conserva reingresos y detalle
+PASS M12 bitácora extensa conserva límite y detalle textual
+PASS M12 veinte ocupadas sin desbordamiento global
+PASS M12 pausa global disponible en configuración pequeña
+TOTAL PASS=297 FAIL=0

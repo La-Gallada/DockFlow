@@ -1,5 +1,13 @@
 # Arquitectura Maven y servicio — estado M07
 
+## Actualización documental M13
+
+La arquitectura ejecutada incluye core y UI Premium con seis vistas persistentes,
+una pareja servicio/simulador y un Timeline. Véanse el
+[documento técnico](tecnico/DOCUMENTO_TECNICO.md) y la
+[aceptación M12](planning/ACEPTACION_GRAFICA_M12.md). Las descripciones de UI futura
+en los apartados M03–M07 siguientes son históricas. M13 no modifica la arquitectura.
+
 El POM raíz `cr.ulatina.dockflow:dockflow-parent:1.0-SNAPSHOT` agrega dos módulos,
 centraliza Java 21, UTF-8, versiones de plugins y `outputTimestamp`. La gestión
 de dependencias no introduce dependencias efectivas en todos los módulos.

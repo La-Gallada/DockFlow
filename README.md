@@ -1,5 +1,13 @@
 # DockFlow
 
+## Estado actual y documentación académica (M13)
+
+La interfaz Premium de seis pantallas está implementada e integrada mediante PR #14.
+Documento técnico y evidencia: [entrega M13](docs/tecnico/README.md) y
+[matriz académica](docs/tecnico/MATRIZ_PRUEBAS.md). M08 conserva pendientes de
+aceptación humana; M14/M15 no se declaran ejecutados. Los apartados históricos
+M02–M08 que siguen describen su estado en aquel momento, no ausencia actual de UI.
+
 Proyecto académico de Estructuras de Datos de la Universidad Latina de Costa Rica:
 simulador de turnos para muelles de carga en un centro de distribución.
 La estructura principal es una **cola circular estática**, implementada manualmente
