@@ -67,7 +67,16 @@ public final class DockFlowApplication extends Application {
         BorderPane raiz = new BorderPane();
         raiz.getStyleClass().add("app-root");
         raiz.setLeft(crearBarraLateral());
-        raiz.setCenter(crearContenido(patio));
+        BorderPane trabajo = new BorderPane(crearContenido(patio));
+        mensaje.setId("resultado");
+        mensaje.getStyleClass().add("message");
+        mensaje.setWrapText(true);
+        mensaje.setMaxWidth(Double.MAX_VALUE);
+        VBox estadoGlobal = new VBox(mensaje);
+        estadoGlobal.getStyleClass().add("global-status");
+        trabajo.setBottom(estadoGlobal);
+        raiz.setCenter(trabajo);
+        raiz.setFocusTraversable(true);
 
         Scene escena = new Scene(raiz, 1120, 720);
         escena.getStylesheets().add(getClass().getResource("/dockflow.css").toExternalForm());
@@ -78,6 +87,7 @@ public final class DockFlowApplication extends Application {
         refrescarVistas(patio.obtenerEstado());
         mostrarEstado(patio.obtenerEstado());
         ventana.show();
+        raiz.requestFocus();
     }
 
     private VBox crearBarraLateral() {
@@ -134,7 +144,13 @@ public final class DockFlowApplication extends Application {
 
         VBox formulario = crearFormulario(patio);
         VBox resumen = crearResumen();
-        HBox paneles = new HBox(18, formulario, resumen);
+        FlowPane paneles = new FlowPane(18, 18, formulario, resumen);
+        formulario.prefWidthProperty().bind(javafx.beans.binding.Bindings
+                .when(paneles.widthProperty().lessThan(760))
+                .then(paneles.widthProperty()).otherwise(paneles.widthProperty().subtract(318)));
+        resumen.prefWidthProperty().bind(javafx.beans.binding.Bindings
+                .when(paneles.widthProperty().lessThan(760))
+                .then(paneles.widthProperty()).otherwise(300));
         HBox.setHgrow(formulario, Priority.ALWAYS);
         formulario.setMaxWidth(Double.MAX_VALUE);
 
@@ -165,6 +181,8 @@ public final class DockFlowApplication extends Application {
         titulo.getStyleClass().add("card-title");
         Label ayuda = new Label("La primera fila representa el próximo vehículo a atender.");
         ayuda.getStyleClass().add("card-help");
+        ayuda.setWrapText(true);
+        ayuda.setMinHeight(Region.USE_PREF_SIZE);
         VBox tarjeta = new VBox(10, titulo, ayuda, tablaFifo);
         tarjeta.getStyleClass().add("card");
         tablaFifo.setPrefHeight(235);
@@ -196,17 +214,20 @@ public final class DockFlowApplication extends Application {
         buscar.getStyleClass().add("secondary-button");
         buscar.setOnAction(evento -> buscarVehiculo());
         resultadoBusqueda.getStyleClass().add("inline-status");
-        HBox busqueda = new HBox(10, campoBusqueda, buscar, resultadoBusqueda);
+        resultadoBusqueda.setWrapText(true);
+        HBox busqueda = new HBox(10, campoBusqueda, buscar);
         HBox.setHgrow(campoBusqueda, Priority.ALWAYS);
         arregloVisual.getStyleClass().add("physical-grid");
         Label titulo = new Label("Vista física del arreglo");
         titulo.getStyleClass().add("card-title");
         Label ayuda = new Label("Cada celda conserva su índice físico y sus banderas FRENTE, FIN y ÚLTIMO.");
         ayuda.getStyleClass().add("card-help");
+        ayuda.setWrapText(true);
+        ayuda.setMinHeight(Region.USE_PREF_SIZE);
         Button atender = new Button("Atender siguiente");
         atender.getStyleClass().add("secondary-button");
-        atender.setOnAction(evento -> procesarResultado(patio.llamarSiguiente()));
-        VBox tarjeta = new VBox(15, titulo, ayuda, busqueda, arregloVisual, atender);
+        atender.setOnAction(evento -> procesarResultado(patio.llamarSiguiente(), "Atención"));
+        VBox tarjeta = new VBox(15, titulo, ayuda, busqueda, resultadoBusqueda, arregloVisual, atender);
         tarjeta.getStyleClass().add("card");
         return tarjeta;
     }
@@ -216,6 +237,8 @@ public final class DockFlowApplication extends Application {
         titulo.getStyleClass().add("card-title");
         Label ayuda = new Label("Cada botón ejecuta exactamente un paso del simulador determinista.");
         ayuda.getStyleClass().add("card-help");
+        ayuda.setWrapText(true);
+        ayuda.setMinHeight(Region.USE_PREF_SIZE);
         Button llegada = new Button("↗  Paso de llegada");
         Button salida = new Button("↘  Paso de salida");
         Button aleatorio = new Button("✦  Paso aleatorio");
@@ -227,7 +250,8 @@ public final class DockFlowApplication extends Application {
         llegada.setOnAction(evento -> procesarEvento(simulador.pasoLlegada()));
         salida.setOnAction(evento -> procesarEvento(simulador.pasoSalida()));
         aleatorio.setOnAction(evento -> procesarEvento(simulador.pasoAleatorio()));
-        carga.setOnAction(evento -> procesarResultado(patio.cargarDatosDemostracion()));
+        carga.setOnAction(evento -> procesarResultado(patio.cargarDatosDemostracion(), "Carga de demostración"));
+        resultadoSimulacion.setWrapText(true);
         resultadoSimulacion.getStyleClass().add("simulation-status");
         FlowPane controles = new FlowPane(10, 10, llegada, salida, aleatorio, carga);
         VBox tarjeta = new VBox(15, titulo, ayuda, controles, resultadoSimulacion);
@@ -240,6 +264,8 @@ public final class DockFlowApplication extends Application {
         titulo.getStyleClass().add("card-title");
         Label ayuda = new Label("Atenciones en orden cronológico, directamente desde generarReporte().");
         ayuda.getStyleClass().add("card-help");
+        ayuda.setWrapText(true);
+        ayuda.setMinHeight(Region.USE_PREF_SIZE);
         reporte.setEditable(false);
         reporte.setWrapText(true);
         reporte.getStyleClass().add("report-area");
@@ -272,6 +298,8 @@ public final class DockFlowApplication extends Application {
         titulo.getStyleClass().add("card-title");
         Label ayuda = new Label("Completa la información para generar un nuevo turno.");
         ayuda.getStyleClass().add("card-help");
+        ayuda.setWrapText(true);
+        ayuda.setMinHeight(Region.USE_PREF_SIZE);
         VBox encabezado = new VBox(3, new HBox(10, icono, titulo), ayuda);
 
         GridPane formulario = new GridPane();
@@ -292,10 +320,7 @@ public final class DockFlowApplication extends Application {
         registrar.getStyleClass().add("primary-button");
         registrar.setDefaultButton(true);
         registrar.setOnAction(evento -> registrar(patio));
-        mensaje.setId("resultado");
-        mensaje.getStyleClass().add("message");
-        mensaje.setWrapText(true);
-        VBox tarjeta = new VBox(22, encabezado, formulario, registrar, mensaje);
+        VBox tarjeta = new VBox(22, encabezado, formulario, registrar);
         tarjeta.getStyleClass().add("card");
         return tarjeta;
     }
@@ -305,6 +330,8 @@ public final class DockFlowApplication extends Application {
         titulo.getStyleClass().add("card-title");
         Label ayuda = new Label("Lectura en tiempo real del snapshot actual.");
         ayuda.getStyleClass().add("card-help");
+        ayuda.setWrapText(true);
+        ayuda.setMinHeight(Region.USE_PREF_SIZE);
         ubicacion.getStyleClass().add("location-value");
         Label frente = new Label("FRENTE");
         frente.getStyleClass().add("location-label");
@@ -335,6 +362,7 @@ public final class DockFlowApplication extends Application {
         Label error = new Label();
         error.getStyleClass().add("field-error");
         error.setWrapText(true);
+        error.setMinHeight(Region.USE_PREF_SIZE);
         error.managedProperty().bind(error.visibleProperty());
         error.visibleProperty().bind(error.textProperty().isNotEmpty());
         campos.put(campo, entrada);
@@ -352,9 +380,7 @@ public final class DockFlowApplication extends Application {
         mostrarEstado(resultado.estado());
         errores.values().forEach(error -> error.setText(""));
         for (ErrorCampo error : resultado.errores()) errores.get(error.campo()).setText(error.mensaje());
-        mensaje.setText((resultado.exito() ? "✓  " : "!  ") + resultado.codigo() + "  ·  " + resultado.mensaje());
-        mensaje.getStyleClass().removeAll("message-success", "message-error");
-        mensaje.getStyleClass().add(resultado.exito() ? "message-success" : "message-error");
+        mostrarResultado(resultado, "Registro");
         if (resultado.exito()) {
             invalidarBusqueda();
             campos.values().forEach(TextField::clear);
@@ -363,12 +389,10 @@ public final class DockFlowApplication extends Application {
         refrescarVistas(resultado.estado());
     }
 
-    private void procesarResultado(cr.ulatina.dockflow.servicio.dto.Resultado<?> resultado) {
+    private void procesarResultado(cr.ulatina.dockflow.servicio.dto.Resultado<?> resultado, String contexto) {
         // Este método recibe únicamente operaciones que modifican el patio.
         if (resultado.exito()) invalidarBusqueda();
-        mensaje.setText((resultado.exito() ? "✓  " : "!  ") + resultado.codigo() + "  ·  " + resultado.mensaje());
-        mensaje.getStyleClass().removeAll("message-success", "message-error");
-        mensaje.getStyleClass().add(resultado.exito() ? "message-success" : "message-error");
+        mostrarResultado(resultado, contexto);
         mostrarEstado(resultado.estado());
         refrescarVistas(resultado.estado());
     }
@@ -378,11 +402,12 @@ public final class DockFlowApplication extends Application {
         String candidato = evento.candidato() == null ? "sin candidato" : evento.candidato().placa();
         resultadoSimulacion.setText(evento.tipo() + " · " + resultado.codigo()
                 + " · candidato: " + candidato + " · " + resultado.mensaje());
-        procesarResultado(resultado);
+        procesarResultado(resultado, "Simulación · " + evento.tipo() + " · candidato: " + candidato);
     }
 
     private void buscarVehiculo() {
         var resultado = patio.buscarPorPlaca(campoBusqueda.getText());
+        mostrarResultado(resultado, "Búsqueda");
         indiceResaltado = resultado.exito() ? resultado.valor().indiceFisico() : -1;
         resultadoBusqueda.setText(resultado.exito()
                 ? "Encontrado en índice físico " + resultado.valor().indiceFisico()
@@ -396,15 +421,24 @@ public final class DockFlowApplication extends Application {
         resultadoBusqueda.setText("");
     }
 
+    private void mostrarResultado(cr.ulatina.dockflow.servicio.dto.Resultado<?> resultado, String contexto) {
+        mensaje.setText(contexto + (resultado.exito() ? " · Completada · " : " · Rechazada · ")
+                + resultado.codigo() + " · " + resultado.mensaje());
+        mensaje.setAccessibleText(mensaje.getText());
+        mensaje.getStyleClass().removeAll("message-success", "message-error");
+        mensaje.getStyleClass().add(resultado.exito() ? "message-success" : "message-error");
+    }
+
     private void confirmarReinicio() {
         Alert confirmacion = new Alert(Alert.AlertType.CONFIRMATION,
                 "Se vaciarán la cola y el historial de esta sesión.", ButtonType.OK, ButtonType.CANCEL);
         confirmacion.setTitle("Confirmar reinicio");
+        confirmacion.initOwner(mensaje.getScene().getWindow());
         confirmacion.setHeaderText("¿Reiniciar el patio?");
         confirmacion.showAndWait().filter(ButtonType.OK::equals).ifPresent(ok -> {
             var resultado = patio.reiniciar(PatioLogisticoService.CAPACIDAD_RECOMENDADA);
             if (resultado.exito()) simulador.reiniciarSemilla(42L);
-            procesarResultado(resultado);
+            procesarResultado(resultado, "Reinicio de sesión");
             resultadoSimulacion.setText("Sesión reiniciada. Semilla restaurada a 42.");
         });
     }

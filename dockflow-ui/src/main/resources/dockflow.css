@@ -3,7 +3,7 @@
 .brand-mark { -fx-text-fill: #f3f3ed; -fx-font-size: 27px; }
 .brand-name { -fx-text-fill: white; -fx-font-size: 22px; -fx-font-weight: 700; }
 .brand-subtitle { -fx-text-fill: #d4e7dc; -fx-font-size: 11px; }
-.sidebar-caption { -fx-text-fill: #b8d8c5; -fx-font-size: 10px; -fx-font-weight: 700; -fx-letter-spacing: 1.2px; }
+.sidebar-caption { -fx-text-fill: #b8d8c5; -fx-font-size: 10px; -fx-font-weight: 700; }
 .sidebar-item, .sidebar-item-muted { -fx-padding: 12px; -fx-font-size: 13px; -fx-background-radius: 10px; }
 .sidebar-item-active { -fx-text-fill: #ffffff; -fx-background-color: #0f6a62; }
 .sidebar-item-muted { -fx-text-fill: #d4e7dc; }
@@ -11,7 +11,7 @@
 .sidebar-version { -fx-text-fill: #b8d8c5; -fx-font-size: 11px; }
 .content-scroll, .content-scroll > .viewport { -fx-background-color: #f4f4f0; }
 .content { -fx-background-color: #f4f4f0; }
-.eyebrow { -fx-text-fill: #6b867c; -fx-font-size: 10px; -fx-font-weight: 700; -fx-letter-spacing: 1.5px; }
+.eyebrow { -fx-text-fill: #6b867c; -fx-font-size: 10px; -fx-font-weight: 700; }
 .page-title { -fx-text-fill: #173b39; -fx-font-size: 30px; -fx-font-weight: 700; }
 .page-description { -fx-text-fill: #70847c; -fx-font-size: 13px; }
 .connection-pill { -fx-text-fill: #147c72; -fx-background-color: #dcefe3; -fx-padding: 8px 13px; -fx-background-radius: 18px; -fx-font-size: 12px; -fx-font-weight: 600; }
@@ -31,10 +31,10 @@
 .field { -fx-background-color: #fbfbf8; -fx-border-color: #d8ded6; -fx-border-radius: 8px; -fx-background-radius: 8px; -fx-padding: 10px 12px; -fx-font-size: 12px; }
 .field:focused { -fx-border-color: #147c72; -fx-background-color: white; -fx-effect: dropshadow(gaussian, #147c7233, 8, 0, 0, 1); }
 .field-error { -fx-text-fill: #a54f3c; -fx-font-size: 10px; }
-.primary-button { -fx-background-color: #b86a4c; -fx-text-fill: white; -fx-font-size: 13px; -fx-font-weight: 700; -fx-padding: 12px 20px; -fx-background-radius: 9px; -fx-cursor: hand; }
-.primary-button:hover { -fx-background-color: #a95c40; }
+.primary-button { -fx-background-color: #a95c40; -fx-text-fill: white; -fx-font-size: 13px; -fx-font-weight: 700; -fx-padding: 12px 20px; -fx-background-radius: 9px; -fx-cursor: hand; }
+.primary-button:hover { -fx-background-color: #944f36; }
 .message { -fx-padding: 10px 13px; -fx-background-radius: 8px; -fx-font-size: 11px; }
-.message-success { -fx-text-fill: #147c72; -fx-background-color: #e4f2e7; }
+.message-success { -fx-text-fill: #0f6a62; -fx-background-color: #e4f2e7; }
 .message-error { -fx-text-fill: #a54f3c; -fx-background-color: #faebe4; }
 .summary-card { -fx-background-color: #147c72; }
 .summary-card .card-title { -fx-text-fill: white; }
@@ -56,7 +56,7 @@
 .vehicle-table .column-header .label { -fx-text-fill: #4e6a5f; -fx-font-size: 11px; }
 .vehicle-table .table-row-cell { -fx-background-color: white; -fx-border-color: transparent transparent #eef1ed transparent; }
 .vehicle-table .table-row-cell:filled:selected { -fx-background-color: #e0f0e4; }
-.secondary-button { -fx-background-color: #e5f0e7; -fx-text-fill: #147c72; -fx-font-size: 12px; -fx-font-weight: 700; -fx-padding: 10px 15px; -fx-background-radius: 8px; -fx-cursor: hand; }
+.secondary-button { -fx-background-color: #e5f0e7; -fx-text-fill: #0f6a62; -fx-font-size: 12px; -fx-font-weight: 700; -fx-padding: 10px 15px; -fx-background-radius: 8px; -fx-cursor: hand; }
 .secondary-button:hover { -fx-background-color: #d4e8d9; }
 .danger-button { -fx-background-color: #faebe4; -fx-text-fill: #a54f3c; -fx-font-size: 12px; -fx-font-weight: 700; -fx-padding: 10px 15px; -fx-background-radius: 8px; -fx-cursor: hand; }
 .inline-status, .simulation-status { -fx-text-fill: #587568; -fx-font-size: 12px; }
@@ -69,3 +69,16 @@
 .cell-value { -fx-text-fill: #254b43; -fx-font-size: 16px; -fx-font-weight: 700; }
 .cell-flags { -fx-text-fill: #147c72; -fx-font-size: 9px; -fx-font-weight: 700; }
 .report-area { -fx-control-inner-background: #fbfbf8; -fx-border-color: #d8ded6; -fx-border-radius: 8px; -fx-font-family: 'Consolas', monospace; -fx-font-size: 12px; }
+
+/* HF01: estado persistente fuera del área desplazable y foco visible. */
+.global-status { -fx-padding: 12px 24px; -fx-background-color: #f4f4f0; }
+.message { -fx-text-fill: #254b43; -fx-font-size: 13px; -fx-min-height: 42px; }
+.message-success { -fx-text-fill: #0f6a62; }
+.message-error { -fx-text-fill: #a54f3c; }
+.field-error { -fx-font-size: 12px; }
+.primary-button, .secondary-button, .danger-button { -fx-border-color: transparent; -fx-border-width: 2px; -fx-border-radius: 8px; }
+.primary-button:focused, .secondary-button:focused, .danger-button:focused { -fx-border-color: #254b43; -fx-border-insets: -3px; }
+.primary-button:pressed { -fx-background-color: #82442f; }
+.secondary-button:pressed { -fx-background-color: #c4ddca; }
+.danger-button:hover, .danger-button:pressed { -fx-background-color: #f3d6c9; }
+.main-tabs:focused .tab:selected { -fx-border-color: #254b43; -fx-border-width: 2px; -fx-border-radius: 8px; }
