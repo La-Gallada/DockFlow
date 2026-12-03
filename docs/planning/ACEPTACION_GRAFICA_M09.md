@@ -5,7 +5,7 @@
 El 2026-12-03 el director autorizó expresamente M09 en paralelo, manteniendo
 M08 abierto y PR #9 limitado a HF01. Estado inicial limpio; HEAD local/remoto
 fc6025201d1719595127fe9ad9c38164a7c86011. Rama nueva ui/astra-m09-shell-registro.
-main permanece en5af26f1 y la rama original de Val en cb844885. No se fusiona
+Al inicio main estaba en5af26f1 y la rama original de Val en cb844885. Astra no fusiona
 ni se crean etiquetas. No se inicia M10. M08 aún requiere aceptación humana.
 
 Código productivo probado: commit2a78fe8; sonda versionada en a945ad9.
@@ -124,7 +124,10 @@ Reproducción: tools/ui/verificar_interfaz.ps1, según README de herramientas.
 ## Publicación, límites y veredicto
 
 PR M09 dirigido a main para activar el workflow Windows/Linux existente.
-Depende de PR #9: el diff acumulado contiene HF01, pero PR #9 no cambia.
+Durante el trabajo, PR #9 fue fusionado externamente el2026-12-03 a09:28
+(America/Costa_Rica), commit ced9bd494565f375bc5d20099ba4ef56f7b02651.
+Astra observó el cambio al publicar; no ejecutó la fusión. PR #10 muestra
+los cambios propios M09 contra main. La rama HF01 sigue en fc60252.
 Comprobar la ejecución de CI asociada al HEAD publicado antes de aceptar;
 este documento no anticipa un PASS remoto. No hay merge ni tags nuevos.
 

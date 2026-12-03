@@ -57,5 +57,7 @@ personal de E2 ni autorización de cierre. No se autoriza M10 por esta decisión
 M09 materializa shell, recursos utilizados, header/KPI, registro, resumen/FIFO
 y consulta del frente según el alcance específico aprobado para esta fase.
 El PR de continuación apunta a main para ejecutar el workflow existente, que
-sólo admite PR hacia main. Depende del PR #9 aún abierto; su diff acumulado
-incluye HF01, pero la rama y el alcance del PR #9 no cambian. No se fusiona ninguno.
+sólo admite PR hacia main. Durante el trabajo, el PR #9 fue fusionado externamente
+a main (ced9bd4,2026-12-03 a09:28 hora de Costa Rica). Astra no ejecutó esa
+fusión. El PR #10 de M09 presenta ahora sólo su continuación frente a main.
+Esta observación no sustituye aceptación humana ni declara cerrado M08.
