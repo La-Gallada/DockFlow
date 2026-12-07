@@ -91,3 +91,28 @@ y las 14 M16. Acciona controles reales programáticamente; no es una grabación 
 La sonda guarda cuadros del panel circular con tiempos reales en FULL/REDUCED/OFF.
 `python tools/ui/crear_gif_motion.py <evidencia> <salida>` los codifica con Pillow,
 sin añadirlo como dependencia de la aplicación. Ejecutar sondas secuencialmente.
+
+## Live Dashboard & Simulation (M18)
+
+`verificar_live_simulation.ps1 -EvidenceDirectory <externo> -JavaHome <JDK21>`
+conserva separadas las regresiones 297, M16 (14) y M17 (181). Reutiliza los
+helpers de controles reales de M17 sin acceder al servicio de la aplicación.
+Comprueba KPI inmediatos, referencia al valor anterior sólo cuando cambia,
+ocupación autoritativa, llegadas/salidas/rechazos, niveles y limpieza, selección
+con más de 200 eventos, los cinco intervalos reales, cambio de velocidad y cierre.
+Incluye 35 segundos a 250 ms con navegación repetida. Las pausas contractuales
+se registran y reanudan explícitamente mediante controles de semilla y, si hace
+falta, operaciones manuales. No son fallos de rendimiento ni se ocultan.
+
+Las comprobaciones temporales esperan eventos y pulsos reales; el temporizador
+de la sonda observa/captura y no sustituye el Timeline productivo. Los límites
+inferiores de cadencia detectan dobles ticks, sin prometer tiempo real estricto.
+Se miden nodos del árbol visual, no se certifica ausencia de toda fuga de memoria.
+
+Las grabaciones FULL/REDUCED/OFF contienen llegada, salida, carga de demostración,
+automático a 0,5 s, cambio a 0,25 s y pausa. Son snapshots de la escena JavaFX
+real accionada por la sonda, no interacción humana ni video generado.
+`python tools/ui/crear_gif_live.py <evidencia> <salida>` respeta los tiempos
+observados y retiene el último cuadro 250 ms. Pillow sólo prepara las evidencias.
+
+Resultado M18 registrado: 80/80 comprobaciones adicionales, separadas de JUnit y de las otras sondas.

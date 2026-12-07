@@ -113,3 +113,57 @@ Sondas (secuenciales, directorios externos): `verificar_interfaz.ps1`, `verifica
 ### Condiciones y veredicto
 
 **M17 READY WITH CONDITIONS**: implementación y verificación JavaFX completas; revisión visual humana pendiente. El bloqueo nativo de Application Control de M16 sigue abierto y no se reintentó el portable ni se cambiaron protecciones. Sin certificación GUI Linux ni empaquetado nuevo; M21 conserva esa responsabilidad. Backend, contrato, POM, recursos gráficos y entrega estable 1.0 intactos (SHA-256 estable sin cambios). Sin nuevas dependencias productivas ni assets.
+
+## M18 — Live Dashboard & Simulation (2026-12-07)
+
+Base: `ddeaba9c3698ca19decbfb9de0a686dd6d4ee1f0`, rama `ui/motion-edition`.
+No se inicia M19. Se preservan main, entrega 1.0, motor, contrato y dependencias.
+
+### Implementación
+
+- `PanelIndicadores` conserva las cuatro tarjetas. Cambia el número autoritativo antes del efecto; sólo anima valores modificados. Muestra fugazmente «antes N», sin contar valores intermedios ficticios. Acento verde al aumentar y terracota al disminuir; el significado sigue en los textos.
+- `MotionOccupancySkin` interpola únicamente el ancho del relleno. `ProgressBar.progress` y los textos mantienen inmediatamente cantidad/capacidad reales. Se aplica al resumen existente y a Simulación; lleno/vacío/operativo también se expresan mediante texto.
+- `LivingYardView` combina almacén y camión existentes con carretera vectorial. A lo sumo un vehículo decorativo y un borde temporal, fuera del modelo del patio, transparentes al ratón y sin foco. Un rechazo sólo genera borde/mensaje; nunca una llegada o salida exitosa. El almacén tiene actividad ambiental discreta derivada del mismo reloj, únicamente en Completo y con Simulación visible/activa.
+- `SimulationProgressIndicator` observa `currentTime` del Timeline existente. No programa operaciones ni crea un segundo reloj de negocio. Pausa, cambios de intervalo y cierre se reflejan directamente. El indicador temporal funcional permanece disponible en Desactivado; no es una animación ambiental ni una estimación logística.
+- `VistaSimulacion` actualiza snapshot/KPI antes de observar el evento para animarlo. Tabla persistente, iconos ligeros de llegada/salida/rechazo y énfasis breve de nuevas filas visibles. Sin scroll automático, sin reconstruir la lista, máximo 200 filas y contador real de intentos. La selección de un registro que permanece en la ventana de 200 se conserva.
+- Todos los efectos usan `MotionManager`: 210 ms Completo, 110 ms Reducido; Desactivado aplica estado final. Cambio de snapshot, navegación, preferencias, reinicio y cierre cancelan efectos. Los callbacks sólo limpian presentación. El pulso ambiental es una propiedad enlazada al progreso del reloj y no acumula animaciones.
+
+No hay assets nuevos ni dependencias adicionales. PNG + CSS: **3 064 573 bytes**; los originales y el manifiesto gráfico siguen intactos. Las imágenes se reutilizan desde classpath. Las preferencias siguen independientes del negocio.
+
+### Evidencia y límites de interpretación
+
+Sonda M18: **80/80**. Primera iteración: 75/75; se amplió a 80 con ocupación de Simulación, estabilización de nodos y navegación/cambio de velocidad activos. No se retiraron comprobaciones para obtener PASS.
+
+Estrés real: 35 segundos a 250 ms, **139 eventos**, cuatro pausas por dataset agotado y reanudaciones explícitas. Máximo dos nodos decorativos; árbol observado **1863 → 1867**, máximo 1879, con navegación repetida. Se comprueban los cinco intervalos y un evento por tick; estas mediciones no certifican tiempo real ni ausencia de todas las fugas posibles.
+
+Capturas de Simulación en 900×620, 1120×720, 1366×768 y 1920×1080. En ventanas pequeñas se apilan controles y se usa scroll vertical; la decoración no desplaza los controles fuera del ancho. Grabaciones FULL/REDUCED/OFF: llegada, salida, demostración, automático 0,5 s, cambio a 0,25 s y pausa. Capturas reales de la escena JavaFX por sonda, no sesión humana ni video generado. Los tiempos de los cuadros se conservan; el último se retiene 250 ms en el GIF.
+
+Evidencias privadas fuera del repositorio, con manifiesto SHA-256. La escena demuestra eventos observados, no ocupación real de muelles ni movimiento físico de elementos del arreglo.
+
+### Regresión final y revisión ejecutable
+
+| Comprobación | Resultado M18 |
+|---|---|
+| Core independiente clean verify | 429 JUnit; 0 fallos, errores y omitidas |
+| Reactor clean verify / Enforcer | PASS; mismas 429 JUnit |
+| AST / autopruebas | 25 fuentes; 6 negativos y 2 positivos PASS |
+| JavaDoc core y UI | -protected -Xdoclint:all -Werror; ambos salida 0 |
+| ConsolaDemo | Salida 0 |
+| Sonda original final | 297/297 |
+| Motion M16 | 14/14 |
+| Circular M17 | 181/181, incluidos CP-01–04 |
+| Live M18 | 80/80 |
+| javafx:run | Arranque, navegación nativa a Simulación y cierre Alt+F4; Maven salida 0 |
+
+Los conteos se mantienen separados: incluyen comprobaciones repetidas por resolución, no representan escenarios únicos equivalentes a JUnit. Las pruebas GUI corresponden al equipo Windows actual; no certifican GUI Linux ni otros DPI. El cierre con simulación activa también se verifica en las sondas.
+
+Reproducción desde la raíz con JAVA_HOME del JDK 21:
+
+```powershell
+.\mvnw.cmd -B -ntp -pl dockflow-core -am install -DskipTests
+.\mvnw.cmd -B -ntp -pl dockflow-ui javafx:run
+```
+
+La entrega estable conserva SHA-256 `2d12487cae90bdfaa814e318f1e1556fbd8dbac54012112f12d754dbb675abc5`.
+
+**M18 READY WITH CONDITIONS**: implementación y pruebas JavaFX completas. Quedan revisión visual humana y bloqueo nativo de Application Control heredado de M16; no se cambiaron protecciones ni se reconstruyó/certificó el portable. No se inició M19, no se fusionó main y no se publicaron binarios ni evidencias privadas.
