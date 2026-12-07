@@ -131,6 +131,9 @@ final class AppShell extends BorderPane {
         boton.setMaxWidth(Double.MAX_VALUE);
         boton.setAlignment(Pos.CENTER_LEFT);
         boton.setOnAction(e -> {
+            // La acción de navegación abandona el control de la vista anterior.
+            // Evita que ScrollPane vuelva a desplazar una vista por restaurar su foco oculto.
+            boton.requestFocus();
             paginas.forEach((clave, pagina) -> {
                 pagina.setVisible(clave.equals(id));
                 pagina.setManaged(clave.equals(id));
