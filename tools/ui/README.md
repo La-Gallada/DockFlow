@@ -116,3 +116,23 @@ real accionada por la sonda, no interacción humana ni video generado.
 observados y retiene el último cuadro 250 ms. Pillow sólo prepara las evidencias.
 
 Resultado M18 registrado: 80/80 comprobaciones adicionales, separadas de JUnit y de las otras sondas.
+
+## Educational Mode (M19)
+
+`verificar_educational.ps1 -EvidenceDirectory <externo> -JavaHome <JDK21>`:
+154 comprobaciones separadas de las 429 JUnit, 297 originales, 14 M16, 181 M17
+y 80 M18. Los helpers accionan controles reales programáticamente, no un motor
+sustituto. Tres comprobaciones iniciales usan fixtures de análisis: snapshot
+válido y copias inconsistentes para demostrar que las invariantes se calculan.
+No se inyectan snapshots inválidos en la aplicación ni se modifica el backend.
+
+CP-01–04 contrastan fórmulas, posiciones y FIFO; se incluyen cinco vueltas y
+verificaciones de invariantes repetidas (el conteo no equivale a escenarios únicos).
+También se prueban rechazo/duplicados/validación, consulta/búsqueda, reinicios,
+carga por lote, capacidades 1/20, niveles Motion, preferencia didáctica, doce ticks
+a 250 ms y cuatro resoluciones. Sin retirar aserciones de sondas anteriores.
+
+`crear_gif_educational.py <sonda> <salida>` codifica los cuadros reales CP con
+Pillow, tiempos observados y un lienzo blanco uniforme para las dos alturas del
+panel (sin escalado ni recorte). El último cuadro se retiene 850 ms. Mantener
+las evidencias fuera del repositorio y ejecutar todas las sondas secuencialmente.

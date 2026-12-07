@@ -167,3 +167,58 @@ Reproducción desde la raíz con JAVA_HOME del JDK 21:
 La entrega estable conserva SHA-256 `2d12487cae90bdfaa814e318f1e1556fbd8dbac54012112f12d754dbb675abc5`.
 
 **M18 READY WITH CONDITIONS**: implementación y pruebas JavaFX completas. Quedan revisión visual humana y bloqueo nativo de Application Control heredado de M16; no se cambiaron protecciones ni se reconstruyó/certificó el portable. No se inició M19, no se fusionó main y no se publicaron binarios ni evidencias privadas.
+
+## M19 — Educational Mode (2026-12-07)
+
+Base `34448e9fae225514bcf5013b4e10e521de3f10df`, integración `ui/motion-edition`.
+
+### Laboratorio integrado
+
+Configuración permite activar **Laboratorio algorítmico**; permanece desactivado por defecto y es una preferencia de la sesión. Arreglo circular conserva sus controles y representación física, con un panel plegable adicional. No hay séptima ruta, otro servicio ni otro motor.
+
+`EducationalAnalyzer` conserva el último snapshot observado y una memoria booleana exclusivamente visual de celdas liberadas. Obtiene celdas/FIFO una vez por snapshot, reutiliza `CircularChange` de M17 y produce `EducationalEvent` inmutable. `DockFlowApplication` comunica el tipo explícito de operación junto a su resultado: inserción, extracción, consulta, búsqueda, reinicio o carga. Los eventos del simulador usan su tipo contractual real. Las explicaciones no ejecutan operaciones.
+
+`EducationalPanel` presenta operación numerada, código/mensaje reales, estados antes/después, fórmula, índice afectado y comparación física. La tabla conserva todos los índices, con desplazamiento interno para capacidades grandes; no oculta N. Resalta cambios de contenido **o banderas**, sin mover vehículos. Datos extensos se consultan en los tooltips; el bloque adicional despliega FIFO, invariantes y complejidad.
+
+- Inserción/extracción: sustituciones numéricas del índice real y N real, exclusivamente tras éxito y diferencia correspondiente.
+- Rechazos: código contractual, ausencia de mutación comprobada mediante snapshots y sin fórmula de éxito.
+- Retorno a cero y reutilización tras una liberación observada tienen explicaciones distintas. Reiniciar borra esa memoria visual.
+- Consulta/búsqueda: índice físico/lógico observado, sin extracción ni traza inventada de búsqueda.
+- Reinicio: reemplazo del arreglo e historial, nunca extracción sucesiva. El panel explica la operación de patio; la semilla conserva sus controles y mensajes existentes.
+- Demostración: lote de múltiples inserciones, con diferencias finales, sin una fórmula individual que pretenda explicar todo el lote.
+
+El laboratorio sigue **la última operación observada**, incluso oculto; al activarlo no reproduce eventos atrasados. No hay congelación histórica ni cola de explicaciones. Cambiar semilla o velocidad no muta el patio ni inventa una operación de cola. La información es idéntica en Completo, Reducido y Desactivado; sólo el énfasis de la fórmula varía (210/110/0 ms). Navegar, plegar, desactivar o cerrar cancela efectos mediante MotionManager.
+
+### Exactitud académica
+
+Ocho comprobaciones se calculan desde los datos: N positivo, rango de cantidad, rango de punteros, ecuación modular, ocupadas/cantidad, correspondencia física/FIFO por contenido completo, coherencia de ÚLTIMO/banderas y ausencia de ÚLTIMO en vacío. Son comprobaciones de presentación, no sustituyen al verificador del motor. Las pruebas incluyen copias inconsistentes y vehículos con igual placa pero contenido distinto para descartar indicadores constantes.
+
+Complejidades coherentes con DOCUMENTO_TECNICO: motor encolar/desencolar/frente O(1), buscar O(n), espacio O(N). Servicio registrar/buscar O(L+n+N), atender O(N) amortizado y O(N+h) en expansión, consultar O(N), reporte O(h+T). Se explican N/n/h/L/T y el costo adicional del refresco gráfico; no se confunde duración visual con costo algorítmico.
+
+### Refinamiento de Living Yard
+
+Se amplía moderadamente el almacén existente, con pavimento conectado a la carretera, arbustos vectoriales laterales y sombras suaves. No se cambian controles ni semántica, ni se inventan muelles ocupados o descargas. No hay assets ni dependencias nuevos. PNG + CSS: **3 065 756 bytes**.
+
+### Evidencias y reproducción
+
+Sonda `verificar_educational.ps1 -EvidenceDirectory <externo> -JavaHome <JDK21>`: **154/154**, tanto en la primera integración como tras el ajuste de legibilidad/pavimento. Incluye CP-01–04 (cinco vueltas), capacidades 1/20, los tres niveles, activación/desactivación, fórmulas, búsquedas, consultas, rechazo/validación, reinicios, lote, 12 eventos reales a 250 ms y cuatro resoluciones. Parte del conteo repite invariantes por operación: no son 154 escenarios únicos ni pruebas JUnit adicionales.
+
+Capturas privadas: inserción, extracción, reutilización, lleno/vacío, N=1/N=20, comparador completo, modo oculto, cuatro resoluciones y Living Yard. GIF: snapshots reales del panel JavaFX mientras la sonda acciona controles de registro/atención; no es interacción humana ni video generado. Secuencia N=3, A/B/C, rechazo D, salida A, D en cero, FIFO B/C/D, vaciado y nuevo llenado sin reinicio. El script `crear_gif_educational.py` conserva los tiempos observados y añade margen blanco al lienzo para alturas variables, sin escalar ni recortar el contenido; retiene el último cuadro 850 ms. Pillow sólo se utiliza para evidencias, no es dependencia productiva.
+
+### Regresión y condiciones de cierre
+
+| Verificación | Resultado M19 |
+|---|---|
+| Core independiente / reactor clean verify | PASS; 429 JUnit, 0 fallos/errores/omitidas |
+| Enforcer / AST / autopruebas AST | PASS; 25 fuentes, 6 negativos y 2 positivos |
+| JavaDoc pública/protegida core y UI | -Xdoclint:all -Werror, ambos salida 0 |
+| ConsolaDemo | Salida 0 |
+| Original / M16 / M17 / M18 | 297/297 · 14/14 · 181/181 · 80/80, sin retirar aserciones |
+| M19 | 154/154, dos corridas completas |
+| CP-01–04 | PASS con controles reales y explicaciones verificadas; cinco vueltas CP-04 |
+| Regresión de estrés M18 | 35 s a 250 ms: 139 eventos, 4 pausas por dataset agotado, nodos 1951→1955 (máximo 1967) |
+| javafx:run | Arranque, activación nativa en Configuración, navegación/plegado del laboratorio y cierre Alt+F4; salida 0 |
+
+Las pruebas GUI corresponden al equipo Windows actual. Las pruebas de teclado originales se conservan; no se declara certificación WCAG completa, lector de pantalla, GUI Linux ni otros DPI. En tamaños pequeños se utiliza desplazamiento vertical; el panel puede plegarse para recuperar espacio para el círculo. No hay opción de congelación histórica: siempre se sigue la última operación.
+
+**M19 READY WITH CONDITIONS**: implementación, evidencias y pruebas completas; revisión visual humana pendiente. El bloqueo nativo de Application Control de M16 permanece abierto, sin modificar protecciones ni reconstruir el portable. Backend, contrato y dependencias intactos. ZIP estable conserva SHA-256 `2d12487cae90bdfaa814e318f1e1556fbd8dbac54012112f12d754dbb675abc5`. No se inició M20 ni se fusionó main.
