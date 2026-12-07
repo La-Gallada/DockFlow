@@ -152,7 +152,7 @@ public final class DockFlowApplication extends Application {
         AppShell raiz=shell;
         Scene escena = new Scene(raiz, 1120, 720);
         escena.getStylesheets().add(getClass().getResource("/dockflow.css").toExternalForm());
-        ventana.setTitle("DockFlow Premium 1.1 · Motion Edition | Gestión de patio");
+        ventana.setTitle("DockFlow Premium 1.1.0 · Motion Edition | Gestión de patio");
         ventana.getIcons().clear();
         for (int tamano : new int[]{16,32,48,64,128,256,512}) {
             var icono = RecursosUI.imagen("branding/dockflow-icon-"+tamano+".png",tamano,tamano).getImage();

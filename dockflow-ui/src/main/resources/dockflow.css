@@ -77,6 +77,7 @@
 .physical-grid { -fx-padding: 12px 0; }
 .physical-cell { -fx-min-width: 145px; -fx-min-height: 96px; -fx-padding: 12px; -fx-background-radius: 10px; -fx-border-radius: 10px; -fx-border-width: 1px; }
 .physical-cell-filled { -fx-background-color: #e0f0e4; -fx-border-color: #79b393; }
+.physical-cell-filled .summary-label, .physical-cell-filled .card-help, .circle-occupied .card-help { -fx-text-fill: #4e6a5f; }
 .physical-cell-free { -fx-background-color: #f5f5f1; -fx-border-color: #d0d8cf; }
 .physical-cell-highlight { -fx-border-color: #b86a4c; -fx-border-width: 3px; }
 .cell-index { -fx-text-fill: #4e6a5f; -fx-font-size: 12px; -fx-font-weight: bold; }

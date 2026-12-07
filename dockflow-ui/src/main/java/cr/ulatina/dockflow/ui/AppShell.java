@@ -202,7 +202,7 @@ final class AppShell extends BorderPane {
                 + "La distribución nominal de contribuciones adicionales permanece pendiente de confirmación.\n\n"
                 + "Simulación local; sin conexión a infraestructura logística real.", ButtonType.OK);
         dialogo.initOwner(getScene().getWindow()); dialogo.setTitle("Acerca de DockFlow");
-        dialogo.setHeaderText("DockFlow · Gestión de patio"); DialogosUI.preparar(dialogo,"Cerrar"); dialogo.showAndWait();
+        dialogo.setHeaderText("DockFlow Premium 1.1.0\nMotion Edition"); DialogosUI.preparar(dialogo,"Cerrar"); dialogo.showAndWait();
     }
     VBox lateral() { return lateral; }
     Map<String, ToggleButton> botones() { return botones; }
@@ -213,8 +213,17 @@ final class AppShell extends BorderPane {
     void indicadores(Node nodo) { contenido.getChildren().add(1, nodo); }
     void notificaciones(Node nodo) {
         BorderPane trabajo=(BorderPane)getCenter();
-        StackPane capas=new StackPane(scroll,nodo);capas.setPickOnBounds(false);
-        StackPane.setAlignment(nodo,Pos.TOP_RIGHT);StackPane.setMargin(nodo,new Insets(8,20,0,8));
-        trabajo.setCenter(capas);
+        // Zona reservada: nunca se superpone a datos o controles del patio.
+        ScrollPane avisos=new ScrollPane(nodo);
+        avisos.setId("notification-region");avisos.setFitToWidth(true);
+        avisos.setHbarPolicy(ScrollPane.ScrollBarPolicy.NEVER);
+        avisos.setMinHeight(112);avisos.setPrefHeight(112);avisos.setMaxHeight(112);
+        avisos.getStyleClass().add("content-scroll");
+        avisos.setFocusTraversable(false);
+        avisos.visibleProperty().bind(javafx.beans.binding.Bindings.isNotEmpty(((Pane)nodo).getChildren()));
+        avisos.managedProperty().bind(avisos.visibleProperty());
+        VBox zona=new VBox(scroll,avisos);zona.setMinHeight(0);
+        VBox.setVgrow(scroll,Priority.ALWAYS);
+        trabajo.setCenter(zona);
     }
 }

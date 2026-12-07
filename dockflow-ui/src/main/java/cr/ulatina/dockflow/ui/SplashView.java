@@ -12,7 +12,7 @@ final class SplashView extends VBox {
     SplashView(MotionManager motion) {
         setId("splash");getStyleClass().add("splash");setAlignment(Pos.CENTER);
         var logo=RecursosUI.imagen("branding/dockflow-icon-256.png",128,128);
-        Label title=new Label("DockFlow"),edition=new Label("Motion Edition"),version=new Label("Candidato 1.1.0");
+        Label title=new Label("DockFlow Premium"),edition=new Label("Motion Edition"),version=new Label("1.1.0");
         title.getStyleClass().add("splash-title");edition.getStyleClass().add("splash-edition");version.getStyleClass().add("splash-version");
         getChildren().addAll(logo,title,edition,version,status);
         FadeTransition fade=new FadeTransition(Duration.millis(motion.level()==MotionSettings.Level.REDUCED?100:220),logo);
