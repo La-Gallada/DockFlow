@@ -268,3 +268,18 @@ Las categorías anteriores no se suman como pruebas únicas equivalentes. Las 48
 Paquete privado: 61 PNG (48 combinaciones, 12 contenidos completos y personalización), tres GIF reales de splash, tema y avisos, hojas de contacto, resultados y manifiesto SHA-256. Los GIF provienen de snapshots JavaFX accionados por la sonda, no de interacción humana. Conservan tiempos observados y añaden 600 ms de retención final para revisión; el tiempo del splash incluye el coste de capturar cuadros y no es un benchmark de inicio. No se versionan evidencias privadas.
 
 **M20 READY WITH CONDITIONS**. Implementación y regresión completas; pendiente revisión visual/sonora humana. Se verifica la tolerancia a dispositivo de audio ausente, pero no se certifica percepción sonora ni compatibilidad universal de hardware. Preferencias sólo de sesión. Application Control continúa abierto; no se reconstruyó ni certificó el portable. Core, contrato, dependencias, main y entrega estable 1.0 preservados. No se inicia M21.
+
+## M21 — cierre de Motion Edition
+
+M21-A auditó ecfab689 de forma independiente: 429 JUnit, 297 originales y 595 Motion. Veredicto MOTION EDITION APPROVED WITH CONDITIONS; cero P0/P1/P2 atribuibles a Motion y cero ticks duplicados. El primer intento identity falló en Tab nativo; el segundo pasó 166/166. Se conserva esa incidencia, las aserciones y la distinción entre automatización Robot y revisión humana. No se atribuyen las correcciones posteriores a Claude.
+
+Correcciones: identificación visible DockFlow Premium 1.1.0 / Motion Edition; splash sin Candidato; avisos en zona reservada de 112 px, desplazable y oculta sin mensajes, nunca sobre KPI/controles; texto secundario de celdas ocupadas #4e6a5f sobre #e0f0e4. Sin cambios de negocio, core, contrato ni dependencias.
+
+### Respaldos distintos de 1.0
+
+- ZIP académico: DockFlow_1.0_academico.zip, 48 778 332 bytes, SHA-256 `2d12487cae90bdfaa814e318f1e1556fbd8dbac54012112f12d754dbb675abc5`. Procede de la entrega académica final 1.0 y su copia estable.
+- ZIP portable: DockFlow-1.0.0-windows-x64.zip, 37 040 533 bytes, SHA-256 `ef22f6771d699cceb11869700a642fe7da1b03dff3c2565009b5586466a3d138`. Procede del candidato-final de M15-A conservado anteriormente en temporales.
+
+Ambos copiados a la carpeta privada permanente DockFlow_Respaldo_1.0 en Descargas; hashes de origen y destino iguales. No se sobrescribieron originales. La cifra M20 PNG+CSS de 3 076 484 tenía una diferencia documental de tres bytes frente al checkout auditado (3 076 481). La medición M21 del manifiesto incorpora además la corrección CSS autorizada; no incluye ICO ni WAV.
+
+Smart App Control activo y lanzador sin firma: condición de distribución abierta, no defecto Motion. No se alteran políticas ni se elude el bloqueo. La distribución final se identifica como pendiente de validación nativa en equipo autorizado. La revisión visual/sonora humana y riesgos docentes siguen abiertos.

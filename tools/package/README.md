@@ -76,3 +76,9 @@ Para candidatos Motion Edition puede indicarse `-AppVersion 1.1.0`.
 El valor predeterminado sigue siendo 1.0.0. Usar un OutputDirectory nuevo y privado;
 no sobrescribir las distribuciones estables. M16 es un candidato de revisión,
 no la entrega final Motion Edition ni una etiqueta Git.
+
+## Motion Edition 1.1.0
+
+Construcción final: `./tools/package/package-windows.ps1 -OutputDirectory <directorio-nuevo> -AppVersion 1.1.0`. Se preserva la versión histórica M15; el valor predeterminado del script pasa a 1.1.0 sin cambiar los POM ni dependencias. Java Sound utiliza java.desktop, ya incluido en jlink. El paquete conserva cinco WAV y los avisos legales del runtime/JavaFX.
+
+Contenedores de entrega compactos: App, Src, Docs y Evidencias. No anidar ZIP adicionales. Extraer en una carpeta corta y conservar todos los paquetes Java. El lanzador sin firma queda pendiente de validación nativa en equipo autorizado si Smart App Control lo bloquea. No cambiar ni eludir políticas de seguridad.

@@ -1655,9 +1655,10 @@
       "bytes": 10728,
       "sha256": "1b5c63426a674cdecc193b3dc5b9bc5970517cf1da8423fb79c7adffc17afeb4"
     },
-    "png_css_bytes": 3076484,
+    "png_css_bytes": 3076612,
     "audio_bytes": 42110,
     "runtime_module": "java.desktop (ya incluido por el script jlink existente)",
-    "preferences": "Sólo durante la sesión; sin datos logísticos persistidos"
+    "preferences": "Sólo durante la sesión; sin datos logísticos persistidos",
+    "measurement": "M21: suma de bytes reales PNG y CSS, sin ICO ni WAV"
   }
 }
