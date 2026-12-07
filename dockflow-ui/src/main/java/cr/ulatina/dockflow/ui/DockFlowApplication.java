@@ -76,6 +76,7 @@ public final class DockFlowApplication extends Application {
         vistaHistorial = new VistaHistorialReporte(this::confirmarReinicio,controlSimulacion::antesDeManual,this::informarPresentacion);
         AppShell raiz = new AppShell(mensaje, motion);
         shell = raiz;
+        circulo.motion(motion);
         raiz.agregarVista("registro", "Registro y espera", "Añade un vehículo a la cola de espera del patio logístico.", crearContenido(patio));
         raiz.agregarVista("arreglo", "Arreglo circular", "Posiciones físicas e índices del snapshot actual.", crearVistaPatio());
         raiz.agregarVista("simulacion", "Simulación", "Control manual y automático del simulador determinista.", vistaSimulacion);
@@ -177,7 +178,7 @@ public final class DockFlowApplication extends Application {
         resultadoBusqueda.managedProperty().bind(resultadoBusqueda.textProperty().isNotEmpty());
         Label tituloCircular = new Label("Vista del arreglo circular");
         tituloCircular.getStyleClass().add("card-title");
-        VBox grafico = new VBox(8, tituloCircular, circulo);
+        VBox grafico = new VBox(8, tituloCircular, circulo.contexto(), circulo);
         grafico.getStyleClass().add("card");
         grafico.setMinWidth(0);
         Label leyenda = new Label("FRENTE · próxima extracción\nFIN · siguiente inserción, incluso si está llena\nÚLTIMO · última posición lógica ocupada\n\nVerde: ocupada · Crema: libre\nBorde terracota: búsqueda\nBorde verde grueso: frente\nContorno azul: selección\n\nLas posiciones físicas no se desplazan al atender. Las banderas pueden coincidir.");
@@ -226,6 +227,7 @@ public final class DockFlowApplication extends Application {
     private void registrar() {
         controlSimulacion.antesDeManual();
         var resultado = patio.registrarVehiculo(formulario.solicitud());
+        circulo.operacion(resultado.exito(), false, false);
         mostrarEstado(resultado.estado());
         formulario.mostrarErrores(resultado.errores());
         mostrarResultado(resultado, "Registro");
@@ -238,6 +240,7 @@ public final class DockFlowApplication extends Application {
     }
 
     private void procesarResultado(cr.ulatina.dockflow.servicio.dto.Resultado<?> resultado, String contexto) {
+        circulo.operacion(resultado.exito(), contexto.equals("Reinicio de sesión") || contexto.equals("Cambio de capacidad"), false);
         // Este método recibe únicamente operaciones que modifican el patio.
         if (resultado.exito()) invalidarBusqueda();
         mostrarResultado(resultado, contexto);
@@ -255,6 +258,7 @@ public final class DockFlowApplication extends Application {
     private void buscarVehiculo() {
         controlSimulacion.antesDeManual();
         var resultado = patio.buscarPorPlaca(campoBusqueda.getText());
+        circulo.operacion(resultado.exito(), false, true);
         mostrarResultado(resultado, "Búsqueda");
         indiceResaltado = resultado.exito() ? resultado.valor().indiceFisico() : -1;
         resultadoBusqueda.setText(resultado.exito()

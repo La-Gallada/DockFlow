@@ -81,3 +81,13 @@ Sonda adicional (14 condiciones, contabilizadas por separado):
 `./tools/ui/verificar_motion.ps1 -EvidenceDirectory <directorio-externo> -JavaHome <JDK21>`.
 Comprueba sustitución/cancelación de efectos, niveles de movimiento, cierre y
 persistencia del formulario y de las vistas. Guarda una captura real de Configuración.
+
+## Living Circular Queue (M17)
+
+`verificar_circular_motion.ps1 -EvidenceDirectory <externo> -JavaHome <JDK21>`
+ejecuta 181 comprobaciones adicionales (128 son límites de celdas repetidos en las
+16 combinaciones capacidad/resolución). Mantener por separado las 297 originales
+y las 14 M16. Acciona controles reales programáticamente; no es una grabación manual.
+La sonda guarda cuadros del panel circular con tiempos reales en FULL/REDUCED/OFF.
+`python tools/ui/crear_gif_motion.py <evidencia> <salida>` los codifica con Pillow,
+sin añadirlo como dependencia de la aplicación. Ejecutar sondas secuencialmente.

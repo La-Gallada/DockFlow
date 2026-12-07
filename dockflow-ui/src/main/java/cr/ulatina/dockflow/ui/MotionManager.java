@@ -72,7 +72,16 @@ final class MotionManager implements AutoCloseable {
         animation.setOnFinished(e -> { active.remove(node); restore.run(); });
         animation.play();
     }
-    private void finish(Node node) {
+    MotionSettings.Level level() { return settings.level(); }
+    /** Registra exclusivamente animación y limpieza visual, sin callbacks de negocio. */
+    void playVisual(Node owner, Animation animation, Runnable cleanup) {
+        finish(owner);
+        if (closed || settings.level() == MotionSettings.Level.OFF) { cleanup.run(); return; }
+        active.put(owner, new Effect(animation, cleanup));
+        animation.setOnFinished(e -> { active.remove(owner); cleanup.run(); });
+        animation.play();
+    }
+    void finish(Node node) {
         Effect effect = active.remove(node);
         if (effect != null) { effect.animation().stop(); effect.restore().run(); }
     }
