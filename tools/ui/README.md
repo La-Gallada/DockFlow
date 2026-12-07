@@ -70,3 +70,14 @@ Linux. Las capturas son escenas reales, no mockups, pero requieren revisión hum
 Resultados históricos y nuevas corridas M14-HF01 se distinguen en
 [la auditoría final](../../docs/planning/AUDITORIA_FINAL.md). No borrar intentos
 fallidos ni presentar reintentos como una única corrida exitosa.
+
+## Motion Foundation (M16)
+
+La sonda original conserva las 297 aserciones. Antes de comenzar se prepara el foco
+nativo de la ventana y se conserva el foco inicial en el shell; no se modifica el
+ScrollPane para obtener un resultado artificial. Ejecutar sondas una por una.
+
+Sonda adicional (14 condiciones, contabilizadas por separado):
+`./tools/ui/verificar_motion.ps1 -EvidenceDirectory <directorio-externo> -JavaHome <JDK21>`.
+Comprueba sustitución/cancelación de efectos, niveles de movimiento, cierre y
+persistencia del formulario y de las vistas. Guarda una captura real de Configuración.

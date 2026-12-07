@@ -2,6 +2,7 @@
 param(
     [Parameter(Mandatory = $true)][string]$OutputDirectory,
     [string]$JavaHome = $env:JAVA_HOME,
+    [ValidatePattern('^\d+\.\d+\.\d+$')][string]$AppVersion = '1.0.0',
     [string]$MavenRepository = (Join-Path $env:USERPROFILE '.m2/repository')
 )
 $ErrorActionPreference = 'Stop'
@@ -64,7 +65,7 @@ try {
         '--strip-debug','--strip-native-commands','--no-header-files','--no-man-pages',
         '--output',$runtime) (Join-Path $work 'jlink.log')
     Invoke-Checked (Join-Path $JavaHome 'bin/jpackage.exe') @('--type','app-image','--name','DockFlow',
-        '--app-version','1.0.0','--description','DockFlow Premium - simulación académica local',
+        '--app-version',$AppVersion,'--description','DockFlow Premium - simulación académica local',
         '--vendor','Equipo académico DockFlow','--input',$inputDir,'--dest',$dist,
         '--main-jar',"dockflow-ui-$version.jar",'--main-class','cr.ulatina.dockflow.ui.DockFlowApplication',
         '--runtime-image',$runtime,'--icon',(Join-Path $repository 'dockflow-ui/src/main/resources/branding/dockflow.ico'),
@@ -79,10 +80,10 @@ try {
         sha256 = (Get-FileHash -LiteralPath $_.FullName -Algorithm SHA256).Hash.ToLowerInvariant()
     } })
     $dirty = [bool](& git status --porcelain)
-    [ordered]@{ candidate='1.0.0'; git_commit=$commit; working_tree_dirty=$dirty; javafx=$fxVersion;
+    [ordered]@{ candidate=$AppVersion; git_commit=$commit; working_tree_dirty=$dirty; javafx=$fxVersion;
         jdk_release=$release; files=$inventory } | ConvertTo-Json -Depth 5 |
         Set-Content (Join-Path $output 'manifest-package.json') -Encoding utf8
-    $zip = Join-Path $output 'DockFlow-1.0.0-windows-x64.zip'
+    $zip = Join-Path $output "DockFlow-$AppVersion-windows-x64.zip"
     Compress-Archive -LiteralPath $image -DestinationPath $zip -CompressionLevel Optimal
     $sha = (Get-FileHash $zip -Algorithm SHA256).Hash.ToLowerInvariant()
     "$sha  $([IO.Path]::GetFileName($zip))" | Set-Content "$zip.sha256" -Encoding ascii

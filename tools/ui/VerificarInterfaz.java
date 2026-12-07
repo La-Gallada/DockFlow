@@ -736,6 +736,11 @@ public final class VerificarInterfaz {
         started.await();
         try {
             fx(() -> { stage = new Stage(); new DockFlowApplication().start(stage); return null; });
+            boolean ventanaActiva = esperarFoco(stage.focusedProperty(), () -> {
+                stage.setAlwaysOnTop(true); stage.toFront(); stage.requestFocus();
+            });
+            fx(() -> { stage.getScene().getRoot().requestFocus(); return null; });
+            results.add("INFO M16 foco nativo inicial=" + ventanaActiva);
             capture("01-inicio");
             check("inicio sin desplazamiento accidental", fx(() -> ((ScrollPane)nodes().stream()
                     .filter(n -> n.getStyleClass().contains("content-scroll")).findFirst().orElseThrow()).getVvalue() == 0));

@@ -71,3 +71,8 @@ Consultar LEEME.txt para el uso y la demostración académica.
 
 Referencias oficiales: [jpackage de JDK 21](https://docs.oracle.com/en/java/javase/21/docs/specs/man/jpackage.html)
 y [opciones de aplicación](https://docs.oracle.com/en/java/javase/21/jpackage/support-application-features.html).
+
+Para candidatos Motion Edition puede indicarse `-AppVersion 1.1.0`.
+El valor predeterminado sigue siendo 1.0.0. Usar un OutputDirectory nuevo y privado;
+no sobrescribir las distribuciones estables. M16 es un candidato de revisión,
+no la entrega final Motion Edition ni una etiqueta Git.

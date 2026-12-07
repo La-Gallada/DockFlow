@@ -10,7 +10,7 @@ import static cr.ulatina.dockflow.ui.ComponentesOperacion.*;
 final class VistaConfiguracion extends VBox {
     private final Label sesion=new Label();
     VistaConfiguracion(ControlCapacidad capacidad,ControladorSimulacion control,Runnable reiniciarPatio,
-            Runnable reiniciarSesion,Runnable acerca,Consumer<String> informar) {
+            Runnable reiniciarSesion,Runnable acerca,Consumer<String> informar, MotionSettings motion) {
         super(14); setMinWidth(0);
         var capacidadPanel=tarjeta(capacidad);
         var semillaPanel=tarjeta(titulo("Semilla reproducible"),new ControlSemilla(control,"config",informar));
@@ -31,7 +31,20 @@ final class VistaConfiguracion extends VBox {
         getChildren().addAll(columnas(capacidadPanel,semillaPanel,1000,48),columnas(velocidad,estado,1000,48),
                 tarjeta(titulo("Administración de reinicios"),
                         ayuda("Las confirmaciones destructivas son obligatorias. El automático se pausa antes del diálogo; cancelar conserva los datos y no lo reanuda."),
-                        columnas(patio,completa,1000,48)));
+                        columnas(patio,completa,1000,48)), preferencias(motion));
+    }
+    private static VBox preferencias(MotionSettings motion) {
+        var selector = new javafx.scene.control.ComboBox<MotionSettings.Level>();
+        selector.getItems().setAll(MotionSettings.Level.values());
+        selector.setId("motion-level");
+        selector.setValue(motion.level());
+        selector.valueProperty().bindBidirectional(motion.levelProperty());
+        selector.getStyleClass().add("interval-selector");
+        Label label = new Label("Nivel de movimiento");
+        label.setLabelFor(selector);
+        selector.setAccessibleText("Nivel de movimiento");
+        return tarjeta(titulo("Motion Edition · Movimiento"), label, selector,
+                ayuda("Completo: transición breve entre vistas. Reducido: sólo énfasis suave, sin desplazamientos. Desactivado: estados inmediatos. Preferencia de esta sesión; no modifica vehículos, semilla ni historial."));
     }
     void mostrar(EstadoPatio e) {
         sesion.setText("Capacidad "+e.capacidad()+" · "+e.cantidad()+" en espera · "+e.libres()+" libres\n"

@@ -50,6 +50,8 @@ public final class DockFlowApplication extends Application {
     private final VistaArregloCircular circulo = new VistaArregloCircular(detalleCircular);
     private final TablaFifo fifoCircular = new TablaFifo("tabla-fifo-circular");
     private AppShell shell;
+    private final MotionSettings motionSettings = new MotionSettings();
+    private final MotionManager motion = new MotionManager(motionSettings);
     private ControladorSimulacion controlSimulacion;
     private VistaSimulacion vistaSimulacion;
     private VistaTurnosAtencion vistaTurnos;
@@ -72,7 +74,7 @@ public final class DockFlowApplication extends Application {
         vistaTurnos = new VistaTurnosAtencion(this::consultarFrente,this::atenderSiguiente,
                 () -> shell.botones().get("historial").fire());
         vistaHistorial = new VistaHistorialReporte(this::confirmarReinicio,controlSimulacion::antesDeManual,this::informarPresentacion);
-        AppShell raiz = new AppShell(mensaje);
+        AppShell raiz = new AppShell(mensaje, motion);
         shell = raiz;
         raiz.agregarVista("registro", "Registro y espera", "Añade un vehículo a la cola de espera del patio logístico.", crearContenido(patio));
         raiz.agregarVista("arreglo", "Arreglo circular", "Posiciones físicas e índices del snapshot actual.", crearVistaPatio());
@@ -80,7 +82,7 @@ public final class DockFlowApplication extends Application {
         raiz.agregarVista("turnos", "Turnos y atención", "Consulta el frente y completa atenciones en orden FIFO.", vistaTurnos);
         raiz.agregarVista("historial", "Historial y reporte", "Atenciones completadas en el orden contractual.", vistaHistorial);
         vistaConfiguracion = new VistaConfiguracion(crearControlCapacidad("config-"),controlSimulacion,
-                () -> confirmarCapacidad(patio.obtenerEstado().capacidad()),this::confirmarReinicio,raiz::mostrarAcerca,this::informarPresentacion);
+                () -> confirmarCapacidad(patio.obtenerEstado().capacidad()),this::confirmarReinicio,raiz::mostrarAcerca,this::informarPresentacion, motionSettings);
         raiz.agregarVista("configuracion", "Configuración", "Capacidad, simulación y reinicios de la sesión local.", vistaConfiguracion);
         raiz.completarNavegacion();
         raiz.indicadores(indicadores);
@@ -94,7 +96,7 @@ public final class DockFlowApplication extends Application {
         raiz.estadoAutomatico(barraAutomatica);
         Scene escena = new Scene(raiz, 1120, 720);
         escena.getStylesheets().add(getClass().getResource("/dockflow.css").toExternalForm());
-        ventana.setTitle("DockFlow Premium | Gestión de patio");
+        ventana.setTitle("DockFlow Premium 1.1 · Motion Edition | Gestión de patio");
         for (int tamano : new int[]{16,32,48,64,128,256,512}) {
             var icono = RecursosUI.imagen("branding/dockflow-icon-"+tamano+".png",tamano,tamano).getImage();
             ventana.getIcons().add(icono);
@@ -102,9 +104,10 @@ public final class DockFlowApplication extends Application {
         ventana.setMinWidth(900);
         ventana.setMinHeight(620);
         ventana.setScene(escena);
+        motion.install(escena);
         refrescarVistas(patio.obtenerEstado());
         mostrarEstado(patio.obtenerEstado());
-        ventana.setOnHidden(e -> controlSimulacion.cerrar());
+        ventana.setOnHidden(e -> { controlSimulacion.cerrar(); motion.close(); });
         ventana.show();
         raiz.requestFocus();
     }
@@ -366,7 +369,7 @@ public final class DockFlowApplication extends Application {
         mensaje.getStyleClass().removeAll("message-success","message-error");
         mensaje.getStyleClass().add(texto.startsWith("Entrada") || texto.startsWith("Error") ? "message-error" : "message-success");
     }
-    @Override public void stop() { if (controlSimulacion != null) controlSimulacion.cerrar(); }
+    @Override public void stop() { if (controlSimulacion != null) controlSimulacion.cerrar(); motion.close(); }
 
     /**
      * Inicia el ciclo de vida de la aplicación JavaFX.

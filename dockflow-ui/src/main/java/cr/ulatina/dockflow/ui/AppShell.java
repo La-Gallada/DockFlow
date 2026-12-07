@@ -10,6 +10,7 @@ import javafx.scene.layout.*;
 
 /** Contenedor de navegación. Conserva las vistas; no crea ni posee servicios. */
 final class AppShell extends BorderPane {
+    private final MotionManager motion;
     private final StackPane vistas = new StackPane();
     private final VBox contenido = new VBox(10);
     private final ScrollPane scroll = new ScrollPane(contenido);
@@ -22,7 +23,8 @@ final class AppShell extends BorderPane {
     private final Label descripcion = new Label();
     private final VBox encabezado = new VBox(6, titulo, descripcion);
 
-    AppShell(Label mensaje) {
+    AppShell(Label mensaje, MotionManager motion) {
+        this.motion = motion;
         getStyleClass().add("app-root");
         setFocusTraversable(true);
         setMinSize(0, 0);
@@ -137,6 +139,7 @@ final class AppShell extends BorderPane {
             titulo.setText(nombre.equals("Registro y espera") ? "Registrar vehículo" : nombre);
             descripcion.setText(detalle);
             scroll.setVvalue(0);
+            if (getScene() != null) motion.navigate(vista, boton.getGraphic());
         });
         botones.put(id, boton);
         lateral.getChildren().add(boton);
