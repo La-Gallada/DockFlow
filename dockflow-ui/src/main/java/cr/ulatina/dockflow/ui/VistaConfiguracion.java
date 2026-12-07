@@ -52,4 +52,21 @@ final class VistaConfiguracion extends VBox {
         sesion.setText("Capacidad "+e.capacidad()+" · "+e.cantidad()+" en espera · "+e.libres()+" libres\n"
                 +e.totalAtendidos()+" atenciones completadas · "+(e.vacia()?"Patio vacío":e.llena()?"Patio lleno":"Patio operativo"));
     }
+    void personalizar(PresentationSettings settings,MotionSettings motion,javafx.beans.property.BooleanProperty educational,AudioManager audio) {
+        var selector=new javafx.scene.control.ComboBox<String>();selector.getItems().addAll("Claro","Nocturno");
+        selector.setId("theme-selector");selector.setValue("Claro");selector.getStyleClass().add("interval-selector");
+        selector.valueProperty().addListener((o,a,b)->settings.night.set("Nocturno".equals(b)));
+        settings.night.addListener((o,a,b)->selector.setValue(b?"Nocturno":"Claro"));
+        Label label=new Label("Apariencia");label.setLabelFor(selector);selector.setAccessibleText("Tema de la aplicación");
+        var notifications=new javafx.scene.control.CheckBox("Notificaciones flotantes");notifications.setId("notifications-enabled");notifications.selectedProperty().bindBidirectional(settings.notifications);
+        var sound=new javafx.scene.control.CheckBox("Efectos sonoros");sound.setId("sound-enabled");sound.selectedProperty().bindBidirectional(settings.sound);
+        var volume=new javafx.scene.control.Slider(0,1,.25);volume.setId("sound-volume");volume.setBlockIncrement(.05);volume.valueProperty().bindBidirectional(settings.volume);volume.setMaxWidth(260);
+        Label volumeLabel=new Label();volumeLabel.textProperty().bind(javafx.beans.binding.Bindings.format("Volumen %.0f%%",settings.volume.multiply(100)));volumeLabel.setLabelFor(volume);volume.setAccessibleText("Volumen de efectos sonoros");
+        var test=boton("Probar sonido","sound-test","secondary-button",()->audio.play(AudioManager.Cue.NOTICE));test.disableProperty().bind(settings.sound.not().or(settings.volume.lessThanOrEqualTo(0)));
+        var reset=boton("Restablecer preferencias visuales","presentation-reset","secondary-button",()->settings.reset(motion,educational));
+        Label audioStatus=ayuda("");audioStatus.setId("sound-status");audioStatus.textProperty().bind(javafx.beans.binding.Bindings.when(settings.sound).then(audio.statusProperty()).otherwise("Sonido desactivado"));
+        var content=tarjeta(titulo("Identidad · Apariencia, avisos y sonido"),label,selector,notifications,sound,volumeLabel,volume,test,audioStatus,
+                ayuda("Preferencias de esta ejecución. El sonido está desactivado inicialmente. Sin dispositivo de audio, las operaciones continúan. Restablecer aquí sólo cambia presentación; conserva patio, semilla, velocidad, historial y bitácora."),reset);
+        content.getStyleClass().add("presentation-settings");getChildren().add(content);
+    }
 }

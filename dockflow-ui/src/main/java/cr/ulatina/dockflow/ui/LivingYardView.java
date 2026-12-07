@@ -23,7 +23,7 @@ final class LivingYardView extends VBox {
         var warehouse=RecursosUI.imagen("illustrations/circular/central-warehouse.png",185,112);
         warehouse.layoutXProperty().bind(scene.widthProperty().divide(2).subtract(92.5));warehouse.setLayoutY(0);
         warehouse.setEffect(new javafx.scene.effect.DropShadow(9,Color.web("#254b43",.22)));
-        Rectangle road=new Rectangle();road.setHeight(22);road.setFill(Color.web("#d1dfd7"));road.setLayoutY(123);road.widthProperty().bind(scene.widthProperty());
+        Rectangle road=new Rectangle();road.getStyleClass().add("yard-road");road.setHeight(22);road.setFill(Color.web("#d1dfd7"));road.setLayoutY(123);road.widthProperty().bind(scene.widthProperty());
         Line stripe=new Line(0,134,0,134);stripe.endXProperty().bind(scene.widthProperty());stripe.setStroke(Color.WHITE);stripe.setStrokeWidth(2);stripe.getStrokeDashArray().addAll(16.0,12.0);
         Ellipse glow=new Ellipse(79,43);glow.centerXProperty().bind(scene.widthProperty().divide(2));glow.setCenterY(55);glow.setFill(Color.web("#79c5ad"));
         // Un observador del reloj existente; no AnimationTimer ni otro Timeline de negocio.
@@ -32,11 +32,11 @@ final class LivingYardView extends VBox {
                 control.activoProperty(),visible,motion.levelProperty(),control.progresoProperty()));
         effects.setId("living-yard-effects");effects.setManaged(false);effects.setMouseTransparent(true);effects.setFocusTraversable(false);
         var clip=new Rectangle();clip.widthProperty().bind(scene.widthProperty());clip.heightProperty().bind(scene.heightProperty());effects.setClip(clip);
-        Rectangle paving=new Rectangle();paving.setHeight(50);paving.setArcWidth(18);paving.setArcHeight(18);paving.setFill(Color.web("#b9cdc1"));
+        Rectangle paving=new Rectangle();paving.getStyleClass().add("yard-paving");paving.setHeight(50);paving.setArcWidth(18);paving.setArcHeight(18);paving.setFill(Color.web("#b9cdc1"));
         paving.widthProperty().bind(scene.widthProperty().multiply(.66));paving.layoutXProperty().bind(scene.widthProperty().multiply(.17));paving.setLayoutY(79);
         paving.setEffect(new javafx.scene.effect.DropShadow(5,Color.web("#254b43",.12)));
         Pane greenery=new Pane();greenery.setMouseTransparent(true);
-        for(double side:new double[]{.08,.92})for(int i=0;i<3;i++){Circle shrub=new Circle(10-i,Color.web(i%2==0?"#779c83":"#9bb69a"));shrub.centerXProperty().bind(scene.widthProperty().multiply(side).add((i-1)*9));shrub.setCenterY(89+i*5);greenery.getChildren().add(shrub);}
+        for(double side:new double[]{.08,.92})for(int i=0;i<3;i++){Circle shrub=new Circle(10-i,Color.web(i%2==0?"#779c83":"#9bb69a"));shrub.getStyleClass().add("yard-shrub");shrub.centerXProperty().bind(scene.widthProperty().multiply(side).add((i-1)*9));shrub.setCenterY(89+i*5);greenery.getChildren().add(shrub);}
         scene.getChildren().addAll(glow,paving,road,stripe,greenery,warehouse,effects);
         event.setId("living-yard-event");event.setWrapText(true);event.setMinHeight(Region.USE_PREF_SIZE);event.getStyleClass().add("card-help");
         getChildren().addAll(scene,event);
@@ -65,7 +65,7 @@ final class LivingYardView extends VBox {
             all.getChildren().addAll(travel,fade);
         }
         Rectangle border=new Rectangle(Math.max(0,scene.getWidth()-6),Math.max(0,scene.getHeight()-6));border.relocate(3,3);
-        border.setFill(Color.TRANSPARENT);border.setStroke(Color.web(ok?"#147c72":"#a45338"));border.setStrokeWidth(3);border.setArcWidth(18);border.setArcHeight(18);
+        border.getStyleClass().add(ok?"visual-success":"visual-warning");border.setFill(Color.TRANSPARENT);border.setStroke(Color.web(ok?"#147c72":"#a45338"));border.setStrokeWidth(3);border.setArcWidth(18);border.setArcHeight(18);
         effects.getChildren().add(border);var fade=new FadeTransition(time,border);fade.setFromValue(1);fade.setToValue(0);all.getChildren().add(fade);
         motion.playVisual(effects,all,()->effects.getChildren().clear());
     }

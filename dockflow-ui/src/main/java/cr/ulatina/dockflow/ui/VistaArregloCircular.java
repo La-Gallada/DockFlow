@@ -152,6 +152,7 @@ final class VistaArregloCircular extends Pane {
             Button celda=posiciones[i];
             var marco=new javafx.scene.shape.Rectangle(celda.getWidth()-8,celda.getHeight()-8);
             marco.setArcWidth(18); marco.setArcHeight(18);
+            marco.getStyleClass().add(i==encontrado || reutilizada ? "visual-warning" : "visual-success");
             marco.setFill(javafx.scene.paint.Color.TRANSPARENT);
             marco.setStroke(javafx.scene.paint.Color.web(i==encontrado || reutilizada ? "#b86a4c" : "#147c72"));
             marco.setStrokeWidth(i==llegada || i==salida ? 4 : 2);
@@ -189,6 +190,7 @@ final class VistaArregloCircular extends Pane {
         }
         if (!conjunto.getChildren().isEmpty()) {
             var luz=new javafx.scene.shape.Ellipse(getWidth()/2,getHeight()/2,85,48);
+            luz.getStyleClass().add(reutilizada?"visual-warning":"visual-success");
             luz.setFill(javafx.scene.paint.Color.TRANSPARENT);
             luz.setStroke(javafx.scene.paint.Color.web(reutilizada ? "#b86a4c" : "#147c72")); luz.setStrokeWidth(3);
             efectos.getChildren().add(luz);

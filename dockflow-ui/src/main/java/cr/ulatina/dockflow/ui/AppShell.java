@@ -208,4 +208,10 @@ final class AppShell extends BorderPane {
     Label descripcion() { return descripcion; }
     void estadoAutomatico(Node nodo) { ((VBox)((BorderPane)getCenter()).getBottom()).getChildren().add(0,nodo); }
     void indicadores(Node nodo) { contenido.getChildren().add(1, nodo); }
+    void notificaciones(Node nodo) {
+        BorderPane trabajo=(BorderPane)getCenter();
+        StackPane capas=new StackPane(scroll,nodo);capas.setPickOnBounds(false);
+        StackPane.setAlignment(nodo,Pos.TOP_RIGHT);StackPane.setMargin(nodo,new Insets(8,20,0,8));
+        trabajo.setCenter(capas);
+    }
 }
