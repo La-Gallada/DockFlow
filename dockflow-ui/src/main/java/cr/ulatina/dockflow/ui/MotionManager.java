@@ -72,6 +72,12 @@ final class MotionManager implements AutoCloseable {
         animation.setOnFinished(e -> { active.remove(node); restore.run(); });
         animation.play();
     }
+    static boolean visible(Node node) {
+        if(node==null || node.getScene()==null)return false;
+        for(Node n=node;n!=null;n=n.getParent())if(!n.isVisible())return false;
+        return true;
+    }
+    javafx.beans.property.ReadOnlyObjectProperty<MotionSettings.Level> levelProperty(){return settings.levelProperty();}
     MotionSettings.Level level() { return settings.level(); }
     /** Registra exclusivamente animación y limpieza visual, sin callbacks de negocio. */
     void playVisual(Node owner, Animation animation, Runnable cleanup) {

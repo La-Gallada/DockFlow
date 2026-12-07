@@ -164,3 +164,17 @@
 .sidebar-scroll > .scroll-bar:vertical { -fx-background-color: #0b514d; }
 
 .local-input-error { -fx-text-fill: #a54f3c; -fx-font-size: 13px; }
+
+/* M18: efectos de presentación; estados autoritativos permanecen legibles. */
+.kpi-previous { -fx-font-size: 10px; -fx-text-fill: #587568; }
+.stat-card:increased { -fx-effect: dropshadow(gaussian, #147c7266, 10, 0.15, 0, 2); }
+.stat-card:decreased { -fx-effect: dropshadow(gaussian, #b86a4c66, 10, 0.15, 0, 2); }
+.motion-occupancy-track { -fx-background-color: #e0f0e4; -fx-background-radius: 8px; }
+.motion-occupancy-fill { -fx-background-color: #147c72; -fx-background-radius: 8px; }
+.motion-occupancy-fill:full { -fx-background-color: #965235; }
+.living-yard-scene { -fx-background-color: linear-gradient(to bottom, #e0f0e4, #f4f4f0); -fx-background-radius: 12px; }
+.yard-plate { -fx-font-size: 11px; -fx-font-weight: bold; -fx-text-fill: #254b43; -fx-background-color: #ffffff; -fx-padding: 2px 5px; -fx-background-radius: 4px; }
+.vehicle-table .table-row-cell:event-new { -fx-background-color: #e0f0e4; }
+.vehicle-table .table-row-cell:event-new:selected { -fx-background-color: #147c72; }
+.event-icon { -fx-font-weight: bold; -fx-text-fill: #0f6a62; -fx-min-width: 12px; }
+.table-row-cell:selected .event-icon { -fx-text-fill: white; }

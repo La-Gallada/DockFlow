@@ -18,6 +18,7 @@ final class ResumenPatio extends VBox {
     private final Label consulta = new Label();
     private final ProgressBar ocupacion = new ProgressBar();
 
+    void motion(MotionManager motion) { ocupacion.setSkin(new MotionOccupancySkin(ocupacion,motion)); }
     ResumenPatio(Runnable consultar) {
         super(8);
         getStyleClass().addAll("card", "summary-card");

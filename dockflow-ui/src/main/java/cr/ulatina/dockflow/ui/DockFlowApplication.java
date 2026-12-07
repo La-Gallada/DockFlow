@@ -70,13 +70,14 @@ public final class DockFlowApplication extends Application {
                 () -> controlSimulacion.manual(simulador::pasoLlegada),
                 () -> controlSimulacion.manual(simulador::pasoSalida),
                 () -> controlSimulacion.manual(simulador::pasoAleatorio),
-                () -> { controlSimulacion.antesDeManual(); procesarResultado(patio.cargarDatosDemostracion(), "Carga de demostración"); }, this::informarPresentacion);
+                () -> { controlSimulacion.antesDeManual(); procesarResultado(patio.cargarDatosDemostracion(), "Carga de demostración"); }, this::informarPresentacion,motion);
         vistaTurnos = new VistaTurnosAtencion(this::consultarFrente,this::atenderSiguiente,
                 () -> shell.botones().get("historial").fire());
         vistaHistorial = new VistaHistorialReporte(this::confirmarReinicio,controlSimulacion::antesDeManual,this::informarPresentacion);
         AppShell raiz = new AppShell(mensaje, motion);
         shell = raiz;
         circulo.motion(motion);
+        indicadores.motion(motion);resumen.motion(motion);
         raiz.agregarVista("registro", "Registro y espera", "Añade un vehículo a la cola de espera del patio logístico.", crearContenido(patio));
         raiz.agregarVista("arreglo", "Arreglo circular", "Posiciones físicas e índices del snapshot actual.", crearVistaPatio());
         raiz.agregarVista("simulacion", "Simulación", "Control manual y automático del simulador determinista.", vistaSimulacion);
@@ -251,8 +252,9 @@ public final class DockFlowApplication extends Application {
     private void procesarEvento(EventoSimulacion evento) {
         var resultado = evento.resultado();
         String candidato = evento.candidato() == null ? "sin candidato" : evento.candidato().placa();
-        vistaSimulacion.observar(evento);
+
         procesarResultado(resultado, "Simulación · " + evento.tipo() + " · candidato: " + candidato);
+        vistaSimulacion.observar(evento);
     }
 
     private void buscarVehiculo() {
