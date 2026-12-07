@@ -178,3 +178,17 @@
 .vehicle-table .table-row-cell:event-new:selected { -fx-background-color: #147c72; }
 .event-icon { -fx-font-weight: bold; -fx-text-fill: #0f6a62; -fx-min-width: 12px; }
 .table-row-cell:selected .event-icon { -fx-text-fill: white; }
+
+/* M19: roles semánticos para un tema posterior, sin inversión de imágenes. */
+.education-panel > .title, .education-details > .title { -fx-background-color: #e0f0e4; -fx-background-radius: 10; -fx-padding: 12; }
+.education-panel { -fx-text-fill: #254b43; -fx-font-weight: normal; }
+.education-panel > .title, .education-details > .title { -fx-font-weight: bold; }
+.education-panel > .content { -fx-background-color: white; -fx-border-color: #d5e4da; -fx-background-radius: 0 0 12 12; }
+.education-content { -fx-padding: 14; }
+.education-formula { -fx-font-family: 'Consolas'; -fx-font-size: 17px; -fx-text-fill: #0f6a62; -fx-background-color: #f4f4f0; -fx-padding: 8 12; -fx-background-radius: 8; }
+.education-success { -fx-text-fill: #0f6a62; }
+.education-warning { -fx-text-fill: #965235; }
+.education-complexity { -fx-text-fill: #254b43; -fx-font-weight: bold; }
+.education-panel .table-row-cell:changed { -fx-background-color: #e0f0e4; }
+.education-panel .table-row-cell:changed:selected { -fx-background-color: #147c72; }
+.education-panel:focused > .title, .education-details:focused > .title { -fx-border-color: #0f6a62; -fx-border-style: dotted; -fx-border-width: 2; }

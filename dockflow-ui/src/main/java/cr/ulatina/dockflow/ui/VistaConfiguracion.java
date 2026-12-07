@@ -10,7 +10,7 @@ import static cr.ulatina.dockflow.ui.ComponentesOperacion.*;
 final class VistaConfiguracion extends VBox {
     private final Label sesion=new Label();
     VistaConfiguracion(ControlCapacidad capacidad,ControladorSimulacion control,Runnable reiniciarPatio,
-            Runnable reiniciarSesion,Runnable acerca,Consumer<String> informar, MotionSettings motion) {
+            Runnable reiniciarSesion,Runnable acerca,Consumer<String> informar, MotionSettings motion, javafx.beans.property.BooleanProperty educational) {
         super(14); setMinWidth(0);
         var capacidadPanel=tarjeta(capacidad);
         var semillaPanel=tarjeta(titulo("Semilla reproducible"),new ControlSemilla(control,"config",informar));
@@ -31,9 +31,9 @@ final class VistaConfiguracion extends VBox {
         getChildren().addAll(columnas(capacidadPanel,semillaPanel,1000,48),columnas(velocidad,estado,1000,48),
                 tarjeta(titulo("Administración de reinicios"),
                         ayuda("Las confirmaciones destructivas son obligatorias. El automático se pausa antes del diálogo; cancelar conserva los datos y no lo reanuda."),
-                        columnas(patio,completa,1000,48)), preferencias(motion));
+                        columnas(patio,completa,1000,48)), preferencias(motion,educational));
     }
-    private static VBox preferencias(MotionSettings motion) {
+    private static VBox preferencias(MotionSettings motion, javafx.beans.property.BooleanProperty educational) {
         var selector = new javafx.scene.control.ComboBox<MotionSettings.Level>();
         selector.getItems().setAll(MotionSettings.Level.values());
         selector.setId("motion-level");
@@ -43,7 +43,9 @@ final class VistaConfiguracion extends VBox {
         Label label = new Label("Nivel de movimiento");
         label.setLabelFor(selector);
         selector.setAccessibleText("Nivel de movimiento");
-        return tarjeta(titulo("Motion Edition · Movimiento"), label, selector,
+        var didactico=new javafx.scene.control.CheckBox("Activar laboratorio algorítmico en Arreglo circular");
+        didactico.setId("education-enabled");didactico.setWrapText(true);didactico.selectedProperty().bindBidirectional(educational);
+        return tarjeta(titulo("Motion Edition · Movimiento y aprendizaje"), label, selector,didactico,
                 ayuda("Completo: transición breve entre vistas. Reducido: sólo énfasis suave, sin desplazamientos. Desactivado: estados inmediatos. Preferencia de esta sesión; no modifica vehículos, semilla ni historial."));
     }
     void mostrar(EstadoPatio e) {
