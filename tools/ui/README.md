@@ -136,3 +136,14 @@ a 250 ms y cuatro resoluciones. Sin retirar aserciones de sondas anteriores.
 Pillow, tiempos observados y un lienzo blanco uniforme para las dos alturas del
 panel (sin escalado ni recorte). El último cuadro se retiene 850 ms. Mantener
 las evidencias fuera del repositorio y ejecutar todas las sondas secuencialmente.
+## M20 — Motion Identity
+
+`verificar_identity.ps1 -EvidenceDirectory <directorio privado externo> -JavaHome <JDK 21>` compila y ejecuta `VerificarIdentity.java` con los controles JavaFX reales. Comprueba tema y conservación de estado, seis vistas persistentes, diálogos/tooltips/selectores, Tab y Shift+Tab nativos nocturnos, contrastes calculados, límites y desactivación de avisos, volumen cero, fallo de dispositivo de audio inyectado, reinicio exclusivo de preferencias, cambios de tema/Motion a 250 ms y cierre durante arranque/automático.
+
+Las sondas anteriores mantienen sus aserciones y conteos. Su preparación ahora espera `DockFlowApplication.ready()` antes de buscar controles: el splash prepara la interfaz de manera asíncrona por grupos reales de trabajo. La copia de la señal no permite completar la inicialización interna desde una prueba.
+
+La nueva sonda captura las 48 combinaciones (seis rutas × dos temas × cuatro resoluciones), además del contenido completo de cada vista y la sección de personalización. Los snapshots del contenido usan el fondo correspondiente al tema para las áreas transparentes; no se recortan controles ni se usan mockups. La compilación, capturas y registros quedan fuera del repositorio.
+
+`crear_gif_identity.py <evidencias M20> <salida privada>` codifica los cuadros JavaFX de splash, cambios de tema y avisos con sus tiempos observados. No ralentiza el programa para alargar el splash. Sólo agrega margen al lienzo si cambia el área cliente durante el arranque y mantiene el último cuadro 600 ms para revisión. Las hojas de contacto son miniaturas de las 48 capturas, no pruebas adicionales.
+
+`generar_audio.py` reproduce cinco WAV PCM originales de 16 bits, mono, 22 050 Hz mediante síntesis sinusoidal y actualiza sus hashes en el manifiesto. Python/Pillow son herramientas de construcción/evidencia, no dependencias de la aplicación. La prueba de fallo de audio no certifica la percepción auditiva humana ni todos los dispositivos.

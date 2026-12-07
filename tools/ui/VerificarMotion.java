@@ -41,6 +41,7 @@ public final class VerificarMotion {
             });
             var app = fx(DockFlowApplication::new);
             var stage = fx(() -> { Stage s=new Stage(); app.start(s); return s; });
+            app.ready().get(20,TimeUnit.SECONDS);
             fx(() -> {
                 var root=stage.getScene().getRoot();
                 var field=(TextField) root.lookup("#PLACA");

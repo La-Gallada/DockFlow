@@ -222,3 +222,49 @@ Capturas privadas: inserción, extracción, reutilización, lleno/vacío, N=1/N=
 Las pruebas GUI corresponden al equipo Windows actual. Las pruebas de teclado originales se conservan; no se declara certificación WCAG completa, lector de pantalla, GUI Linux ni otros DPI. En tamaños pequeños se utiliza desplazamiento vertical; el panel puede plegarse para recuperar espacio para el círculo. No hay opción de congelación histórica: siempre se sigue la última operación.
 
 **M19 READY WITH CONDITIONS**: implementación, evidencias y pruebas completas; revisión visual humana pendiente. El bloqueo nativo de Application Control de M16 permanece abierto, sin modificar protecciones ni reconstruir el portable. Backend, contrato y dependencias intactos. ZIP estable conserva SHA-256 `2d12487cae90bdfaa814e318f1e1556fbd8dbac54012112f12d754dbb675abc5`. No se inició M20 ni se fusionó main.
+
+
+## M20 — Motion Identity
+
+Candidato de implementación: `818c46a1809730a720384db8b6fca6b9a940ac6c`, sobre M19 `51c901e`. Continúa la identidad original de Val y la presentación Premium; no modifica core, contrato, dependencias ni main.
+
+### Implementación
+
+- `ThemeManager` aplica la hoja de tokens nocturnos a la ventana y sus ventanas propietarias, incluidos diálogos, selectores y tooltips. Mantiene las seis vistas y sus controles. Los colores vectoriales del patio, resaltados y encabezados reciben clases semánticas; las imágenes no se invierten ni modifican. El cambio cancela efectos obsoletos y enfatiza brevemente el título, sin reiniciar el Timeline ni ejecutar negocio.
+- `SplashView` presenta isotipo, textura, Motion Edition y candidato 1.1.0 en la misma ventana. Cuatro grupos de preparación real se ejecutan en pulsos JavaFX para permitir renderizado entre grupos. No hay espera mínima ni porcentajes ficticios. Un guard evita reentradas durante layout/captura; el reloj de preparación se detiene antes de presentar la escena principal. El cierre y los errores cancelan la inicialización.
+- `NotificationManager` conserva como máximo tres avisos y tres temporizadores de vencimiento, sin cola pendiente. Aparición/cierre usan MotionManager; el cierre manual y los cambios de nivel son cancelables. El contenedor no intercepta el espacio exterior ni solicita foco. Se mantienen el estado global y los errores del formulario. Los éxitos automáticos no generan avisos ni sonidos; se notifican las pausas contractuales relevantes y se limitan duplicados inmediatos.
+- `AudioManager` usa Java Sound en un trabajador daemon único, separado de JavaFX y sin acceso al servicio. Descarta solicitudes mientras prepara un sonido y reemplaza la reproducción previa. Volumen cero y desactivación cancelan mediante generación de solicitudes; la liberación del dispositivo no bloquea FX. Los errores del dispositivo se informan en Configuración sin afectar operaciones. No se certifica escucha humana ni hardware universal.
+- `PresentationSettings` conserva únicamente preferencias de esta ejecución: claro, movimiento completo, didáctico desactivado (M19), avisos activados, audio desactivado y volumen 25%. Restablecerlas no modifica patio, historial, bitácora, semilla, capacidad, velocidad ni borradores. No se introduce persistencia.
+
+### Recursos y límites
+
+Sin nuevas imágenes ni dependencias. PNG + CSS: 3 076 484 bytes. Cinco WAV originales: 42 110 bytes; procedencia, formato y hashes en el manifiesto. `java.desktop` ya está incluido en el script de empaquetado; no se reconstruye el portable. Application Control continúa abierto, sin cambios de seguridad.
+
+### Incidencias resueltas durante la verificación
+
+La primera adaptación de la sonda original no compiló porque la señal de arranque era de paquete: se expuso una copia documentada del futuro y se mantuvieron todas las aserciones. La grabación por pulsos detectó una reentrada al preparar la escena principal; se añadió exclusión durante la preparación y se detuvo el reloj antes del cambio de escena. Los intentos fallidos permanecen en los registros privados; no se contabilizan como PASS. El codificador inicial de GIF rechazó áreas cliente de distinto tamaño; ahora conserva los cuadros sin escalarlos, añadiendo únicamente margen al lienzo.
+
+La primera regresión original terminó en 296/297 por restauración del foco de una vista oculta, que desplazaba Historial a 1366 px. Se corrigió enfocando explícitamente la ruta pulsada (`111cd8b`); la repetición íntegra pasó 297/297. La nueva prueba nocturna de teclado requirió preparar el foco nativo con un máximo de dos clics y sincronización de pulsos antes de ejecutar una sola secuencia Tab/Shift+Tab. No se reintentan ni retiran las aserciones de navegación.
+
+### Resultados finales y evidencias M20
+
+Código productivo verificado: `111cd8bda5781ebeedae0b00dfbbbbf087240512` (incluye `818c46a`). Los cambios posteriores son sondas, manifiesto y documentación.
+
+| Verificación | Resultado |
+|---|---|
+| Core independiente / reactor clean verify | PASS, 429 JUnit; cero fallos, errores u omitidas |
+| Enforcer / AST / autopruebas | PASS; 25 fuentes, 6 negativos y 2 positivos |
+| JavaDoc pública/protegida core y UI | PASS con -Xdoclint:all -Werror |
+| ConsolaDemo | Salida 0 |
+| Sonda original / M16 / M17 / M18 / M19 | 297/297 · 14/14 · 181/181 · 80/80 · 154/154 |
+| Sonda M20 | 166/166, incluidas 48 combinaciones de seis vistas, dos temas y cuatro resoluciones |
+| CP-01–04 | PASS en regresiones gráficas; se conservan todas las aserciones |
+| Estrés M18 | 35 s a 250 ms: 139 eventos, 4 pausas contractuales; nodos 2066→2054, máximo 2083 |
+| Estrés M20 | 20 s a 250 ms: 79 eventos, cambios de tema y movimiento sin ticks adicionales |
+| javafx:run | Arranque real y cierre nativo Alt+F4; Maven BUILD SUCCESS y salida 0 |
+
+Las categorías anteriores no se suman como pruebas únicas equivalentes. Las 48 combinaciones forman parte de las 166 comprobaciones. Se revisaron capturas de ventana y contenido completo para alcanzar también las secciones bajo desplazamiento. Ocho pares principales de contraste superan 4,5:1; no equivale a certificación WCAG, lector de pantalla, otros DPI ni GUI Linux.
+
+Paquete privado: 61 PNG (48 combinaciones, 12 contenidos completos y personalización), tres GIF reales de splash, tema y avisos, hojas de contacto, resultados y manifiesto SHA-256. Los GIF provienen de snapshots JavaFX accionados por la sonda, no de interacción humana. Conservan tiempos observados y añaden 600 ms de retención final para revisión; el tiempo del splash incluye el coste de capturar cuadros y no es un benchmark de inicio. No se versionan evidencias privadas.
+
+**M20 READY WITH CONDITIONS**. Implementación y regresión completas; pendiente revisión visual/sonora humana. Se verifica la tolerancia a dispositivo de audio ausente, pero no se certifica percepción sonora ni compatibilidad universal de hardware. Preferencias sólo de sesión. Application Control continúa abierto; no se reconstruyó ni certificó el portable. Core, contrato, dependencias, main y entrega estable 1.0 preservados. No se inicia M21.

@@ -84,6 +84,7 @@ public final class VerificarCircularMotion {
         out=Path.of(args[0]);Files.createDirectories(out);Platform.startup(()->{});
         try {
             fx(()->{app=new DockFlowApplication();stage=new Stage();app.start(stage);stage.setWidth(1366);stage.setHeight(768);stage.setAlwaysOnTop(true);return null;});
+            app.ready().get(20,TimeUnit.SECONDS);
             fx(()->{route("arreglo");capacity(3);layout();register("QA-001");
                 check(cell(0).getAccessibleText().contains("QA-001"),"inserción autoritativa inmediata");
                 check(!effects().getChildren().isEmpty(),"llegada animada");

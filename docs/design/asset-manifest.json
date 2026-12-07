@@ -1647,5 +1647,17 @@
       "seconds": 0.2399546485260771,
       "origin": "Síntesis sinusoidal original; tools/ui/generar_audio.py"
     }
-  ]
+  ],
+  "motion_identity": {
+    "new_images": 0,
+    "css": {
+      "path": "dockflow-ui/src/main/resources/motion-identity.css",
+      "bytes": 10728,
+      "sha256": "1b5c63426a674cdecc193b3dc5b9bc5970517cf1da8423fb79c7adffc17afeb4"
+    },
+    "png_css_bytes": 3076484,
+    "audio_bytes": 42110,
+    "runtime_module": "java.desktop (ya incluido por el script jlink existente)",
+    "preferences": "Sólo durante la sesión; sin datos logísticos persistidos"
+  }
 }

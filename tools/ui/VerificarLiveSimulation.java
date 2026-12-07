@@ -50,7 +50,9 @@ public final class VerificarLiveSimulation {
     public static void main(String[] args) throws Exception {
         out=Path.of(args[0]);Files.createDirectories(out);Platform.startup(()->{});
         try{
-            fx(()->{app=new DockFlowApplication();stage=new Stage();app.start(stage);stage.setWidth(1366);stage.setHeight(768);stage.setAlwaysOnTop(true);route("arreglo");capacity(20);route("simulacion");layout();return null;});pulses();
+            fx(()->{app=new DockFlowApplication();stage=new Stage();app.start(stage);stage.setWidth(1366);stage.setHeight(768);stage.setAlwaysOnTop(true);return null;});
+            app.ready().get(20,TimeUnit.SECONDS);
+            fx(()->{route("arreglo");capacity(20);route("simulacion");layout();return null;});pulses();
             fx(()->{seed(42);fire("sim-llegada");
                 check(text("kpi-cantidad").equals("1")&&text("kpi-libres").equals("19"),"KPI inmediatos");
                 check(text("kpi-cantidad-anterior").equals("antes 0"),"dígito anterior real");

@@ -735,7 +735,8 @@ public final class VerificarInterfaz {
         Platform.startup(() -> { Platform.setImplicitExit(false); started.countDown(); });
         started.await();
         try {
-            fx(() -> { stage = new Stage(); new DockFlowApplication().start(stage); return null; });
+            var application = fx(() -> { stage = new Stage(); var instance=new DockFlowApplication(); instance.start(stage); return instance; });
+            application.ready().get(20, TimeUnit.SECONDS);
             boolean ventanaActiva = esperarFoco(stage.focusedProperty(), () -> {
                 stage.setAlwaysOnTop(true); stage.toFront(); stage.requestFocus();
             });

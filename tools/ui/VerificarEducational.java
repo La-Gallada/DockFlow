@@ -48,7 +48,9 @@ public final class VerificarEducational {
         check(!EducationalAnalyzer.verify(state,cells,wrong).get(5).valid(),"FIFO compara contenido completo, no sólo placa");
         Platform.startup(()->{});
         try{
-            fx(()->{app=new DockFlowApplication();stage=new Stage();app.start(stage);stage.setWidth(1366);stage.setHeight(900);stage.setAlwaysOnTop(true);check(!n("education-panel").isVisible(),"didáctico desactivado inicialmente");route("configuracion");enabled(true);route("arreglo");capacity(3);((TitledPane)n("education-details")).setExpanded(true);layout();
+            fx(()->{app=new DockFlowApplication();stage=new Stage();app.start(stage);stage.setWidth(1366);stage.setHeight(900);stage.setAlwaysOnTop(true);return null;});
+            app.ready().get(20,TimeUnit.SECONDS);
+            fx(()->{check(!n("education-panel").isVisible(),"didáctico desactivado inicialmente");route("configuracion");enabled(true);route("arreglo");capacity(3);((TitledPane)n("education-details")).setExpanded(true);layout();
                 check(n("education-panel").isVisible(),"activación desde control Configuración");check(explanation().contains("reemplaza"),"reinicio no es extracción");invariants();register("QA-001");
                 check(formula().equals("FIN = (0 + 1) mod 3 = 1"),"fórmula inserción exacta");check(text("education-before").contains("cantidad 0")&&text("education-after").contains("cantidad 1"),"snapshots anterior posterior");
                 check(comparison().getItems().get(0).after().contains("QA-001"),"celda real ocupada");invariants();return null;});capturePanel("insercion");
