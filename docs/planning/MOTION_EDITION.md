@@ -54,3 +54,9 @@ No se declara aceptación visual humana, cierre de riesgos docentes, auditoría 
 - JavaDoc pública/protegida de ambos módulos: doclint y Werror, salida 0. ConsolaDemo: salida 0 (primer comando con paquete equivocado corregido antes del ensayo).
 - Sin diferencias en core, contrato, dependencias ni recursos frente a stable-1.0.
 - Veredicto: **M16 READY FOR DIRECTOR REVIEW**. Requiere revisión visual humana; no autoriza M17. La prueba nativa depende de foco real y debe ejecutarse sin interacción concurrente.
+
+### Portable privado de revisión
+
+jpackage 1.1.0 generado desde `5854229`, árbol limpio. Incluye runtime y los mismos recursos; el empaquetador volvió a ejecutar clean verify con éxito. **Arranque nativo NO VERIFICADO**: tanto el controlador gráfico como Start-Process fueron rechazados por Windows: `An Application Control policy has blocked this file`. No se modificó ni eludió la política. El candidato sólo puede validarse nativamente en un entorno donde su ejecución esté autorizada; no es un release certificado.
+
+Veredicto condicionado final: **M16 READY WITH CONDITIONS**. Foundation y regresión JavaFX verificadas; faltan arranque/cierre del portable bajo la política de Windows y revisión visual humana. La aprobación del director es necesaria antes de M17.
