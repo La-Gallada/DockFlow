@@ -283,3 +283,11 @@ Correcciones: identificación visible DockFlow Premium 1.1.0 / Motion Edition; s
 Ambos copiados a la carpeta privada permanente DockFlow_Respaldo_1.0 en Descargas; hashes de origen y destino iguales. No se sobrescribieron originales. La cifra M20 PNG+CSS de 3 076 484 tenía una diferencia documental de tres bytes frente al checkout auditado (3 076 481). La medición M21 del manifiesto incorpora además la corrección CSS autorizada; no incluye ICO ni WAV.
 
 Smart App Control activo y lanzador sin firma: condición de distribución abierta, no defecto Motion. No se alteran políticas ni se elude el bloqueo. La distribución final se identifica como pendiente de validación nativa en equipo autorizado. La revisión visual/sonora humana y riesgos docentes siguen abiertos.
+
+Medición final M21: **3 076 612 bytes PNG + CSS**, 32 PNG y dos CSS; audio separado **42 110 bytes**, cinco WAV. SHA-256 y formato de audio preservados. La corrección de contraste usa #4e6a5f; su valor aplicado se comprueba en una celda ocupada real, no sólo en una constante del test.
+
+Regresión final M21 sobre las correcciones: 429 JUnit; 297 GUI originales; M16 14/14, M17 181/181, M18 80/80, M19 154/154, M20 166/166; sin retirar aserciones. Sonda adicional de cierre: 14/14, incluida altura efectiva (no cero) de avisos, no superposición en ambos temas a 900 y 1366, color aplicado y contraste 4,99994:1. AST/autopruebas, Enforcer, ConsolaDemo y JavaDoc estricta de ambos módulos aprobados. CP-01–04 conservados en las sondas.
+
+Comprobación directa adicional mediante entrada nativa, fuera de Robot: Tab avanza de Transportista a Mercancía; Shift+Tab regresa, con foco visible observado. La primera lectura AX fue anterior al procesamiento del teclado; se verificó el destino en capturas posteriores. Esto no es aceptación humana. Arranque javafx:run y cierre Alt+F4 con salida 0.
+
+Documento académico exportado mediante Word y renderizado página por página: exactamente cinco páginas, datos académicos confirmados, sin recortes. Se conservan las evidencias históricas con su procedencia; el paquete añade capturas actuales de laboratorio y tema nocturno. PR #18 abierto en borrador, sin merge. Las evidencias, PDF/DOCX y paquetes permanecen privados.

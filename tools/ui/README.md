@@ -147,3 +147,9 @@ La nueva sonda captura las 48 combinaciones (seis rutas × dos temas × cuatro r
 `crear_gif_identity.py <evidencias M20> <salida privada>` codifica los cuadros JavaFX de splash, cambios de tema y avisos con sus tiempos observados. No ralentiza el programa para alargar el splash. Sólo agrega margen al lienzo si cambia el área cliente durante el arranque y mantiene el último cuadro 600 ms para revisión. Las hojas de contacto son miniaturas de las 48 capturas, no pruebas adicionales.
 
 `generar_audio.py` reproduce cinco WAV PCM originales de 16 bits, mono, 22 050 Hz mediante síntesis sinusoidal y actualiza sus hashes en el manifiesto. Python/Pillow son herramientas de construcción/evidencia, no dependencias de la aplicación. La prueba de fallo de audio no certifica la percepción auditiva humana ni todos los dispositivos.
+
+## M21 — correcciones de cierre
+
+`VerificarCierreMotion.java` se compila junto con los auxiliares `VerificarCircularMotion.java` y `VerificarIdentity.java`, usando el mismo classpath/module-path de `verificar_identity.ps1`. Ejecutar `cr.ulatina.dockflow.ui.VerificarCierreMotion <directorio externo>`. Verifica zona reservada visible de avisos (sin superposición con el área operativa) en claro/nocturno a 900 y 1366, máximo tres avisos, color real aplicado y contraste de celdas ocupadas. No sustituye las 166 comprobaciones M20 ni modifica sus aserciones.
+
+La auditoría M21-A registró un primer intento M20 abortado por Tab nativo Robot y un segundo 166/166. Es una limitación de foco dependiente del entorno; los resultados de nuevas corridas se conservan individualmente. La comprobación directa de Tab/Shift+Tab se registra aparte y no equivale a aceptación humana ni certificación de accesibilidad.
