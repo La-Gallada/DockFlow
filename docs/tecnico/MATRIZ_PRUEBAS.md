@@ -88,3 +88,9 @@ Claude reportó 429 JUnit, 294/297 y después 297/297 GUI, y arnés independient
 18/18 con 1 800 operaciones contrastadas y 1 510 atenciones; no sumar categorías.
 El informe declaró NOT VERIFIED los DOCX/PDF, ZIP privados, enunciado y mockups
 que no tenía disponibles. No atribuirle nuestras verificaciones documentales.
+
+## Motion Edition 1.1.0 — M21
+
+Se conservan las filas históricas anteriores y sus commits. La auditoría independiente M21-A sobre ecfab689 obtuvo 429 JUnit, 297 GUI y 595 Motion; la primera ejecución M20 falló en Tab nativo y la segunda pasó. No se presenta como estabilidad perfecta de Robot. CP-01–04 independientes pasaron en Completo, Reducido y Desactivado, sin desplazamientos físicos ni ticks duplicados.
+
+La regresión de cierre utiliza las mismas suites y conserva todas sus aserciones. La prueba adicional VerificarCierreMotion comprueba que los avisos tienen espacio real reservado sin superposición y que el color secundario de la celda ocupada alcanza 4,5:1. Los resultados finales y hashes se incluyen en el manifiesto privado de entrega, junto con las capturas actuales de tema nocturno y laboratorio. No equivalen a aceptación humana ni certificación GUI Linux.

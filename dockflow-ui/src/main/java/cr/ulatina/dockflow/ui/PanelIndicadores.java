@@ -12,6 +12,10 @@ final class PanelIndicadores extends GridPane {
     private final Label atendidos = valor("kpi-atendidos");
     private final Label capacidad = valor("kpi-capacidad");
 
+    private MotionManager motion;
+    private final java.util.Map<Label,Label> anteriores=new java.util.IdentityHashMap<>();
+    private final java.util.Map<Label,HBox> tarjetas=new java.util.IdentityHashMap<>();
+    void motion(MotionManager value){motion=value;}
     PanelIndicadores() {
         setHgap(14);
         setVgap(14);
@@ -53,7 +57,12 @@ final class PanelIndicadores extends GridPane {
         nombre.getStyleClass().add("stat-label");
         Label ayuda = new Label(detalle);
         ayuda.getStyleClass().add("stat-detail");
-        VBox texto = new VBox(1, nombre, valor, ayuda);
+        Label anterior=new Label();anterior.getStyleClass().add("kpi-previous");
+        anterior.setId(valor.getId()+"-anterior");anterior.setMouseTransparent(true);anterior.setFocusTraversable(false);
+        anterior.setMinWidth(0);anterior.setWrapText(true);
+        HBox numeros=new HBox(8,valor,anterior);numeros.setAlignment(Pos.CENTER_LEFT);
+        VBox texto = new VBox(1, nombre, numeros, ayuda);
+        anteriores.put(valor,anterior);
         texto.setMinWidth(0);
         HBox tarjeta = new HBox(8, RecursosUI.imagen("icons/kpi/" + imagen + ".png", 76, 76), texto);
         tarjeta.getStyleClass().addAll("stat-card", clase);
@@ -61,13 +70,34 @@ final class PanelIndicadores extends GridPane {
         tarjeta.setMaxSize(Double.MAX_VALUE, Double.MAX_VALUE);
         tarjeta.setMinWidth(0);
         tarjeta.setPrefHeight(96);
+        tarjetas.put(valor,tarjeta);
         return tarjeta;
     }
 
+    private void actualizar(Label label,int value){
+        String previous=label.getText(), next=Integer.toString(value);
+        if(next.equals(previous))return;
+        label.setText(next); // Autoritativo antes de cualquier transición.
+        HBox card=tarjetas.get(label);Label ghost=anteriores.get(label);
+        if(motion==null)return;
+        motion.finish(card);
+        if(previous.isEmpty() || motion.level()==MotionSettings.Level.OFF || !MotionManager.visible(this))return;
+        boolean up=value>Integer.parseInt(previous);
+        var state=javafx.css.PseudoClass.getPseudoClass(up?"increased":"decreased");
+        card.pseudoClassStateChanged(state,true);ghost.setText("antes "+previous);ghost.setOpacity(1);
+        var fade=new javafx.animation.FadeTransition(javafx.util.Duration.millis(motion.level()==MotionSettings.Level.FULL?210:110),ghost);
+        fade.setFromValue(1);fade.setToValue(0);
+        var group=new javafx.animation.ParallelTransition(fade);
+        if(motion.level()==MotionSettings.Level.FULL){
+            var shift=new javafx.animation.TranslateTransition(javafx.util.Duration.millis(210),ghost);
+            shift.setFromY(up?4:-4);shift.setToY(0);group.getChildren().add(shift);
+        }
+        motion.playVisual(card,group,()->{card.pseudoClassStateChanged(state,false);ghost.setText("");ghost.setOpacity(1);ghost.setTranslateY(0);});
+    }
     void mostrar(EstadoPatio estado) {
-        cantidad.setText(Integer.toString(estado.cantidad()));
-        libres.setText(Integer.toString(estado.libres()));
-        atendidos.setText(Integer.toString(estado.totalAtendidos()));
-        capacidad.setText(Integer.toString(estado.capacidad()));
+        actualizar(cantidad,estado.cantidad());
+        actualizar(libres,estado.libres());
+        actualizar(atendidos,estado.totalAtendidos());
+        actualizar(capacidad,estado.capacidad());
     }
 }

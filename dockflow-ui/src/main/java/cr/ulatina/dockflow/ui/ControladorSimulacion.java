@@ -11,6 +11,7 @@ import javafx.util.Duration;
 /** Un único reloj de presentación; todas las llamadas se realizan en el hilo FX. */
 final class ControladorSimulacion {
     private final Timeline reloj = new Timeline();
+    private final ReadOnlyDoubleWrapper progreso = new ReadOnlyDoubleWrapper();
     private final SimuladorPatio simulador;
     private final Consumer<EventoSimulacion> observar;
     private final BooleanProperty activo = new SimpleBooleanProperty(false);
@@ -24,6 +25,9 @@ final class ControladorSimulacion {
         this.observar=observar;
         reloj.setCycleCount(Timeline.INDEFINITE);
         configurar();
+        progreso.bind(javafx.beans.binding.Bindings.createDoubleBinding(
+                () -> activo.get() ? Math.max(0,Math.min(1,reloj.getCurrentTime().toMillis()/(segundos.get()*1000))) : 0,
+                activo, segundos, reloj.currentTimeProperty()));
     }
     private void configurar() {
         reloj.getKeyFrames().setAll(new KeyFrame(Duration.seconds(segundos.get()), e -> {
@@ -55,6 +59,7 @@ final class ControladorSimulacion {
     }
     void reiniciarSemilla(long valor) { antesDeManual(); simulador.reiniciarSemilla(valor); semilla.set(valor); }
     void cerrar() { pausar("aplicación cerrada"); }
+    ReadOnlyDoubleProperty progresoProperty() { return progreso.getReadOnlyProperty(); }
     ReadOnlyObjectProperty<Double> intervaloProperty() { return segundos; }
     StringProperty entradaSemillaProperty() { return entradaSemilla; }
     ReadOnlyBooleanProperty activoProperty() { return activo; }

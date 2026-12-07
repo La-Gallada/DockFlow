@@ -52,8 +52,8 @@ final class EncabezadoTabla {
         if(nombre.equals("Turno") || nombre.equals("Orden") || nombre.equals("Intento")) {
             Group lista=new Group();
             for(int i=0;i<3;i++) {
-                Text numero=new Text(0,5+i*6,Integer.toString(i+1)); numero.setFont(Font.font("Segoe UI",FontWeight.BOLD,7)); numero.setFill(Color.web("#147c72"));
-                Line linea=new Line(7,3+i*6,18,3+i*6); linea.setStroke(Color.web("#147c72")); linea.setStrokeWidth(1.4);
+                Text numero=new Text(0,5+i*6,Integer.toString(i+1)); numero.getStyleClass().add("vector-accent-text"); numero.setFont(Font.font("Segoe UI",FontWeight.BOLD,7)); numero.setFill(Color.web("#147c72"));
+                Line linea=new Line(7,3+i*6,18,3+i*6); linea.getStyleClass().add("vector-accent"); linea.setStroke(Color.web("#147c72")); linea.setStrokeWidth(1.4);
                 lista.getChildren().addAll(numero,linea);
             }
             return lista;
@@ -66,7 +66,7 @@ final class EncabezadoTabla {
             case "Mensaje" -> "M2 2 H16 V13 H7 L2 17 Z M5 6 H13 M5 9 H11";
             default -> "M2 2 H7 V7 H2 Z M11 2 H16 V7 H11 Z M2 11 H7 V16 H2 Z M11 11 H16 V16 H11 Z";
         });
-        forma.setFill(Color.TRANSPARENT); forma.setStroke(Color.web("#147c72")); forma.setStrokeWidth(1.4);
+        forma.getStyleClass().add("vector-accent"); forma.setFill(Color.TRANSPARENT); forma.setStroke(Color.web("#147c72")); forma.setStrokeWidth(1.4);
         return forma;
     }
 }

@@ -77,6 +77,7 @@
 .physical-grid { -fx-padding: 12px 0; }
 .physical-cell { -fx-min-width: 145px; -fx-min-height: 96px; -fx-padding: 12px; -fx-background-radius: 10px; -fx-border-radius: 10px; -fx-border-width: 1px; }
 .physical-cell-filled { -fx-background-color: #e0f0e4; -fx-border-color: #79b393; }
+.physical-cell-filled .summary-label, .physical-cell-filled .card-help, .circle-occupied .card-help { -fx-text-fill: #4e6a5f; }
 .physical-cell-free { -fx-background-color: #f5f5f1; -fx-border-color: #d0d8cf; }
 .physical-cell-highlight { -fx-border-color: #b86a4c; -fx-border-width: 3px; }
 .cell-index { -fx-text-fill: #4e6a5f; -fx-font-size: 12px; -fx-font-weight: bold; }
@@ -164,3 +165,31 @@
 .sidebar-scroll > .scroll-bar:vertical { -fx-background-color: #0b514d; }
 
 .local-input-error { -fx-text-fill: #a54f3c; -fx-font-size: 13px; }
+
+/* M18: efectos de presentación; estados autoritativos permanecen legibles. */
+.kpi-previous { -fx-font-size: 10px; -fx-text-fill: #587568; }
+.stat-card:increased { -fx-effect: dropshadow(gaussian, #147c7266, 10, 0.15, 0, 2); }
+.stat-card:decreased { -fx-effect: dropshadow(gaussian, #b86a4c66, 10, 0.15, 0, 2); }
+.motion-occupancy-track { -fx-background-color: #e0f0e4; -fx-background-radius: 8px; }
+.motion-occupancy-fill { -fx-background-color: #147c72; -fx-background-radius: 8px; }
+.motion-occupancy-fill:full { -fx-background-color: #965235; }
+.living-yard-scene { -fx-background-color: linear-gradient(to bottom, #e0f0e4, #f4f4f0); -fx-background-radius: 12px; }
+.yard-plate { -fx-font-size: 11px; -fx-font-weight: bold; -fx-text-fill: #254b43; -fx-background-color: #ffffff; -fx-padding: 2px 5px; -fx-background-radius: 4px; }
+.vehicle-table .table-row-cell:event-new { -fx-background-color: #e0f0e4; }
+.vehicle-table .table-row-cell:event-new:selected { -fx-background-color: #147c72; }
+.event-icon { -fx-font-weight: bold; -fx-text-fill: #0f6a62; -fx-min-width: 12px; }
+.table-row-cell:selected .event-icon { -fx-text-fill: white; }
+
+/* M19: roles semánticos para un tema posterior, sin inversión de imágenes. */
+.education-panel > .title, .education-details > .title { -fx-background-color: #e0f0e4; -fx-background-radius: 10; -fx-padding: 12; }
+.education-panel { -fx-text-fill: #254b43; -fx-font-weight: normal; }
+.education-panel > .title, .education-details > .title { -fx-font-weight: bold; }
+.education-panel > .content { -fx-background-color: white; -fx-border-color: #d5e4da; -fx-background-radius: 0 0 12 12; }
+.education-content { -fx-padding: 14; }
+.education-formula { -fx-font-family: 'Consolas'; -fx-font-size: 17px; -fx-text-fill: #0f6a62; -fx-background-color: #f4f4f0; -fx-padding: 8 12; -fx-background-radius: 8; }
+.education-success { -fx-text-fill: #0f6a62; }
+.education-warning { -fx-text-fill: #965235; }
+.education-complexity { -fx-text-fill: #254b43; -fx-font-weight: bold; }
+.education-panel .table-row-cell:changed { -fx-background-color: #e0f0e4; }
+.education-panel .table-row-cell:changed:selected { -fx-background-color: #147c72; }
+.education-panel:focused > .title, .education-details:focused > .title { -fx-border-color: #0f6a62; -fx-border-style: dotted; -fx-border-width: 2; }

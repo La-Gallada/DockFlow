@@ -1,4 +1,6 @@
-# DockFlow Premium: cola circular estática
+# DockFlow Premium 1.1.0
+
+Motion Edition: cola circular estática
 
 Universidad Latina de Costa Rica. Ingeniería en Sistemas. Curso: Estructuras de Datos. Profesor: Leandro Arturo Castillo Rivera. III cuatrimestre de 2026. Proyecto Práctico 03: DockFlow Premium.
 
@@ -14,7 +16,7 @@ La solución utiliza Java 21, JavaFX 21 y Maven Wrapper. El padre Maven reúne d
 
 El servicio valida las solicitudes y devuelve resultados con una instantánea defensiva del patio. La interfaz mantiene una sola pareja servicio/simulador y seis vistas persistentes: Registro, Arreglo circular, Simulación, Turnos, Historial y Configuración. Todas las operaciones se ejecutan secuencialmente en el hilo JavaFX. La navegación conserva la sesión; las colecciones de las tablas sólo presentan datos, nunca sustituyen el arreglo del motor.
 
-La separación permite probar el algoritmo sin abrir ventanas. La UI muestra códigos y mensajes contractuales, confirma operaciones destructivas y obtiene el historial del servicio. Se preservan la contribución original de Val y la historia del proyecto. Fuentes: enunciado del profesor §3–8; ColaCircularVehiculos, GestorPatioLogistico y DockFlowApplication; contrato v1.0 §4–8; ACEPTACION_GRAFICA_M12 y manifiesto de evidencias. La matriz y capturas complementarias se entregan separadamente, sujetas a admisión docente.
+El laboratorio didáctico compara snapshots reales, verifica invariantes y explica fórmulas y costos. Tema nocturno, movimiento regulable y audio opcional complementan la presentación; nunca gobiernan el algoritmo. Se preservan la interfaz original de Val y la historia del proyecto. Fuentes: enunciado §3–8, código y contrato v1.0. La matriz y capturas complementarias quedan sujetas a admisión docente.
 
 <!-- salto de página -->
 
@@ -115,7 +117,7 @@ La capacidad fija hace explícitos lleno y vacío; la búsqueda lineal evita est
 
 ## 5. Pruebas, evidencia y conclusión
 
-Resultados registrados del candidato M12 d9f4c79, integrado en main 46fd630: 429 JUnit aprobadas y 297 comprobaciones gráficas Windows aprobadas. Las 24 combinaciones de seis pantallas y cuatro resoluciones forman parte de la cobertura gráfica; no se suman como pruebas equivalentes. CI del merge 47185196613 aprobada en Windows y Linux; esto no certifica GUI Linux.
+La auditoría independiente M21-A sobre ecfab689 registró 429 JUnit, 297 comprobaciones gráficas originales y 595 Motion (14 + 181 + 80 + 154 + 166). CP-01–04 pasaron en los tres niveles de movimiento. Son categorías distintas, no pruebas únicas equivalentes. Las 48 combinaciones de seis vistas, dos temas y cuatro resoluciones pertenecen a la cobertura M20; no certifican GUI Linux.
 
 | Caso | Esperado y obtenido en la sonda JavaFX |
 |---|---|
@@ -126,6 +128,6 @@ Resultados registrados del candidato M12 d9f4c79, integrado en main 46fd630: 429
 
 ![Figura 3. Captura real de CP-02: D en índice cero; B y C conservan sus posiciones.](../evidencias/capturas/04-cp02-reutilizacion.png)
 
-M12 verificó vacío, duplicados, búsqueda, capacidades 1/3/8/20, reinicios, agotamiento y exportación. AST, autopruebas y Enforcer aprobados. JavaDoc pública/protegida: core sin advertencias; UI no incluida. El ensayo -private de core produjo 57 avisos documentales, sin regresión funcional. MATRIZ_PRUEBAS.md conserva estos resultados históricos; no son ejecuciones de M13/M14.
+Las suites cubren límites, duplicados, búsqueda, reinicios y simulación. AST, autopruebas, Enforcer y JavaDoc pública/protegida de ambos módulos pasan. Los 57 avisos del ensayo -private de core son documentales. Smart App Control bloquea el lanzador sin firma en este equipo; su validación nativa queda pendiente.
 
 La evidencia confirma reutilización modular sin desplazamientos y separación entre almacenamiento y presentación. Quedan pendientes R-12/R-13, atribución detallada y aceptación humana.

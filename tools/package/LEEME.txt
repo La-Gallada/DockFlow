@@ -1,4 +1,4 @@
-DockFlow Premium — candidato académico 1.0.0
+DockFlow Premium 1.1.0 — Motion Edition
 Windows x64. Simulación local; no controla infraestructura logística real.
 
 1. Extraiga TODO el ZIP en una carpeta donde tenga permiso de lectura y escritura.
@@ -34,3 +34,7 @@ Proyecto Práctico 03: DockFlow Premium.
 Integrantes: Alejandro Marin; Christopher Phillips; Allison Valeria Sancho.
 Contribución gráfica original: Val. Continuación Premium: Astra bajo dirección de E1.
 Las atribuciones individuales adicionales y aceptaciones docentes permanecen pendientes.
+
+Motion Edition: Configuración permite tema claro/nocturno, movimiento completo/reducido/desactivado, laboratorio didáctico, avisos y audio opcional (apagado inicialmente). Restablecer preferencias no borra datos.
+Extraiga preferiblemente en C:\DockFlow o una carpeta corta de usuario. Mantenga la estructura completa.
+VALIDACIÓN NATIVA PENDIENTE: Smart App Control bloquea el lanzador sin firma en el equipo de construcción. Validar en otro equipo autorizado; no desactivar ni eludir protecciones.

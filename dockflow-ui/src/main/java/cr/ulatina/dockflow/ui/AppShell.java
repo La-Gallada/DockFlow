@@ -10,6 +10,7 @@ import javafx.scene.layout.*;
 
 /** Contenedor de navegación. Conserva las vistas; no crea ni posee servicios. */
 final class AppShell extends BorderPane {
+    private final MotionManager motion;
     private final StackPane vistas = new StackPane();
     private final VBox contenido = new VBox(10);
     private final ScrollPane scroll = new ScrollPane(contenido);
@@ -22,7 +23,8 @@ final class AppShell extends BorderPane {
     private final Label descripcion = new Label();
     private final VBox encabezado = new VBox(6, titulo, descripcion);
 
-    AppShell(Label mensaje) {
+    AppShell(Label mensaje, MotionManager motion) {
+        this.motion = motion;
         getStyleClass().add("app-root");
         setFocusTraversable(true);
         setMinSize(0, 0);
@@ -129,6 +131,9 @@ final class AppShell extends BorderPane {
         boton.setMaxWidth(Double.MAX_VALUE);
         boton.setAlignment(Pos.CENTER_LEFT);
         boton.setOnAction(e -> {
+            // La acción de navegación abandona el control de la vista anterior.
+            // Evita que ScrollPane vuelva a desplazar una vista por restaurar su foco oculto.
+            boton.requestFocus();
             paginas.forEach((clave, pagina) -> {
                 pagina.setVisible(clave.equals(id));
                 pagina.setManaged(clave.equals(id));
@@ -137,6 +142,7 @@ final class AppShell extends BorderPane {
             titulo.setText(nombre.equals("Registro y espera") ? "Registrar vehículo" : nombre);
             descripcion.setText(detalle);
             scroll.setVvalue(0);
+            if (getScene() != null) motion.navigate(vista, boton.getGraphic());
         });
         botones.put(id, boton);
         lateral.getChildren().add(boton);
@@ -196,7 +202,7 @@ final class AppShell extends BorderPane {
                 + "La distribución nominal de contribuciones adicionales permanece pendiente de confirmación.\n\n"
                 + "Simulación local; sin conexión a infraestructura logística real.", ButtonType.OK);
         dialogo.initOwner(getScene().getWindow()); dialogo.setTitle("Acerca de DockFlow");
-        dialogo.setHeaderText("DockFlow · Gestión de patio"); DialogosUI.preparar(dialogo,"Cerrar"); dialogo.showAndWait();
+        dialogo.setHeaderText("DockFlow Premium 1.1.0\nMotion Edition"); DialogosUI.preparar(dialogo,"Cerrar"); dialogo.showAndWait();
     }
     VBox lateral() { return lateral; }
     Map<String, ToggleButton> botones() { return botones; }
@@ -205,4 +211,19 @@ final class AppShell extends BorderPane {
     Label descripcion() { return descripcion; }
     void estadoAutomatico(Node nodo) { ((VBox)((BorderPane)getCenter()).getBottom()).getChildren().add(0,nodo); }
     void indicadores(Node nodo) { contenido.getChildren().add(1, nodo); }
+    void notificaciones(Node nodo) {
+        BorderPane trabajo=(BorderPane)getCenter();
+        // Zona reservada: nunca se superpone a datos o controles del patio.
+        ScrollPane avisos=new ScrollPane(nodo);
+        avisos.setId("notification-region");avisos.setFitToWidth(true);
+        avisos.setHbarPolicy(ScrollPane.ScrollBarPolicy.NEVER);
+        avisos.setMinHeight(112);avisos.setPrefHeight(112);avisos.setMaxHeight(112);
+        avisos.getStyleClass().add("content-scroll");
+        avisos.setFocusTraversable(false);
+        avisos.visibleProperty().bind(javafx.beans.binding.Bindings.isNotEmpty(((Pane)nodo).getChildren()));
+        avisos.managedProperty().bind(avisos.visibleProperty());
+        VBox zona=new VBox(scroll,avisos);zona.setMinHeight(0);
+        VBox.setVgrow(scroll,Priority.ALWAYS);
+        trabajo.setCenter(zona);
+    }
 }

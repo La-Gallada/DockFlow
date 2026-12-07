@@ -50,6 +50,23 @@ public final class DockFlowApplication extends Application {
     private final VistaArregloCircular circulo = new VistaArregloCircular(detalleCircular);
     private final TablaFifo fifoCircular = new TablaFifo("tabla-fifo-circular");
     private AppShell shell;
+    private final MotionSettings motionSettings = new MotionSettings();
+    private final MotionManager motion = new MotionManager(motionSettings);
+    private final PresentationSettings presentation = new PresentationSettings();
+    private final AudioManager audio = new AudioManager(presentation);
+    private final NotificationManager notifications = new NotificationManager(presentation,motion);
+    private ThemeManager theme;
+    private SplashView splash;
+    private javafx.animation.AnimationTimer startup;
+    private boolean closed;
+    private final java.util.concurrent.CompletableFuture<Void> ready = new java.util.concurrent.CompletableFuture<>();
+    /**
+     * Señala la preparación de la ventana, sin permitir completar la señal interna.
+     * @return copia del resultado de inicialización para herramientas de verificación
+     */
+    public java.util.concurrent.CompletableFuture<Void> ready() { return ready.copy(); }
+    private final EducationalAnalyzer educationalAnalyzer = new EducationalAnalyzer();
+    private final EducationalPanel education = new EducationalPanel(motion);
     private ControladorSimulacion controlSimulacion;
     private VistaSimulacion vistaSimulacion;
     private VistaTurnosAtencion vistaTurnos;
@@ -61,6 +78,35 @@ public final class DockFlowApplication extends Application {
 
     @Override
     public void start(Stage ventana) {
+        ventana.setTitle("DockFlow · Motion Edition");
+        ventana.getIcons().add(RecursosUI.imagen("branding/dockflow-icon-256.png",256,256).getImage());
+        splash=new SplashView(motion);
+        Scene initial=new Scene(splash,1120,720);
+        initial.getStylesheets().add(getClass().getResource("/motion-identity.css").toExternalForm());
+        ventana.setScene(initial);ventana.setOnHidden(e->stop());ventana.show();
+        // Cada pulso prepara un grupo real de controles y permite renderizar entre grupos.
+        // No existe duración mínima ni una operación de negocio diferida por una animación.
+        startup=new javafx.animation.AnimationTimer(){
+            private int phase;
+            private boolean preparing;
+            @Override public void handle(long now){
+                if(closed || preparing)return;
+                preparing=true;
+                try {
+                    switch(phase++) {
+                        case 0 -> { splash.status("Preparando la sesión local…");prepareSession(); }
+                        case 1 -> { splash.status("Preparando registro y arreglo circular…");prepareViews(); }
+                        case 2 -> { splash.status("Preparando controles y navegación…");completeViews(); }
+                        default -> { stop();present(ventana);ready.complete(null); }
+                    }
+                }
+                catch(Throwable failure){ready.completeExceptionally(failure);DockFlowApplication.this.stop();ventana.close();throw new IllegalStateException("No se pudo preparar DockFlow",failure);}
+                finally {preparing=false;}
+            }
+        };startup.start();
+    }
+
+    private void prepareSession() {
         patio = new GestorPatioLogistico(PatioLogisticoService.CAPACIDAD_RECOMENDADA);
         simulador = new SimuladorPatioDeterminista(patio, 42L);
         controlSimulacion = new ControladorSimulacion(simulador, this::procesarEvento);
@@ -68,19 +114,27 @@ public final class DockFlowApplication extends Application {
                 () -> controlSimulacion.manual(simulador::pasoLlegada),
                 () -> controlSimulacion.manual(simulador::pasoSalida),
                 () -> controlSimulacion.manual(simulador::pasoAleatorio),
-                () -> { controlSimulacion.antesDeManual(); procesarResultado(patio.cargarDatosDemostracion(), "Carga de demostración"); }, this::informarPresentacion);
+                () -> { controlSimulacion.antesDeManual(); procesarResultado(patio.cargarDatosDemostracion(), "Carga de demostración", EducationalAnalyzer.Operation.DEMO); }, this::informarPresentacion,motion);
         vistaTurnos = new VistaTurnosAtencion(this::consultarFrente,this::atenderSiguiente,
                 () -> shell.botones().get("historial").fire());
         vistaHistorial = new VistaHistorialReporte(this::confirmarReinicio,controlSimulacion::antesDeManual,this::informarPresentacion);
-        AppShell raiz = new AppShell(mensaje);
+    }
+    private void prepareViews() {
+        AppShell raiz = new AppShell(mensaje, motion);
         shell = raiz;
+        circulo.motion(motion);
+        indicadores.motion(motion);resumen.motion(motion);
         raiz.agregarVista("registro", "Registro y espera", "Añade un vehículo a la cola de espera del patio logístico.", crearContenido(patio));
         raiz.agregarVista("arreglo", "Arreglo circular", "Posiciones físicas e índices del snapshot actual.", crearVistaPatio());
+    }
+    private void completeViews() {
+        AppShell raiz=shell;
         raiz.agregarVista("simulacion", "Simulación", "Control manual y automático del simulador determinista.", vistaSimulacion);
         raiz.agregarVista("turnos", "Turnos y atención", "Consulta el frente y completa atenciones en orden FIFO.", vistaTurnos);
         raiz.agregarVista("historial", "Historial y reporte", "Atenciones completadas en el orden contractual.", vistaHistorial);
         vistaConfiguracion = new VistaConfiguracion(crearControlCapacidad("config-"),controlSimulacion,
-                () -> confirmarCapacidad(patio.obtenerEstado().capacidad()),this::confirmarReinicio,raiz::mostrarAcerca,this::informarPresentacion);
+                () -> confirmarCapacidad(patio.obtenerEstado().capacidad()),this::confirmarReinicio,raiz::mostrarAcerca,this::informarPresentacion, motionSettings, education.enabledProperty());
+        vistaConfiguracion.personalizar(presentation,motionSettings,education.enabledProperty(),audio);
         raiz.agregarVista("configuracion", "Configuración", "Capacidad, simulación y reinicios de la sesión local.", vistaConfiguracion);
         raiz.completarNavegacion();
         raiz.indicadores(indicadores);
@@ -92,9 +146,14 @@ public final class DockFlowApplication extends Application {
         barraAutomatica.visibleProperty().bind(controlSimulacion.activoProperty());
         barraAutomatica.managedProperty().bind(barraAutomatica.visibleProperty());
         raiz.estadoAutomatico(barraAutomatica);
+        raiz.notificaciones(notifications.view());
+    }
+    private void present(Stage ventana) {
+        AppShell raiz=shell;
         Scene escena = new Scene(raiz, 1120, 720);
         escena.getStylesheets().add(getClass().getResource("/dockflow.css").toExternalForm());
-        ventana.setTitle("DockFlow Premium | Gestión de patio");
+        ventana.setTitle("DockFlow Premium 1.1.0 · Motion Edition | Gestión de patio");
+        ventana.getIcons().clear();
         for (int tamano : new int[]{16,32,48,64,128,256,512}) {
             var icono = RecursosUI.imagen("branding/dockflow-icon-"+tamano+".png",tamano,tamano).getImage();
             ventana.getIcons().add(icono);
@@ -102,11 +161,16 @@ public final class DockFlowApplication extends Application {
         ventana.setMinWidth(900);
         ventana.setMinHeight(620);
         ventana.setScene(escena);
+        motion.finish(splash);splash=null;
+        theme=new ThemeManager(ventana,presentation,motion);
+        motion.install(escena);
+        education.show(educationalAnalyzer.initialize(patio.obtenerEstado()));
         refrescarVistas(patio.obtenerEstado());
         mostrarEstado(patio.obtenerEstado());
-        ventana.setOnHidden(e -> controlSimulacion.cerrar());
+        ventana.setOnHidden(e -> stop());
         ventana.show();
         raiz.requestFocus();
+        audio.play(AudioManager.Cue.STARTUP);
     }
 
     private VBox crearContenido(PatioLogisticoService patio) {
@@ -174,10 +238,10 @@ public final class DockFlowApplication extends Application {
         resultadoBusqueda.managedProperty().bind(resultadoBusqueda.textProperty().isNotEmpty());
         Label tituloCircular = new Label("Vista del arreglo circular");
         tituloCircular.getStyleClass().add("card-title");
-        VBox grafico = new VBox(8, tituloCircular, circulo);
+        VBox grafico = new VBox(8, tituloCircular, circulo.contexto(), circulo);
         grafico.getStyleClass().add("card");
         grafico.setMinWidth(0);
-        Label leyenda = new Label("FRENTE · próxima extracción\nFIN · siguiente inserción, incluso si está llena\nÚLTIMO · última posición lógica ocupada\n\nVerde: ocupada · Crema: libre\nBorde terracota: búsqueda\nBorde verde grueso: frente\nContorno azul: selección\n\nLas posiciones físicas no se desplazan al atender. Las banderas pueden coincidir.");
+        Label leyenda = new Label("FRENTE · próxima extracción\nFIN · siguiente inserción, incluso si está llena\nÚLTIMO · última posición lógica ocupada\n\nOcupación: placa, celda física y detalle\nBorde terracota: búsqueda\nBorde verde grueso: frente\nContorno azul: selección\n\nLas posiciones físicas no se desplazan al atender. Las banderas pueden coincidir.");
         leyenda.setWrapText(true);
         leyenda.getStyleClass().add("circle-legend");
         indicesCirculares.setId("circular-indices");
@@ -206,12 +270,13 @@ public final class DockFlowApplication extends Application {
         VBox fisico = new VBox(8,titulo,ayuda,arregloVisual);
         fisico.getStyleClass().add("card");
         fifoCircular.setId("fifo-circular-panel");
-        return new VBox(12, barra, composicion, fisico, fifoCircular);
+        return new VBox(12, barra, education, composicion, fisico, fifoCircular);
     }
 
     private void consultarFrente() {
         controlSimulacion.antesDeManual();
         var resultado = patio.consultarFrente();
+        education.show(educationalAnalyzer.observe(EducationalAnalyzer.Operation.FRONT,resultado));
         mostrarResultado(resultado, "Consulta del frente");
         resumen.mostrarConsulta(resultado);
         consultaCircular.setText(resultado.exito() ? "Próximo: " + resultado.valor().getPlaca() + " · "
@@ -223,7 +288,9 @@ public final class DockFlowApplication extends Application {
     private void registrar() {
         controlSimulacion.antesDeManual();
         var resultado = patio.registrarVehiculo(formulario.solicitud());
+        circulo.operacion(resultado.exito(), false, false);
         mostrarEstado(resultado.estado());
+        education.show(educationalAnalyzer.observe(EducationalAnalyzer.Operation.INSERT,resultado));
         formulario.mostrarErrores(resultado.errores());
         mostrarResultado(resultado, "Registro");
         if (resultado.exito()) {
@@ -234,7 +301,9 @@ public final class DockFlowApplication extends Application {
         refrescarVistas(resultado.estado());
     }
 
-    private void procesarResultado(cr.ulatina.dockflow.servicio.dto.Resultado<?> resultado, String contexto) {
+    private void procesarResultado(cr.ulatina.dockflow.servicio.dto.Resultado<?> resultado, String contexto, EducationalAnalyzer.Operation operation) {
+        education.show(educationalAnalyzer.observe(operation,resultado));
+        circulo.operacion(resultado.exito(), contexto.equals("Reinicio de sesión") || contexto.equals("Cambio de capacidad"), false);
         // Este método recibe únicamente operaciones que modifican el patio.
         if (resultado.exito()) invalidarBusqueda();
         mostrarResultado(resultado, contexto);
@@ -245,13 +314,17 @@ public final class DockFlowApplication extends Application {
     private void procesarEvento(EventoSimulacion evento) {
         var resultado = evento.resultado();
         String candidato = evento.candidato() == null ? "sin candidato" : evento.candidato().placa();
+
+        procesarResultado(resultado, "Simulación · " + evento.tipo() + " · candidato: " + candidato,
+                evento.tipo()==cr.ulatina.dockflow.servicio.dto.TipoEvento.LLEGADA ? EducationalAnalyzer.Operation.INSERT : EducationalAnalyzer.Operation.REMOVE);
         vistaSimulacion.observar(evento);
-        procesarResultado(resultado, "Simulación · " + evento.tipo() + " · candidato: " + candidato);
     }
 
     private void buscarVehiculo() {
         controlSimulacion.antesDeManual();
         var resultado = patio.buscarPorPlaca(campoBusqueda.getText());
+        education.show(educationalAnalyzer.observe(EducationalAnalyzer.Operation.SEARCH,resultado));
+        circulo.operacion(resultado.exito(), false, true);
         mostrarResultado(resultado, "Búsqueda");
         indiceResaltado = resultado.exito() ? resultado.valor().indiceFisico() : -1;
         resultadoBusqueda.setText(resultado.exito()
@@ -275,6 +348,15 @@ public final class DockFlowApplication extends Application {
         mensaje.setAccessibleText(mensaje.getText());
         mensaje.getStyleClass().removeAll("message-success", "message-error");
         mensaje.getStyleClass().add(resultado.exito() ? "message-success" : "message-error");
+        boolean automatico=controlSimulacion.activoProperty().get();
+        // Los éxitos automáticos ya están en bitácora/KPI. Sólo alertas relevantes interrumpen visualmente.
+        boolean pausaContractual=!resultado.exito() && (resultado.codigo().name().equals("COLA_LLENA")
+                || resultado.codigo().name().equals("COLA_VACIA") || resultado.codigo().name().equals("NO_ENCONTRADO"));
+        if(!automatico || pausaContractual) {
+            notifications.show(resultado.exito()?NotificationManager.Kind.SUCCESS:NotificationManager.Kind.WARNING,
+                    contexto,resultado.codigo()+" · "+resultado.mensaje());
+            if(!automatico)audio.play(!resultado.exito()?AudioManager.Cue.WARNING:contexto.equals("Registro")?AudioManager.Cue.REGISTER:contexto.equals("Atención")?AudioManager.Cue.ATTEND:AudioManager.Cue.NOTICE);
+        }
     }
 
     private void confirmarReinicio() {
@@ -288,7 +370,7 @@ public final class DockFlowApplication extends Application {
         confirmacion.showAndWait().filter(ButtonType.OK::equals).ifPresent(ok -> {
             var resultado = patio.reiniciar(PatioLogisticoService.CAPACIDAD_RECOMENDADA);
             if (resultado.exito()) { controlSimulacion.reiniciarSemilla(42L); vistaSimulacion.reiniciarBitacora(); }
-            procesarResultado(resultado, "Reinicio de sesión");
+            procesarResultado(resultado, "Reinicio de sesión", EducationalAnalyzer.Operation.RESET);
         });
     }
 
@@ -346,7 +428,7 @@ public final class DockFlowApplication extends Application {
         dialogo.setHeaderText("¿Reiniciar el patio con capacidad " + capacidad + "?");
         dialogo.initOwner(mensaje.getScene().getWindow());
         DialogosUI.preparar(dialogo,"Confirmar reinicio del patio");
-        dialogo.showAndWait().filter(ButtonType.OK::equals).ifPresent(ok -> procesarResultado(patio.reiniciar(capacidad), "Cambio de capacidad"));
+        dialogo.showAndWait().filter(ButtonType.OK::equals).ifPresent(ok -> procesarResultado(patio.reiniciar(capacidad), "Cambio de capacidad", EducationalAnalyzer.Operation.RESET));
     }
 
     private void mostrarErrorCapacidad(String texto) {
@@ -359,14 +441,22 @@ public final class DockFlowApplication extends Application {
 
     private void atenderSiguiente() {
         controlSimulacion.antesDeManual();
-        procesarResultado(patio.llamarSiguiente(), "Atención");
+        procesarResultado(patio.llamarSiguiente(), "Atención", EducationalAnalyzer.Operation.REMOVE);
     }
     private void informarPresentacion(String texto) {
         mensaje.setText(texto); mensaje.setAccessibleText(texto);
         mensaje.getStyleClass().removeAll("message-success","message-error");
         mensaje.getStyleClass().add(texto.startsWith("Entrada") || texto.startsWith("Error") ? "message-error" : "message-success");
+        boolean error=texto.startsWith("Entrada")||texto.startsWith("Error");
+        notifications.show(error?NotificationManager.Kind.ERROR:NotificationManager.Kind.INFO,error?"Revisar operación":"Información",texto);
+        audio.play(error?AudioManager.Cue.WARNING:AudioManager.Cue.NOTICE);
     }
-    @Override public void stop() { if (controlSimulacion != null) controlSimulacion.cerrar(); }
+    @Override public void stop() {
+        closed=true;if(startup!=null)startup.stop();
+        if(controlSimulacion!=null)controlSimulacion.cerrar();
+        notifications.close();audio.close();if(theme!=null)theme.close();motion.close();
+        if(!ready.isDone())ready.completeExceptionally(new IllegalStateException("Inicio cancelado"));
+    }
 
     /**
      * Inicia el ciclo de vida de la aplicación JavaFX.

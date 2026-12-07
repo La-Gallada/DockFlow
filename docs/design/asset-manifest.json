@@ -1595,5 +1595,70 @@
     "optimization": "Recompresión PNG sin pérdida; píxeles RGB idénticos, sin redimensionar",
     "presentation": "cover centrado sin repetición, bajo overlay rgba(5,47,44,0.28); color base #0b514d",
     "minimum_text_contrast_cream": 4.63
+  },
+  "motion_audio": [
+    {
+      "path": "dockflow-ui/src/main/resources/audio/register.wav",
+      "bytes": 8862,
+      "sha256": "31c0ad0d94d43ba60e6cda23bc60649a59e4ca9401f6c3c52e8f9514e2f05ab4",
+      "sample_rate": 22050,
+      "channels": 1,
+      "bits": 16,
+      "seconds": 0.1999546485260771,
+      "origin": "Síntesis sinusoidal original; tools/ui/generar_audio.py"
+    },
+    {
+      "path": "dockflow-ui/src/main/resources/audio/attend.wav",
+      "bytes": 10186,
+      "sha256": "45f29d312d224d8bd0bd120c00e370897d3b16870bd63c5d2e9e462c981c03dd",
+      "sample_rate": 22050,
+      "channels": 1,
+      "bits": 16,
+      "seconds": 0.22997732426303855,
+      "origin": "Síntesis sinusoidal original; tools/ui/generar_audio.py"
+    },
+    {
+      "path": "dockflow-ui/src/main/resources/audio/warning.wav",
+      "bytes": 7100,
+      "sha256": "4d244ce43b08f874435a93d886652bb34a4a551d26472d33c3da997c7d4d551b",
+      "sample_rate": 22050,
+      "channels": 1,
+      "bits": 16,
+      "seconds": 0.16,
+      "origin": "Síntesis sinusoidal original; tools/ui/generar_audio.py"
+    },
+    {
+      "path": "dockflow-ui/src/main/resources/audio/notice.wav",
+      "bytes": 5336,
+      "sha256": "27c4fbaf41f83c97d550ba23b8495cf980fcb557e0c86c4cde771003181240b4",
+      "sample_rate": 22050,
+      "channels": 1,
+      "bits": 16,
+      "seconds": 0.12,
+      "origin": "Síntesis sinusoidal original; tools/ui/generar_audio.py"
+    },
+    {
+      "path": "dockflow-ui/src/main/resources/audio/startup.wav",
+      "bytes": 10626,
+      "sha256": "c4e476a140e419fdb514813171c1e6ac040db01c491832e7221d569875f45e0b",
+      "sample_rate": 22050,
+      "channels": 1,
+      "bits": 16,
+      "seconds": 0.2399546485260771,
+      "origin": "Síntesis sinusoidal original; tools/ui/generar_audio.py"
+    }
+  ],
+  "motion_identity": {
+    "new_images": 0,
+    "css": {
+      "path": "dockflow-ui/src/main/resources/motion-identity.css",
+      "bytes": 10728,
+      "sha256": "1b5c63426a674cdecc193b3dc5b9bc5970517cf1da8423fb79c7adffc17afeb4"
+    },
+    "png_css_bytes": 3076612,
+    "audio_bytes": 42110,
+    "runtime_module": "java.desktop (ya incluido por el script jlink existente)",
+    "preferences": "Sólo durante la sesión; sin datos logísticos persistidos",
+    "measurement": "M21: suma de bytes reales PNG y CSS, sin ICO ni WAV"
   }
 }

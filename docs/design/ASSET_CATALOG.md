@@ -155,3 +155,10 @@ una imagen nueva; el asset adjunto permanece íntegro y proporcional.
 
 Peso final: 32 PNG = 3 047 425 bytes; CSS = 16 145; PNG + CSS = 3 063 570.
 Con ICO de 15 568 bytes: 3 079 138 bytes, debajo de 8 MiB.
+
+
+## M20 — Identidad nocturna y sonora
+
+No se incorporan imágenes ni se alteran PNG originales. El tema nocturno utiliza tokens de `motion-identity.css`, superficies compatibles con las ilustraciones y clases CSS para pavimento, vegetación, iconografía vectorial y énfasis del círculo. PNG + CSS: **3 076 484 bytes**, dentro del objetivo de 8 MiB.
+
+Cinco WAV originales, mono PCM 16 bits / 22 050 Hz, suman **42 110 bytes**: registro, atención, advertencia, aviso e inicio. `tools/ui/generar_audio.py` reproduce la síntesis y los hashes del manifiesto. La firma de inicio sólo se solicita si el audio estuviera habilitado; con preferencias de sesión y sonido apagado por defecto, el arranque habitual es silencioso. No se descargaron efectos ni se añadieron bibliotecas. Java Sound pertenece a `java.desktop`, ya presente en la configuración jlink; su validación empaquetada queda para M21.
