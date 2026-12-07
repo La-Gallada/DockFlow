@@ -801,6 +801,7 @@ public final class VerificarInterfaz {
                     check("estado global visible "+size[0]+"x"+size[1]+" vista "+index,fx(VerificarInterfaz::globalVisible));
                 }
             }
+            esperarFoco(stage.focusedProperty(), () -> { stage.toFront(); stage.requestFocus(); });
             tab(0); fx(() -> { button("Registrar vehículo").requestFocus(); return null; });
             capture("08-foco");
             check("botón con borde de foco explícito",fx(() -> button("Registrar vehículo").isFocused()
@@ -827,6 +828,7 @@ public final class VerificarInterfaz {
             check("M09 consultar frente conserva patio y búsqueda", fx(() -> snapshot().equals(persisted) && highlights()==1
                     && label("consulta-frente").getText().contains("DF-001") && message().getText().contains("OK")));
             capture("m09-06-consulta-frente");
+            esperarFoco(stage.focusedProperty(), () -> { stage.toFront(); stage.requestFocus(); });
             register("QA-090");
             check("M09 cuatro KPI simultáneos", fx(() -> label("kpi-cantidad").getText().equals("3") && label("kpi-libres").getText().equals("5")
                     && label("kpi-atendidos").getText().equals("0") && label("kpi-capacidad").getText().equals("8")));
@@ -858,6 +860,7 @@ public final class VerificarInterfaz {
             capture("vp01-frente-y-seleccion");
             tab(0);
             fx(() -> { fifo().getSelectionModel().clearSelection(); return null; });
+            esperarFoco(stage.focusedProperty(), () -> { stage.toFront(); stage.requestFocus(); });
             register("QA-090"); capture("m09-04-placa-duplicada");
             reset(true); tab(0); press("Consultar frente");
             check("M09 consulta vacía contractual", fx(() -> message().getText().contains("COLA_VACIA") && label("consulta-frente").getText().contains("COLA_VACIA")));

@@ -33,11 +33,11 @@ Sólo M16 se implementa en esta intervención. M17–M21 requieren la aprobació
 
 ## Verificación y reproducción
 
-Regresión original: `tools/ui/verificar_interfaz.ps1` sin retirar ni modificar aserciones. Se añade preparación de foco nativo al comienzo de la sonda (ventana activa, espera de la propiedad real y diagnóstico), reutilizando el mecanismo M14. No cambia el foco de la aplicación productiva ni sustituye Tab/Shift+Tab. Sonda adicional: `tools/ui/verificar_motion.ps1 -EvidenceDirectory <directorio-externo> -JavaHome <JDK21>`; ejecutarlas por separado para evitar interferencias de foco nativo.
+Regresión original: `tools/ui/verificar_interfaz.ps1` sin retirar ni modificar aserciones. Se añade preparación de foco nativo al comienzo y antes de las dos aserciones afectadas por redimensionamiento (ventana activa, espera de la propiedad real y diagnóstico), reutilizando el mecanismo M14. No cambia el foco de la aplicación productiva ni sustituye Tab/Shift+Tab. Sonda adicional: `tools/ui/verificar_motion.ps1 -EvidenceDirectory <directorio-externo> -JavaHome <JDK21>`; ejecutarlas por separado para evitar interferencias de foco nativo.
 
 La sonda Motion comprueba 14 condiciones: efecto único, 500 sustituciones sin acumulación, cancelación/restauración, desactivado, reducido sin desplazamiento, cierre, 200 navegaciones sobre vistas persistentes, conservación del formulario, selector real y navegación inmediata en los tres niveles. Captura real `m16-configuracion.png` fuera del repositorio.
 
-Primer intento de sonda original: 295/297; dos fallos de foco (borde de Registrar y foco en Placa tras registrar). Hubo otra ventana de prueba durante parte de la ejecución: no se atribuye automáticamente a la aplicación ni se oculta el intento. Segundo intento exclusivo: 295/297, los mismos dos fallos. Se identificó que las primeras comprobaciones no preparaban el foco nativo de Stage, a diferencia de las de M12. La tercera ejecución añade esa precondición al inicio; no reintenta ni elimina aserciones.
+Primer intento de sonda original: 295/297; dos fallos de foco (borde de Registrar y foco en Placa tras registrar). Hubo otra ventana de prueba durante parte de la ejecución: no se atribuye automáticamente a la aplicación ni se oculta el intento. Segundo intento exclusivo: 295/297, los mismos dos fallos. Se identificó que las primeras comprobaciones no preparaban el foco nativo de Stage, a diferencia de las de M12. Tercer intento: 296/297; foco correcto, inicio desplazado. Se evita animar el montaje previo a Scene. Cuarto intento: 295/297, inicio correcto, foco nativo nuevamente ausente después de redimensionar. La preparación se extiende a los dos puntos de foco afectados; no reintenta ni elimina aserciones.
 
 ## Límites
 
@@ -45,3 +45,12 @@ M16 no anima todavía celdas, KPI ni eventos operativos. No implementa modo did�
 
 No se declara aceptación visual humana, cierre de riesgos docentes, auditoría de Claude ni aprobación académica. No se publica el ZIP privado ni se fusionan ramas.
 
+## Resultado del candidato M16
+
+- Regresión final con preparación nativa: **297/297**, incluidas CP-01–04 y seis pantallas en las cuatro resoluciones originales. Se conservan los cuatro intentos previos y sus diagnósticos fuera del repositorio. No se certifica determinismo universal del foco de Windows.
+- Sonda específica Motion: **14/14** (no sumadas a JUnit).
+- Core independiente y reactor: **429 JUnit, cero fallos/errores/omitidas**; Enforcer aprobado.
+- AST: 25 fuentes, seis negativos y dos positivos de autoprueba aprobados.
+- JavaDoc pública/protegida de ambos módulos: doclint y Werror, salida 0. ConsolaDemo: salida 0 (primer comando con paquete equivocado corregido antes del ensayo).
+- Sin diferencias en core, contrato, dependencias ni recursos frente a stable-1.0.
+- Veredicto: **M16 READY FOR DIRECTOR REVIEW**. Requiere revisión visual humana; no autoriza M17. La prueba nativa depende de foco real y debe ejecutarse sin interacción concurrente.
